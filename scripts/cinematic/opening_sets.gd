@@ -90,11 +90,11 @@ func tower(parent: Node3D,at: Vector3,height: float,radius: float,ruined: bool =
    pane.rotation.y = angle
 
 func palace(parent: Node3D,ruined: bool = false) -> void:
- var base := Vector3(0,7,-35)
+ var base := Vector3(0,0 if ruined else 7,-35)
  Geo.box(parent,base+Vector3(0,7,0),Vector3(22,14,14),IVORY.darkened(0.18) if ruined else IVORY)
  Geo.box(parent,base+Vector3(0,14,0),Vector3(25,0.7,16),GOLD if not ruined else IVORY)
- for x in [-12,-7,7,12]: tower(parent,base+Vector3(x,0,0),28 if abs(x)==7 else 21,1.6,ruined)
- tower(parent,base+Vector3(0,0,-4),41 if not ruined else 23,2.2,ruined)
+ for x in [-12,-7,7,12]: tower(parent,base+Vector3(x,0,0),(12 if abs(x)==7 else 8) if ruined else (28 if abs(x)==7 else 21),1.6,ruined)
+ tower(parent,base+Vector3(0,0,-4),41 if not ruined else 9,2.2,ruined)
  for x in [-10,-5,5,10]:
   Geo.box(parent,base+Vector3(x,7,7.8),Vector3(.5,14,1.2),IVORY)
   Geo.cylinder(parent,base+Vector3(x,15,7.8),.5,3,GOLD,0,6)
@@ -467,7 +467,7 @@ func update(time: float,id: String) -> void:
  if id=="silence":
   var loss := smoothstep(107.2,112,time)
   for i in city_buildings.size():
-   city_buildings[i].position.y = (float(i/12)*2.4 if i<36 else 0)-loss*(15+i*.25)
+   city_buildings[i].position.y = (float(i/12)*2.4 if i<36 else 0)-loss*(70 if i==city_buildings.size()-1 else 15+i*.25)
    city_buildings[i].rotation.z = loss*sin(i*3)*.25
   for citizen in citizens: citizen.hide()
  else:

@@ -16,6 +16,11 @@ The corrected Windows 25c35f1 build independently completed New Game full watch
 into the actual HUD and responded to Escape. Source archive 3006d93 extracted
 without caches, passed CRC/all 640 hashes, clean import and 70 opening checks.
 These are actual runtime/package checks; the active art/overhaul gaps below remain.
+Windows/source archive extraction, CRC and all manifest hashes pass. Windows ZIP
+contains the exact independently tested EXE. Source/Windows package metadata
+commits are 3006d93/abc9796; later documentation commits do not change runtime.
+See evidence/grand-opening/art-pass/package-validation.txt. Actual user saves,
+bindings/preferences are unchanged and all QA windows/processes are closed.
 The previous broad 1272-assertion/two-route suite remains historical evidence;
 unchanged gameplay systems are not repeatedly retested for this cinema-only pass.
 

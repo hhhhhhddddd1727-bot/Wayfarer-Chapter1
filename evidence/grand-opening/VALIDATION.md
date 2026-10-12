@@ -41,11 +41,25 @@ Final SHA-256 25c35f100f4d6436c3d7bdfcfcad63e4f2e135995f6ede1ad9d9916840cf06c1.
 It runs from a fresh temporary directory without the source or .godot cache.
 The preceding ecd67a0 build's GUI New Game full watch reached the starting quest/HUD;
 physical Escape opened pause. Its gallery click-skip returned to the actual menu.
-Final candidate 25c35f1 differs only in the garden's static radius and is checked
-separately. Current exported screenshots are in art-pass/exe-*.png. The blue
+Final candidate 25c35f1 differs only in the garden's static radius. Its independent
+GUI full watch also reached the starting HUD and physical Escape opened pause;
+see art-pass/exe-final-gameplay-after-watch.png and exe-final-pause.png.
+Its New Game click-skip also reached the starting HUD; see
+art-pass/exe-final-gameplay-after-skip.png. No test scene/script was loaded in
+the executable and no release QA bootstrap was added.
+Current exported screenshots are in art-pass/exe-*.png. The blue
 floating desktop pet/cursor overlay belongs to Codex and is not shipped game UI.
 The exported watch was observed through UI; exact duration above is measured
 by native source instrumentation, not inferred from screenshot polling.
+
+Source archive: Wayfarer-GrandOpening-ArtPass-Source.zip, runtime/art commit
+3006d93c7de2a948b2b998d4899e54f0f9e6fa4a; SHA-256
+fa57ec09b8f04d493912c06741cdca25070bce79a63f6a25e2f8021d1eb67a8f.
+ZIP CRC, unique entries and all 640 manifest file hashes PASS. A fresh extraction
+had no .godot/.git/test-artifacts; native headless import reported no errors and
+its complete opening/watch/skip/replay/Continue fixture passed 70/0. The retained
+full gameplay route was not repeated for these cinema-only changes. Later source
+commits add validation wording/screenshots only; the archive's runtime is current.
 
 Reference comparison still shows chibi figures, repeated silhouettes and a
 rupture effect needing further polish. No facial lip sync or human emotional

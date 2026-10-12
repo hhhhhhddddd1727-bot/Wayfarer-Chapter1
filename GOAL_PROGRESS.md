@@ -12,6 +12,10 @@ Focused source opening checks pass 70/0. Forward+ natural playback passes 77/0
 and measures 180.684 seconds, including exit fade. Compatibility also passes
 77/0 and measures 180.690 seconds. Independent updated-EXE checks are recorded
 in evidence/grand-opening/VALIDATION.md.
+The corrected Windows 25c35f1 build independently completed New Game full watch
+into the actual HUD and responded to Escape. Source archive 3006d93 extracted
+without caches, passed CRC/all 640 hashes, clean import and 70 opening checks.
+These are actual runtime/package checks; the active art/overhaul gaps below remain.
 The previous broad 1272-assertion/two-route suite remains historical evidence;
 unchanged gameplay systems are not repeatedly retested for this cinema-only pass.
 

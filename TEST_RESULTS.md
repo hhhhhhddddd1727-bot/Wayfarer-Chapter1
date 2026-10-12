@@ -7,6 +7,10 @@ native; real full watch 180.684s, audio drift 0.0229s, capped median/p95 frame
 in evidence/grand-opening/VALIDATION.md. These are cinema-only changes; the full
 1272-assertion/two-route result below was not repeated. Current major-shot images
 replace the original checkpoint frames; older montage sheets remain historical.
+Final 25c35f1 Windows candidate independently completed New Game full watch and
+responded to Escape in gameplay. Clean extracted art-pass source archive passes
+CRC/all 640 hashes, error-free import and all 70 opening checks. Source archive
+runtime commit is 3006d93; later evidence/doc changes do not change its runtime.
 
 Full tools/verify.ps1 PASS: 1,272 assertions and both retained main/all-content
 input routes, import/parser/menu/Game/Exit. Focused opening: 70 headless checks;

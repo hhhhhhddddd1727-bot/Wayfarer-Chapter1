@@ -8,6 +8,10 @@ evidence/grand-opening/art-pass/README.md. Updated focused source/native/Windows
 results are recorded in the validation report; earlier full-suite/archive results
 below belong to the previous checkpoint. Character proportions, rupture art and
 the wider reference overhaul remain incomplete.
+The corrected Windows art-pass build completed an independent full watch into
+gameplay. Its source ZIP passed all 640 hashes, fresh import and 70 opening checks.
+The source ZIP snapshots runtime commit 3006d93; later documentation/evidence
+commits record the validation without changing the packaged runtime.
 
 The opening is now a 180-second animated 3D introduction to Aetherfall/Valedorn,
 the Heartfire and the Night of Silence. It includes 16 camera shots, royal

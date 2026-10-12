@@ -1,3 +1,32 @@
+# Shared traveler integration — current checkpoint, 2026-10-13
+
+The cinematic and gameplay protagonist now share the licensed normal-proportion
+Ranger rig, flame pendant, fitted original steel blade and skinned green cloak.
+The film uses an undrawn weapon and casual walk; gameplay retains the existing
+controller/visual API with directional locomotion, source sword/consume clips,
+private animation libraries, stripped root motion and contact-clock hand poses.
+Movement, combat costs/damage, controls and V5 save behavior are unchanged.
+
+Full source verification passed 1,272 assertions and both main/all-content input
+routes. Focused traveler checks pass 22/0 in each renderer; native combat controls
+pass 19/0 each; native combat effects pass 80/0 each; cast regression passes 23/0.
+Natural Forward+ opening playback passes 77/0, measures 180.686s including exit
+fade, and has maximum audio/timeline drift 0.0232s. Available RTX 4070 Laptop GPU:
+capped median/p95 frame waits 16.661/16.978ms. These are controlled QA results,
+not first-time playtime, human combat feel or performance on other hardware.
+
+Actual renders and detailed scope: evidence/grand-opening/traveler-pass/README.md.
+The updated Windows build independently passes full watch into gameplay, Escape,
+isolated save/Continue bypass, Chinese replay/menu return and new-game click-skip.
+See traveler-pass/windows-validation.txt for scope and the exact executable hash.
+Current source/Windows archives are being verified; older packages below retain
+their named runtime checkpoints.
+The broader world/NPC/combat/powers/boss overhaul and human acceptance remain.
+Compatibility full opening also passes 77/0: 180.674s including fade, maximum
+audio/timeline drift 0.0236s; capped median/p95 frame waits 16.668/17.154ms.
+Faces have no facial animation rig. The goal remains active.
+
+---
 Current cast checkpoint: [character pass](grand-opening/character-pass/README.md)
 contains real farewell/rupture renders and precise current source QA scopes.
 Older EXE/archive evidence retains the previous cast.

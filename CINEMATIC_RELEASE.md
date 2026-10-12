@@ -1,5 +1,18 @@
 # Grand opening release — 2026-10-13
 
+Current traveler checkpoint: Wayfarer-GrandOpening-Traveler.exe. Gameplay and
+cinema share the normal-proportion Ranger, green skinned cloak and flame pendant.
+The licensed royal cast, 180-second story, branching rupture and audio remain.
+The source passes 1,272 assertions, both main/all-content routes, native traveler
+22/0 and combat controls 19/0 per renderer. Natural Forward+ opening passes 77/0,
+180.686s including fade. Independent updated EXE full watch reaches the actual
+starting HUD; Escape opens pause and an isolated QA save is written successfully.
+Windows replay/skip/language checks pass; Compatibility source full opening passes
+77/0 at 180.674s. Archive checks are in progress. Previous
+packages below belong to their named checkpoints. The broader overhaul remains
+active, and human emotional response/pacing are not inferred from QA results.
+See evidence/grand-opening/traveler-pass/README.md for actual images and scope.
+
 Latest drama checkpoint: Wayfarer-GrandOpening-DramaPass.exe. It adds branching
 rupture energy, hall/capital blast fronts, deterministic debris/sparks, a clearer
 camera and a two-arm farewell/pendant gesture. The source measures 180.682s;

@@ -45,7 +45,7 @@ def main():
             for required in ("project.godot", "README.md", "assets/LICENSES.md", "tools/verify.ps1"):
                 if required not in hashes:
                     raise SystemExit(f"Missing source requirement: {required}")
-            manifest = {"commit": commit, "kind": "Godot source; Windows export skipped by request",
+            manifest = {"commit": commit, "kind": "Godot source snapshot",
                         "files_sha256": hashes}
             package.writestr(prefix + "SOURCE_SNAPSHOT.json", json.dumps(manifest, indent=2) + "\n")
             bad = package.testzip()

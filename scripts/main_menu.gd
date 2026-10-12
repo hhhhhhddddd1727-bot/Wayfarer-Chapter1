@@ -51,6 +51,11 @@ func _ready() -> void:
 	buttons.add_child(start_button)
 	buttons.add_child(exit_button)
 	column.add_child(Localisation.selector())
+	column.add_child(Style.button("grand.replay",func():
+		if transitioning: return
+		transitioning = true
+		get_tree().set_meta("wayfarer_cinematic_replay",true)
+		get_tree().change_scene_to_file("res://scenes/opening_cinematic.tscn")))
 	var store := AdventureSaveStore.new()
 	if not store.read_latest().is_empty():
 		column.add_child(Style.button("Continue saved journey",func():

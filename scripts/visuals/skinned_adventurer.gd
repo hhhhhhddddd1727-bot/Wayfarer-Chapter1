@@ -16,6 +16,11 @@ func _ready() -> void:
 	model.rotation.y = PI
 	animator = model.find_child("AnimationPlayer",true,false)
 	skeleton = model.find_child("Skeleton3D",true,false)
+	var pendant_mount := BoneAttachment3D.new()
+	pendant_mount.name = "HeartfirePendant"
+	pendant_mount.bone_name = "chest"
+	skeleton.add_child(pendant_mount)
+	preload("res://scripts/visuals/heartfire.gd").flame(pendant_mount,Vector3(0,-0.03,0.39),0.11)
 	for node in model.find_children("*","MeshInstance3D",true,false):
 		if node.name in ["Knife","Knife_Offhand","1H_Crossbow","2H_Crossbow","Throwable"]: node.hide()
 	# A real hand-bone attachment keeps the blade and its trail on the animated rig.

@@ -33,7 +33,7 @@ func _ready() -> void:
 			pass # VowPuzzle builds recognizable tablet symbols and progress lamps.
 		elif entry.kind=="heart":
 			Geo.cylinder(object,Vector3(0,0.5,0),0.8,1,Color("8caaa6"),0.65,8)
-			Geo.faceted(object,Vector3(0,1.6,0),Vector3(0.25,0.5,0.25),Color("80daca"),1)
+			preload("res://scripts/visuals/heartfire.gd").flame(object,Vector3(0,1.6,0),0.5)
 		else:
 			Geo.box(object,Vector3(0,0.7,0),Vector3(0.7,1.4,0.25),Color("7d9290"))
 		var label := LocalizedWorldLabel.new()

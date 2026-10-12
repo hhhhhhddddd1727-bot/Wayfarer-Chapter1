@@ -36,7 +36,8 @@
     },
     "lore": [
       "We will remember the expedition by their names, not by the day they vanished. Tomorrow I will set a place for each at our table.",
-      "Before the silence, the bells rang at dusk. Even strangers knew the road home."
+      "Before the silence, the bells rang at dusk. Even strangers knew the road home.",
+      "That flame pendant... keep it safe. Our Waystone sometimes remembers what we cannot."
     ]
   },
   "bram": {
@@ -77,7 +78,8 @@
     "lore": [
       "That seal carries my sister’s mark. I thought the expedition lost it years ago.",
       "They went to silence the shrine during a storm. Only the seal returned. Their camp lies west of the forest waystone.",
-      "The Windheart… and her last message. She chose to shelter the village, even when the gate shut behind her."
+      "The Windheart… and her last message. She chose to shelter the village, even when the gate shut behind her.",
+      "Windheart is our name for an ember of the old Heartfire. The Bellkeepers kept that flame alive."
     ]
   },
   "mira": {
@@ -200,7 +202,8 @@
       -107
     ],
     "lore": [
-      "The cave’s seasonal murals preserve the ward. Its keepers renewed it each spring."
+      "The cave’s seasonal murals preserve the ward. Its keepers renewed it each spring.",
+      "Valedorn vanished one hundred and twenty years ago. These Waystones once shared its Heartfire."
     ]
   },
   "oren": {

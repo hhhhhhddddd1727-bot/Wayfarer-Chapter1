@@ -1,6 +1,4 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 [ext_resource type="Script" path="res://scripts/opening_cinematic.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="2"]
 [node name="Opening" type="Node3D"]
 script = ExtResource("1")
-[node name="Courtyard" parent="." instance=ExtResource("2")]

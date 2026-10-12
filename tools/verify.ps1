@@ -15,7 +15,7 @@ function Invoke-Check([string]$Name, [string[]]$GodotArgs, [string]$Expected = '
 }
 Invoke-Check 'import' @('--editor','--import','--quit')
 Invoke-Check 'controller' @('--fixed-fps','60','--quit-after','15000','--script','res://tests/controller_tests.gd') 'RESULT: 32 checks, 0 failures'
-Invoke-Check 'opening' @('--fixed-fps','60','--quit-after','15000','--script','res://tests/opening_tests.gd') 'OPENING_RESULT: 30 checks, 0 failures'
+Invoke-Check 'opening' @('--fixed-fps','60','--quit-after','20000','--script','res://tests/opening_tests.gd') 'OPENING_RESULT: 70 checks, 0 failures'
 Invoke-Check 'adventure' @('--fixed-fps','60','--quit-after','15000','--script','res://tests/adventure_tests.gd') 'ADVENTURE_RESULT: 83 checks, 0 failures'
 Invoke-Check 'collision' @('--fixed-fps','60','--quit-after','15000','--script','res://tests/collision_tests.gd') 'COLLISION_RESULT: 86 checks, 0 failures'
 Invoke-Check 'milestone3' @('--fixed-fps','60','--quit-after','15000','--script','res://tests/milestone3_tests.gd') 'MILESTONE3_RESULT: 58 checks, 0 failures'
@@ -39,3 +39,4 @@ Invoke-Check 'exit' @('--script','res://tests/exit_smoke.gd') 'EXIT_SMOKE:'
 Invoke-Check 'main-menu' @('--quit-after','90')
 Invoke-Check 'game' @('res://scenes/game.tscn','--quit-after','120')
 Write-Host 'All checks passed.'
+

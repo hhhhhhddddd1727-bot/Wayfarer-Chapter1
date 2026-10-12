@@ -30,3 +30,10 @@ procedural monsters are replaced. Stone recoloring and bell badge are original
 runtime adaptations, not claims of authorship of the source models.
 
 The player hand-attached Skeleton Blade is also CC0 KayKit Skeletons, documented in monsters/PROVENANCE.md. Blade trails, combo color effects, heavy charging and impact rings are original runtime visuals.
+
+Grand opening (2026-10-13): original camera choreography, architectural sets,
+flame/pendant geometry, gown/crown decorations and effect animation are project
+work. Characters use the existing CC0 KayKit Rogue rig, private libraries and
+materials; creatures reuse the licensed chapter models. No reference-board
+pixels or copyrighted game models were copied. See audio/cinematic/PROVENANCE.md
+for original score, sound design and offline-generated narration provenance.

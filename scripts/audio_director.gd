@@ -47,6 +47,17 @@ func _ready() -> void:
 func audible() -> bool:
 	return DisplayServer.get_name()!="headless" and not muted_for_tests
 
+func begin_cinematic() -> void:
+	scene_mode = "cinematic"
+	encounter_hold = 0
+	victory_remaining = 0
+	if fade and fade.is_valid(): fade.kill()
+	for voice in music: voice.stop()
+	cue.stop()
+	for voice in get_tree().get_nodes_in_group("combat_sounds"): voice.queue_free()
+	current = ""
+	desired = ""
+
 func request(track: String) -> void:
 	if not track in TRACKS or track=="victory": return
 	desired = track

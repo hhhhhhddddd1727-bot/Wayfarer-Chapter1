@@ -1,0 +1,500 @@
+extends Node3D
+
+const Geo = preload("res://scripts/visuals/geo.gd")
+const Heart = preload("res://scripts/visuals/heartfire.gd")
+const Actor = preload("res://scripts/cinematic_actor.gd")
+const IVORY = Color("bdc1c2")
+const GOLD = Color("d6ad66")
+const BLUE = Color("283e5c")
+var city: Node3D
+var hall: Node3D
+var ruins: Node3D
+var wild: Node3D
+var city_buildings: Array[Node3D] = []
+var citizens: Array[Node3D] = []
+var echoes: Array[Node3D] = []
+var queen: Node3D
+var child: Node3D
+var king: Node3D
+var scholar: Node3D
+var flame: Node3D
+var garden_stone: MeshInstance3D
+var ruin_stone: MeshInstance3D
+var core_light: OmniLight3D
+var shockwave: MeshInstance3D
+var fracture: Array[MeshInstance3D] = []
+var debris: Array[MeshInstance3D] = []
+var monsters: Array[Node3D] = []
+var monster_animators: Array[AnimationPlayer] = []
+var motes: CPUParticles3D
+var ash: CPUParticles3D
+var season_trees: Array[MeshInstance3D] = []
+var attendants: Array[Node3D] = []
+var rng := RandomNumberGenerator.new()
+
+func stage(label: String) -> Node3D:
+ var result := Node3D.new()
+ result.name = label
+ add_child(result)
+ return result
+
+func _ready() -> void:
+ rng.seed = 120180
+ city = stage("Valedorn")
+ hall = stage("RoyalHeartfireHall")
+ ruins = stage("ForgottenCapital")
+ wild = stage("TheHollow")
+ build_city()
+ build_hall()
+ build_ruins()
+ build_wilderness()
+
+func actor(parent: Node3D,role: String,at: Vector3,turn: float = 0.0) -> Node3D:
+ var result := Node3D.new()
+ result.set_script(Actor)
+ result.role = role
+ result.position = at
+ result.rotation.y = turn
+ parent.add_child(result)
+ return result
+
+func arch(parent: Node3D,at: Vector3,width: float,height: float,depth: float,color: Color) -> void:
+ # Original voussoir arch, open passage; no filler box behind the opening.
+ var radius := width*0.5
+ for x in [-radius,radius]:
+  Geo.box(parent,at+Vector3(x,(height-radius)*0.5,0),Vector3(0.55,height-radius,depth),color)
+ for i in 16:
+  var theta := PI*(i+0.5)/16
+  var stone := Geo.box(parent,at+Vector3(cos(theta)*radius,height-radius+sin(theta)*radius,0),Vector3(radius*PI/16+0.05,0.5,depth),color)
+  stone.rotation.z = theta-PI*0.5
+
+func ring(parent: Node3D,at: Vector3,radius: float,color: Color,thickness: float = 0.06) -> MeshInstance3D:
+ var mesh := TorusMesh.new()
+ mesh.inner_radius = radius-thickness
+ mesh.outer_radius = radius+thickness
+ mesh.rings = 48
+ mesh.ring_segments = 8
+ return Geo.mesh(parent,mesh,at,color,Vector3.ONE,0.7)
+
+func tower(parent: Node3D,at: Vector3,height: float,radius: float,ruined: bool = false) -> void:
+ Geo.cylinder(parent,at+Vector3(0,height*0.5,0),radius,height,IVORY,0.86,12)
+ for level in [0.25,0.6,0.88]:
+  Geo.cylinder(parent,at+Vector3(0,height*level,0),radius*1.06,0.25,GOLD,1,12)
+ if not ruined:
+  Geo.cylinder(parent,at+Vector3(0,height+radius*1.4,0),radius*1.4,radius*3.0,BLUE,0,12)
+  Geo.cylinder(parent,at+Vector3(0,height+radius*3,0),0.10,2.0,GOLD,0,8)
+ for y in [height*0.3,height*0.62]:
+  for i in 6:
+   var angle := TAU*i/6
+   var pane := Geo.box(parent,at+Vector3(sin(angle)*radius,y,cos(angle)*radius),Vector3(0.5,1.5,0.08),Color("f5d19a") if not ruined else Color("334450"))
+   pane.rotation.y = angle
+
+func palace(parent: Node3D,ruined: bool = false) -> void:
+ var base := Vector3(0,7,-35)
+ Geo.box(parent,base+Vector3(0,7,0),Vector3(22,14,14),IVORY.darkened(0.18) if ruined else IVORY)
+ Geo.box(parent,base+Vector3(0,14,0),Vector3(25,0.7,16),GOLD if not ruined else IVORY)
+ for x in [-12,-7,7,12]: tower(parent,base+Vector3(x,0,0),28 if abs(x)==7 else 21,1.6,ruined)
+ tower(parent,base+Vector3(0,0,-4),41 if not ruined else 23,2.2,ruined)
+ for x in [-10,-5,5,10]:
+  Geo.box(parent,base+Vector3(x,7,7.8),Vector3(.5,14,1.2),IVORY)
+  Geo.cylinder(parent,base+Vector3(x,15,7.8),.5,3,GOLD,0,6)
+ var rose := ring(parent,base+Vector3(0,11,7.3),2.1,GOLD,.13)
+ rose.rotation.x = PI*.5
+ for i in 8:
+  var angle := TAU*i/8
+  Geo.beam(parent,base+Vector3(0,11,7.4),base+Vector3(cos(angle)*2,11+sin(angle)*2,7.4),.045,GOLD)
+ Geo.faceted(parent,base+Vector3(0,11,7.25),Vector3(1.9,1.9,.04),Color("75aab7") if not ruined else Color("233c46"))
+ for x in range(-9,10,3):
+  arch(parent,base+Vector3(x,0,7.2),2.2,8,0.6,GOLD if not ruined else IVORY)
+  Geo.box(parent,base+Vector3(x,9,7.05),Vector3(1.1,2.5,0.1),Color("ffd79f") if not ruined else Color("233641"))
+ for y in [4,11]: Geo.box(parent,base+Vector3(0,y,7.15),Vector3(22,0.18,0.4),GOLD)
+
+func build_city() -> void:
+ var landscape := Node3D.new()
+ city.add_child(landscape)
+ var terrain := SurfaceTool.new()
+ terrain.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for z in range(-180,141,10):
+  for x in range(-180,181,10):
+   var points: Array[Vector3] = []
+   for offset in [Vector2(0,0),Vector2(10,0),Vector2(0,10),Vector2(10,10)]:
+    var px: float = x+offset.x
+    var pz: float = z+offset.y
+    var outside := smoothstep(48,90,Vector2(px,pz+25).length())
+    var y := -2+outside*(5+sin(px*.06)*5+cos(pz*.052)*4)
+    if pz>17 and pz<43: y = -4.2
+    points.append(Vector3(px,y,pz))
+   Geo.triangle(terrain,points[0],points[1],points[2])
+   Geo.triangle(terrain,points[1],points[3],points[2])
+ Geo.mesh(landscape,terrain.commit(),Vector3.ZERO,Color("5c7459"))
+ # Three stepped terraces and open arched causeway produce a strong silhouette.
+ for row in 3:
+  var z := -row*16.0
+  Geo.box(landscape,Vector3(0,row*2.4-1,z),Vector3(66-row*14,2,16),Color("899398"))
+  for x in [-33+row*7,33-row*7]:
+   Geo.box(landscape,Vector3(x,row*2.4+1,z),Vector3(0.6,2.4,16),IVORY)
+   for k in 8: Geo.box(landscape,Vector3(x,row*2.4+2.7,z-7+k*2),Vector3(0.9,0.8,0.7),IVORY)
+ for i in 6:
+  arch(landscape,Vector3(0,-3,13+i*5),7,7,1,IVORY)
+ Geo.box(landscape,Vector3(0,1,25),Vector3(8,0.65,35),IVORY)
+ for x in [-4,4]:
+  Geo.box(landscape,Vector3(x,1.9,25),Vector3(0.35,1.5,35),IVORY)
+  for z in range(10,44,4):
+   Geo.box(landscape,Vector3(x,2.8,z),Vector3(0.7,0.7,0.7),GOLD)
+   Geo.faceted(landscape,Vector3(x,3.45,z),Vector3(0.18,0.32,0.18),Color("96e8db")).material_override = Geo.mat(Color("96e8db"),1.0)
+ var water := Geo.box(landscape,Vector3(0,-3.2,29),Vector3(340,0.12,27),Color("42858f"))
+ var water_mat := Geo.mat(Color("42858f")).duplicate() as StandardMaterial3D
+ water_mat.metallic = 0.35
+ water_mat.roughness = 0.24
+ water.material_override = water_mat
+ for i in 36:
+  var x := (i%2*2-1)*(13+(i/2%6)*2.8)
+  var z := 3-(i/12)*16-(i/2%6)*2.0
+  var building := Node3D.new()
+  city.add_child(building)
+  building.position = Vector3(x,float(i/12)*2.4,z)
+  building.scale = Vector3.ONE*(.70+float(i%4)*.085)
+  Geo.box(building,Vector3(0,3.5,0),Vector3(5,7,6),IVORY if i%2 else Color("c9b69a"))
+  # Roof cones and gables, golden cornices, window surrounds, buttresses.
+  Geo.cylinder(building,Vector3(0,8.5,0),4,4,BLUE,0,4).rotation.y = PI/4
+  for y in [0.3,3.5,7]: Geo.box(building,Vector3(0,y,3.1),Vector3(5.4,0.2,0.25),GOLD)
+  for bx in [-2.55,2.55]: Geo.box(building,Vector3(bx,3.5,0),Vector3(0.25,7.2,6.4),GOLD)
+  for wx in [-1.5,0,1.5]:
+   for wy in [2,5]:
+    Geo.box(building,Vector3(wx,wy,3.07),Vector3(0.8,1.4,0.09),Color("f4c785"))
+    arch(building,Vector3(wx,wy-0.9,3.2),1,2,0.16,GOLD)
+  StaticVisualBatch.build(building)
+  city_buildings.append(building)
+ var palace_node := Node3D.new()
+ city.add_child(palace_node)
+ palace(palace_node)
+ StaticVisualBatch.build(palace_node)
+ city_buildings.append(palace_node)
+ # Ordered avenue, garden terraces, planters and small trees soften masonry.
+ for i in range(0,24):
+  var z := 8-i*2
+  Geo.box(landscape,Vector3(0,.09+floorf(float(i)/8)*2.4,z),Vector3(7,.12,1.8),Color("847f77"))
+ for x in [-9,9]:
+  for z in [2,-11,-25]:
+   var y := 0.0 if z==2 else 2.4 if z==-11 else 4.8
+   Geo.box(landscape,Vector3(x,y+.25,z),Vector3(2,.5,3),GOLD)
+   Geo.cylinder(landscape,Vector3(x,y+2,z),.15,3.5,Color("4b4542"),.65,8)
+   Geo.faceted(landscape,Vector3(x,y+4,z),Vector3(1.2,1.8,1.2),Color("608b6a"))
+ for i in 34:
+  var x := (i%2*2-1)*(45+float(i%6)*7)
+  var z := -65+float(i/2)*6
+  var y := 6+sin(x*.06)*5+cos(z*.052)*4
+  Geo.cylinder(landscape,Vector3(x,y+2,z),.22,4,Color("4b4542"),.65,7)
+  Geo.faceted(landscape,Vector3(x,y+4,z),Vector3(2.8,3.2,2.8),Color("466f62"),i%3)
+ for i in 9:
+  var x := -52+i*13.0
+  Geo.faceted(landscape,Vector3(x,6,-100-abs(x)*0.2),Vector3(20,23+float(i%3)*11,16),Color("607789"),i%3)
+ StaticVisualBatch.build(landscape)
+ for i in 7:
+  citizens.append(actor(city,"citizen",Vector3(-1.8+(i%3)*1.8,1.35,12+i*3),PI if i%2 else 0.0))
+ var garden := Node3D.new()
+ garden.position = Vector3.ZERO
+ city.add_child(garden)
+ for i in 5:
+  var angle := TAU*i/5
+  var p := Vector3(cos(angle)*8,0,sin(angle)*8)
+  var crystal := Heart.waystone(garden,p,1.8)
+  crystal.material_override = Geo.mat(Color("92e3ce"),1)
+  Geo.beam(garden,p+Vector3.UP*0.08,Vector3(0,0.08,0),0.045,Color("68c8c1"))
+ garden_stone = Heart.waystone(garden,Vector3.ZERO,2.4)
+ garden_stone.material_override = Geo.mat(Color("92e3ce"),1.4)
+
+func build_hall() -> void:
+ var architecture := Node3D.new()
+ hall.add_child(architecture)
+ Geo.box(architecture,Vector3(0,-0.35,-5),Vector3(36,0.7,46),Color("334859"))
+ for x in [-11,-5,5,11]: Geo.box(architecture,Vector3(x,0.01,-5),Vector3(0.06,0.03,44),GOLD)
+ for z in range(-24,18,4): Geo.box(architecture,Vector3(0,0.02,z),Vector3(26,0.03,0.05),GOLD)
+ for x in [-13,13]:
+  for z in range(-23,18,7):
+   Geo.cylinder(architecture,Vector3(x,4.5,z),0.75,9,IVORY,0.82,16)
+   for y in [0.4,3,8.8]: Geo.cylinder(architecture,Vector3(x,y,z),0.95,0.3,GOLD,1,16)
+   if x<0: arch(architecture,Vector3(0,0,z),26,22,0.6,GOLD)
+   var banner := Geo.box(architecture,Vector3(x*1.005,10,z+1),Vector3(0.08,4,1.3),BLUE)
+   banner.rotation.y = 0.2
+ # Vaulted ceiling: connected rib bays and a dark blue roof surface.
+ var vault := SurfaceTool.new()
+ vault.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for i in 32:
+  var a := PI*i/32
+  var b := PI*(i+1)/32
+  var p := Vector3(cos(a)*13.2,9+sin(a)*13.2,0)
+  var q := Vector3(cos(b)*13.2,9+sin(b)*13.2,0)
+  Geo.triangle(vault,p+Vector3(0,0,-26),q+Vector3(0,0,-26),p+Vector3(0,0,18))
+  Geo.triangle(vault,q+Vector3(0,0,-26),q+Vector3(0,0,18),p+Vector3(0,0,18))
+ var ceiling := Geo.mesh(architecture,vault.commit(),Vector3.ZERO,BLUE)
+ var ceiling_mat := Geo.mat(BLUE).duplicate() as StandardMaterial3D
+ ceiling_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+ ceiling.material_override = ceiling_mat
+ for x in [-16,16]:
+  Geo.box(architecture,Vector3(x,7,-5),Vector3(1,14,46),Color("465269"))
+ for x in [-8,0,8]:
+  arch(architecture,Vector3(x,0,-25),7,17,1,IVORY)
+  Geo.box(architecture,Vector3(x,9,-25.3),Vector3(5,13,0.08),Color("405f75"))
+  for y in [4,8,12,15]: Geo.box(architecture,Vector3(x,y,-25.15),Vector3(5.5,0.08,0.15),GOLD)
+  Geo.box(architecture,Vector3(x,9,-25.1),Vector3(0.1,14,0.15),GOLD)
+ for i in 5:
+  Geo.cylinder(architecture,Vector3(0,0.11+i*0.14,-8),5.6-i*.4,0.28,IVORY if i%2 else Color("496274"),1,48)
+ for radius in [3.5,5.1,6.5]: ring(architecture,Vector3(0,0.06,-8),radius,GOLD,0.035)
+ # Eight ceremonial supports cradle the flame, leaving the foreground open.
+ for i in 8:
+  var angle := TAU*i/8
+  var p := Vector3(cos(angle)*3.6,0,sin(angle)*3.6-8)
+  Geo.cylinder(architecture,p+Vector3.UP*1.6,0.28,3.2,IVORY,0.6,12)
+  Geo.beam(architecture,p+Vector3.UP*3.1,Vector3(p.x*.45,4.7,-8+(p.z+8)*.45),0.10,GOLD)
+ for x in [-7,7]:
+  Geo.cylinder(architecture,Vector3(x,0.5,3),1,1,IVORY,0.8,16)
+  Geo.faceted(architecture,Vector3(x,1.5,3),Vector3(0.18,0.6,0.18),Color("ffb861")).material_override = Geo.mat(Color("ffb861"),1.7)
+ # Research table with charts, carved staves and an incomplete binding circle.
+ Geo.box(architecture,Vector3(-2,0.9,-1),Vector3(3,0.15,1.8),Color("473945"))
+ for x in [-3.2,-0.8]: Geo.box(architecture,Vector3(x,0.45,-1),Vector3(0.15,0.9,1.5),GOLD)
+ for i in 4: Geo.box(architecture,Vector3(-3+i*.6,1,-1),Vector3(.45,.02,.65),Color("d4c49f"))
+ ring(architecture,Vector3(-1.8,1.04,-1),0.5,Color("68ccc4"),.02)
+ # Queen's side aisle: carved window, hanging blue drape, bench and candles.
+ arch(architecture,Vector3(5,0,0),5,7,.3,GOLD)
+ Geo.box(architecture,Vector3(7.9,2.2,3),Vector3(.12,4.5,5),BLUE)
+ Geo.box(architecture,Vector3(4.4,.55,3),Vector3(2,.15,.8),IVORY)
+ for x in [3.7,5.1]: Geo.box(architecture,Vector3(x,.25,3),Vector3(.12,.5,.65),GOLD)
+ StaticVisualBatch.build(architecture)
+ flame = Heart.flame(hall,Vector3(0,7,-8),2.6)
+ for i in 3:
+  var halo := ring(flame,Vector3(0,.2,0),.8+i*.23,GOLD,.025)
+  halo.rotation_degrees = Vector3(70+i*15,i*60,25)
+ core_light = OmniLight3D.new()
+ hall.add_child(core_light)
+ core_light.position = Vector3(0,6,-8)
+ core_light.light_color = Color("ffc17c")
+ core_light.omni_range = 26
+ core_light.light_energy = 3
+ queen = actor(hall,"queen",Vector3(4.2,0,3),-PI*.5)
+ child = actor(hall,"child",Vector3(5.3,.62,3),PI*.5)
+ king = actor(hall,"king",Vector3(3,0,-1),0.7)
+ scholar = actor(hall,"scholar",Vector3(-2,0,-2),PI)
+ for i in 4: attendants.append(actor(hall,"citizen",Vector3(-8+i*5,0,-17),PI))
+ shockwave = ring(hall,Vector3(0,6,-8),1,Color("e2d7ff"),.08)
+ var wave_mat := Geo.mat(Color("c3a9ff"),1.5).duplicate() as StandardMaterial3D
+ wave_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+ wave_mat.albedo_color.a = .65
+ shockwave.material_override = wave_mat
+ shockwave.hide()
+ for i in 12:
+  var beam := Geo.beam(hall,Vector3(0,7,-8),Vector3(cos(i)*5,4+sin(i*3)*3,-8+sin(i)*6),0.045,Color("b9a4ff"))
+  beam.material_override = Geo.mat(Color("c5acff"),2.0)
+  beam.hide()
+  fracture.append(beam)
+ motes = particles(hall,Vector3(0,6,-8),180,Color("ffd98e"),Vector3.UP,Vector3(3,4,3),1.2,4)
+ for i in 32:
+  var piece := Geo.faceted(hall,Vector3.ZERO,Vector3.ONE*rng.randf_range(.12,.4),Color("a5a2b9"),i%3)
+  piece.hide()
+  debris.append(piece)
+
+func particles(parent: Node3D,at: Vector3,count: int,color: Color,direction: Vector3,volume: Vector3,speed: float,lifetime: float) -> CPUParticles3D:
+ var p := CPUParticles3D.new()
+ parent.add_child(p)
+ p.position = at
+ p.amount = count
+ p.lifetime = lifetime
+ p.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+ p.emission_box_extents = volume
+ p.direction = direction
+ p.spread = 30
+ p.gravity = Vector3.ZERO
+ p.initial_velocity_min = speed*.6
+ p.initial_velocity_max = speed
+ p.scale_amount_min = .02
+ p.scale_amount_max = .07
+ var sphere := SphereMesh.new()
+ sphere.radius = 1
+ sphere.height = 2
+ p.mesh = sphere
+ p.mesh.material = Geo.mat(color,1)
+ p.color = color
+ return p
+
+func build_ruins() -> void:
+ var static_root := Node3D.new()
+ ruins.add_child(static_root)
+ Geo.box(static_root,Vector3(0,-.5,-12),Vector3(110,1,110),Color("4b5b59"))
+ palace(static_root,true)
+ for i in 10:
+  var x := -25+i*5.5
+  var h := 3.0+float(i%4)*1.1
+  var column := Geo.cylinder(static_root,Vector3(x,h*.5,-12+sin(i)*8),.65,h,IVORY.darkened(.22),.8,9)
+  column.rotation.z = sin(i*4)*.12
+ for i in 85:
+  Geo.faceted(static_root,Vector3(rng.randf_range(-40,40),.2,rng.randf_range(-35,20)),Vector3(rng.randf_range(.3,1.1),rng.randf_range(.2,.7),rng.randf_range(.4,1.1)),Color("667571"),i%3)
+ for i in 16:
+  var p := Vector3(-30+i*4,0,-17-abs(sin(i))*15)
+  Geo.cylinder(static_root,p+Vector3.UP*3,.3,6,Color("443d43"),.55,7)
+  var leaves := Geo.faceted(ruins,p+Vector3.UP*6,Vector3(2.5,3,2.5),Color("596e68"),i%3)
+  season_trees.append(leaves)
+  Geo.beam(static_root,p+Vector3.UP*3,p+Vector3(1.7,5,0),.12,Color("443d43"))
+ for i in 12:
+  Geo.beam(static_root,Vector3(-13+i*.5,0,-28),Vector3(-13+i*.5,8,-29+sin(i)),.09,Color("54685c"))
+ StaticVisualBatch.build(static_root)
+ ruin_stone = Heart.waystone(ruins,Vector3.ZERO,1.8)
+ ruin_stone.material_override = Geo.mat(Color("7795ab"),.1)
+ for i in 3:
+  var echo := actor(ruins,"citizen",Vector3(-3+i*3,0,-2),float(i))
+  for mesh in echo.model.find_children("*","MeshInstance3D",true,false):
+   for surface in mesh.mesh.get_surface_count():
+    var mat := mesh.get_active_material(surface) as StandardMaterial3D
+    mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    mat.albedo_color = Color(.5,.8,.9,.25)
+    mat.emission_enabled = true
+    mat.emission = Color("5faabb")
+  echoes.append(echo)
+ ash = particles(ruins,Vector3(0,8,-8),150,Color("b5b4b0"),Vector3.DOWN,Vector3(28,8,28),.5,9)
+
+func build_wilderness() -> void:
+ var scenery := Node3D.new()
+ wild.add_child(scenery)
+ Geo.box(scenery,Vector3(0,-.2,0),Vector3(60,.4,60),Color("253c3c"))
+ for i in 24:
+  var x := (i%2*2-1)*rng.randf_range(4,18)
+  var z := rng.randf_range(-24,16)
+  Geo.cylinder(scenery,Vector3(x,4,z),.35,8,Color("3d3e46"),.5,9)
+  Geo.faceted(scenery,Vector3(x,8,z),Vector3(2.3,3.8,2.3),Color("294e50"),i%3)
+  Geo.beam(scenery,Vector3(x,5,z),Vector3(x-signf(x)*1.8,7,z+.3),.2,Color("3d3e46"))
+ for i in 14: Geo.faceted(scenery,Vector3(rng.randf_range(-7,7),.4,rng.randf_range(-5,10)),Vector3(1.2,.7,1),Color("435e61"),i%3)
+ arch(scenery,Vector3(0,0,-6),7,6,1,IVORY.darkened(.3))
+ StaticVisualBatch.build(scenery)
+ for i in 3:
+  var wrapper := Node3D.new()
+  wild.add_child(wrapper)
+  var scene: PackedScene = [preload("res://assets/monsters/orc.glb"),preload("res://assets/monsters/mushnub.glb"),preload("res://assets/monsters/stone-warrior.glb")][i]
+  var model := scene.instantiate()
+  wrapper.add_child(model)
+  model.scale = Vector3.ONE*[.59,.395,1.0][i]
+  model.rotation.y = PI
+  var ap: AnimationPlayer = model.find_child("AnimationPlayer",true,false)
+  ap.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
+  for library_name in ap.get_animation_library_list():
+   var library := ap.get_animation_library(library_name).duplicate(true) as AnimationLibrary
+   ap.remove_animation_library(library_name)
+   ap.add_animation_library(library_name,library)
+   for clip_name in library.get_animation_list():
+    var clip := library.get_animation(clip_name)
+    for track in range(clip.get_track_count()-1,-1,-1):
+     var path := str(clip.track_get_path(track))
+     if path.ends_with(":Root") or path.ends_with(":root") or path.ends_with(":Body"): clip.remove_track(track)
+  var names := ap.get_animation_list()
+  for name in names:
+   if str(name).get_slice("|",1) in ["Walk","Run"] or name=="Walking_A":
+    ap.play(name)
+    break
+  monsters.append(wrapper)
+  monster_animators.append(ap)
+
+func update(time: float,id: String) -> void:
+ city.visible = id in ["capital","bridge","network","silence"]
+ hall.visible = id in ["heartfire","research","ritual","farewell","interruption","rupture"]
+ ruins.visible = id in ["years","memories"]
+ wild.visible = id=="hollow"
+ core_light.light_energy = (2.8+sin(time*2.4)*.3) if hall.visible else 0
+ flame.position.y = 7+sin(time*.7)*.25
+ flame.rotation.y = time*.12
+ garden_stone.rotation.y = time*.2
+ motes.emitting = hall.visible
+ ash.emitting = ruins.visible
+ for i in citizens.size():
+  var citizen := citizens[i]
+  citizen.position.z = 11+fmod(time*(.65 if i%2 else -.6)+i*4+50,27)
+  citizen.pose("Walking_A",time*.65)
+ var failing := clampf((time-49)/13,0,1)
+ if id=="heartfire" or id=="research":
+  flame.scale = Vector3.ONE*(2.6-failing*.3)
+  core_light.light_energy *= 1-failing*.65+sin(time*9)*failing*.12
+ for i in attendants.size():
+  attendants[i].pose("Block" if rupture_phase(time)>0 else "Idle",time+i*.7,.4)
+ king.pose("Use_Item" if id=="research" else "Idle",fmod(time,4),.4)
+ scholar.pose("Interact" if id=="research" else "Spellcasting",time if id!="research" else fmod(time-49,3.5),.2)
+ king.position = Vector3(3,0,-1)
+ scholar.position = Vector3(-2,0,-2)
+ if id in ["ritual","interruption","rupture"]:
+  scholar.position = Vector3(-3,0,-5)
+  scholar.rotation.y = -PI*.25
+  king.position = Vector3(3,0,-5)
+ queen.position = Vector3(4.2,0,3)
+ queen.rotation.y = -PI*.5
+ child.position = Vector3(5.3,.62,3)
+ child.visible = id in ["farewell","heartfire","research","ritual"]
+ queen.pose("Idle",time,1)
+ child.pose("Sit_Chair_Idle",time,1)
+ if id=="farewell":
+  var phase := time-77
+  # Lower to the child's eye level; reach, then hold a protective embrace.
+  queen.position.y = -.20*smoothstep(0,3,phase)
+  queen.pose("Idle",time,1)
+  queen.embrace(child,smoothstep(0,5,phase))
+  queen.rotation.z = -.12*smoothstep(1,4,phase)
+  child.pose("Sit_Chair_Idle",time,1)
+  child.rotation.y = PI*.5
+ elif id=="interruption":
+  var phase := time-90
+  queen.position = Vector3(4.2,0,3).lerp(Vector3(1.8,0,-3),smoothstep(0,7,phase))
+  queen.rotation.y = .4
+  queen.pose("Running_A",phase*.8)
+  queen.rotation.z = 0
+ else: queen.rotation.z = 0
+ var rupture := clampf((time-98)/9,0,1) if id=="rupture" else 0.0
+ if rupture>0:
+  core_light.light_energy = 3+rupture*9
+  flame.scale = Vector3.ONE*(2.6+rupture*2)
+  flame.rotation.z = sin(time*15)*rupture*.17
+  queen.pose("Block",minf(time-98,.7))
+  king.pose("Hit_A",minf(time-98,.3))
+  scholar.pose("Spellcast_Raise",minf(time-98,.9))
+ shockwave.visible = rupture>.43
+ shockwave.scale = Vector3(1+maxf(0,rupture-.43)*65,1,1+maxf(0,rupture-.43)*65)
+ for i in fracture.size():
+  var beam := fracture[i]
+  beam.visible = rupture>.12
+  beam.scale.x = .7+sin(time*18+i)*.25
+  beam.rotation.z = sin(time*9+i)*rupture*.13
+ for i in debris.size():
+  var piece := debris[i]
+  piece.visible = rupture>.35
+  var flight := maxf(0,time-101-i*.025)
+  var angle := i*2.4
+  piece.position = Vector3(cos(angle)*flight*3,6+flight*2-flight*flight*.5,-8+sin(angle)*flight*3)
+  piece.rotation = Vector3(time+i,time*.3+i,time*.8)
+ if id=="silence":
+  var loss := smoothstep(107.2,112,time)
+  for i in city_buildings.size():
+   city_buildings[i].position.y = (float(i/12)*2.4 if i<36 else 0)-loss*(15+i*.25)
+   city_buildings[i].rotation.z = loss*sin(i*3)*.25
+  for citizen in citizens: citizen.hide()
+ else:
+  for i in city_buildings.size():
+   city_buildings[i].position.y = float(i/12)*2.4 if i<36 else 0
+   city_buildings[i].rotation.z = 0
+  for citizen in citizens: citizen.show()
+ if id=="years":
+  var season := (time-113)/14
+  for tree in season_trees:
+   tree.material_override = Geo.mat(Color("7b875a").lerp(Color("8c6959"),sin(season*PI*4)*.5+.5))
+ for i in echoes.size():
+  echoes[i].pose("Idle",time,.5)
+  echoes[i].visible = id=="memories" and time<135+i*.8
+  var alpha := .27*(1-smoothstep(129+i,135+i*.8,time))
+  for mesh in echoes[i].model.find_children("*","MeshInstance3D",true,false):
+   for surface in mesh.mesh.get_surface_count():
+    var mat := mesh.get_active_material(surface) as StandardMaterial3D
+    mat.albedo_color.a = alpha
+ ruin_stone.rotation.y = time*.1
+ ruin_stone.material_override = Geo.mat(Color("7795ab"),maxf(0,.15+sin(time*7)*.12))
+ for i in monsters.size():
+  monsters[i].position = Vector3(-2.4+i*2.5,0,-5+clampf(time-139,0,12)*(.45-i*.06))
+  monsters[i].rotation.y = PI+.10*sin(time*.3+i)
+  var ap := monster_animators[i]
+  if ap.current_animation!="": ap.seek(fmod(time,ap.current_animation_length),true)
+
+
+func rupture_phase(time: float) -> float:
+ return clampf((time-98)/9,0,1) if time>=98 and time<107 else 0.0

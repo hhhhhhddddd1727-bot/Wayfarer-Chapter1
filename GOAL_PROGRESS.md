@@ -11,6 +11,11 @@ HUD after full watch and responded to Escape. Details: evidence/grand-opening/dr
 Updated EXE click-skip also reached gameplay. Both renderers now pass all nine
 focused drama checks. Actual saved preferences, bindings, save and backup remain
 unchanged. No newly downloaded character model is included in this checkpoint.
+Drama source/Windows archives use runtime commit 8cc4231. Both extracted and
+passed CRC/all manifest hashes; source has 662 hashed files and fresh import,
+70 opening checks and nine drama checks all pass. Windows package contains the
+exact independently tested EXE. See drama-pass/package-validation.txt. Later
+validation commits add documentation only; the full goal remains active.
 
 Current runtime changes are confined to the cinematic. No save schema, gameplay
 rewards, controls, player/controller API, audio stems or later chapters changed.

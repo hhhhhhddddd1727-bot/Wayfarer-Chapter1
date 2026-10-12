@@ -8,6 +8,10 @@ drama 9/0 pass. Independent updated-EXE full watch reached gameplay and physical
 Escape opened pause. See evidence/grand-opening/drama-pass/README.md. This remains
 a partial art delivery: character proportions/faces and the wider overhaul are
 unfinished. The ArtPass ZIP names below preserve the preceding checkpoint.
+Current checkpoint archives: builds/Wayfarer-GrandOpening-DramaPass-Windows.zip
+and builds/Wayfarer-GrandOpening-DramaPass-Source.zip. Both are extracted/hash
+verified; clean extracted source passes import and 70 opening/nine drama checks.
+Archive runtime commit is 8cc4231; later validation wording does not change it.
 
 Wayfarer's existing Chapter 1 now opens with The Last Light of Aetherfall: an
 approximately three-minute real-time animated 3D introduction. Valedorn's gold

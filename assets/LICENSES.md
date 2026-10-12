@@ -1,9 +1,11 @@
 # Asset provenance
 Terrain, environment, NPC geometry, shaders, legacy poses, trails, particles
 and music/SFX are original procedural work authored for Wayfarer. The revised
-player uses Kay Lousberg's CC0 KayKit Rogue, its texture and authored skeletal
-animations. See kaykit/PROVENANCE.md and kaykit/LICENSE.txt for sources, hashes
-and rights. No paid assets are included. Reference images supply art direction;
+player and cinematic cast use Quaternius CC0 human outfits, heads/hair and
+animation libraries; see humans/PROVENANCE.md and its four license notices.
+Backward locomotion adapts the existing CC0 KayKit Rogue clips; see
+kaykit/PROVENANCE.md and kaykit/LICENSE.txt for sources, hashes and rights.
+No paid assets are included. Reference images supply art direction;
 their pixels/assets are not included.
 Godot primitives are used for original environment props.
 Satchel/forge item icons are original 2D silhouettes drawn by project code.
@@ -29,7 +31,10 @@ and CC0-1.0.txt. Their modeled bodies/rigs/clips are imported assets; the old
 procedural monsters are replaced. Stone recoloring and bell badge are original
 runtime adaptations, not claims of authorship of the source models.
 
-The player hand-attached Skeleton Blade is also CC0 KayKit Skeletons, documented in monsters/PROVENANCE.md. Blade trails, combo color effects, heavy charging and impact rings are original runtime visuals.
+The player's fitted steel blade and skinned travel cloak are original project
+geometry. The older hand-attached Skeleton Blade remains a CC0 KayKit Skeletons
+asset documented in monsters/PROVENANCE.md. Blade trails, combo color effects,
+heavy charging and impact rings are original runtime visuals.
 
 Grand opening (2026-10-13): original camera choreography, architectural sets,
 flame/pendant geometry, gown/crown decorations and effect animation are project

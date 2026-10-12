@@ -17,7 +17,8 @@ func frames(count: int):
   await process_frame
 func capture(label: String):
  if not native: return
- await RenderingServer.frame_post_draw
+ await create_timer(0,true).timeout
+ RenderingServer.force_draw(false)
  root.get_texture().get_image().save_png("res://test-artifacts/revision-"+label+suffix+".png")
 func run():
  native = DisplayServer.get_name()!="headless"
@@ -32,11 +33,11 @@ func run():
  game.set_paused(false)
  for foe in get_nodes_in_group("enemies"): foe.set_physics_process(false)
  var world: Node3D=game.get_node("Courtyard")
- check(p.visual.skeleton.get_bone_count()==41,"imported articulated skeleton")
- check(p.visual.animator.get_animation_list().size()>=75,"authored animation library loaded")
+ check(p.visual.skeleton.get_bone_count()==65,"imported articulated skeleton")
+ check(p.visual.animator.has_animation("Walking_Backwards") and p.visual.animator.has_animation("Running_Strafe_Left") and p.visual.animator.has_animation("1H_Melee_Attack_Heavy") and p.visual.animator.has_animation("Use_Item"),"authored movement/combat/action library loaded")
  check(p.visual.sword!=null and p.visual.sword.visible,"attached melee weapon visible")
  check(p.visual.clip=="Idle","authored idle selected")
- var bone: int=p.visual.skeleton.find_bone("lowerleg.l")
+ var bone: int=p.visual.bone_index("lowerleg.l")
  var before: Quaternion=p.visual.skeleton.get_bone_pose_rotation(bone)
  Input.action_press("move_forward")
  await frames(20)

@@ -43,7 +43,8 @@ func mouse(button: int) -> void:
 	event.pressed = false
 	Input.parse_input_event(event)
 func capture(label: String) -> void:
-	await RenderingServer.frame_post_draw
+	await create_timer(0,true).timeout
+	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png("res://test-artifacts/m4-"+label+suffix+".png")
 func reset_forest() -> void:
 	p.actions.reset()

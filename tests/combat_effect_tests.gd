@@ -26,7 +26,8 @@ func frames(n: int):
 		timings.append((Time.get_ticks_usec()-before)/1000.0)
 func capture(label: String):
 	if not native: return
-	await RenderingServer.frame_post_draw
+	await create_timer(0,true).timeout
+	RenderingServer.force_draw(false)
 	root.get_texture().get_image().save_png("res://test-artifacts/combat-"+label+".png")
 func reset(locked: bool):
 	p.actions.reset()

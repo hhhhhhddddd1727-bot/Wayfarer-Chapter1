@@ -10,7 +10,7 @@ def main():
  if subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain']).strip():raise SystemExit('Commit source before packaging')
  commit=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD']).decode().strip()
  files={exe.name:exe.read_bytes()}
- for name in ['GODOT-LICENSE.txt','GODOT-COPYRIGHT.txt','LICENSES.md','kaykit/LICENSE.txt','monsters/CC0-1.0.txt','monsters/KayKit-LICENSE.txt','fonts/OFL.txt','audio/cinematic/PROVENANCE.md']:
+ for name in ['GODOT-LICENSE.txt','GODOT-COPYRIGHT.txt','LICENSES.md','kaykit/LICENSE.txt','monsters/CC0-1.0.txt','monsters/KayKit-LICENSE.txt','fonts/OFL.txt','audio/cinematic/PROVENANCE.md','humans/PROVENANCE.md','humans/LICENSE-Base.txt','humans/LICENSE-Outfits.txt','humans/LICENSE-Animations.txt','humans/LICENSE-Actions.txt']:
   files['licenses/'+name]=(ROOT/'assets'/name).read_bytes()
  files['RELEASE_NOTES.md']=(ROOT/'CINEMATIC_RELEASE.md').read_bytes()
  files['Run-Compatibility.cmd']=('@echo off\r\n"%~dp0'+exe.name+'" --rendering-method gl_compatibility\r\n').encode()

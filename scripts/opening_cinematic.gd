@@ -56,6 +56,7 @@ func _ready() -> void:
  for label in get_tree().get_nodes_in_group("fixed_world_text"): label.hide()
  world.hide()
  hero = preload("res://scripts/visuals/skinned_adventurer.gd").new()
+ hero.with_sword = false
  add_child(hero)
  hero.hide()
  build_environment()

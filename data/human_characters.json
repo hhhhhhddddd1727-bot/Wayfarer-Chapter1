@@ -1,16 +1,292 @@
 {
   "roles": {
-    "queen": {"outfit":"Female_Peasant", "head":"Female_Head", "hair":"Hair_Long", "cloth":"e5e0d2", "hair_color":"aa805b"},
-    "king": {"outfit":"Male_Peasant", "head":"Male_Head", "hair":"Hair_SimpleParted", "beard":true, "cloth":"7186ac", "hair_color":"594331"},
-    "scholar": {"outfit":"Male_Peasant", "head":"Male_Head", "hair":"Hair_SimpleParted", "cloth":"777198", "hair_color":"d6d1c2"},
-    "child": {"outfit":"Male_Peasant", "head":"Male_Head", "hair":"Hair_SimpleParted", "cloth":"768b77", "hair_color":"614936"},
-    "citizen": {"outfit":"Male_Peasant", "head":"Male_Head", "hair":"Hair_SimpleParted", "cloth":"c0b6a1", "hair_color":"73543c"},
-    "traveler": {"outfit":"Male_Ranger", "head":"Male_Head", "hair":"Hair_SimpleParted", "cloth":"769064", "hair_color":"614936"}
+    "queen": {
+      "outfit": "Female_Peasant",
+      "head": "Female_Head",
+      "hair": "Hair_Long",
+      "cloth": "e5e0d2",
+      "hair_color": "aa805b"
+    },
+    "king": {
+      "outfit": "Male_Peasant",
+      "head": "Male_Head",
+      "hair": "Hair_SimpleParted",
+      "beard": true,
+      "cloth": "7186ac",
+      "hair_color": "594331"
+    },
+    "scholar": {
+      "outfit": "Male_Peasant",
+      "head": "Male_Head",
+      "hair": "Hair_SimpleParted",
+      "cloth": "777198",
+      "hair_color": "d6d1c2"
+    },
+    "child": {
+      "outfit": "Male_Peasant",
+      "head": "Male_Head",
+      "hair": "Hair_SimpleParted",
+      "cloth": "768b77",
+      "hair_color": "614936"
+    },
+    "citizen": {
+      "outfit": "Male_Peasant",
+      "head": "Male_Head",
+      "hair": "Hair_SimpleParted",
+      "cloth": "c0b6a1",
+      "hair_color": "73543c"
+    },
+    "traveler": {
+      "outfit": "Male_Ranger",
+      "head": "Male_Head",
+      "hair": "Hair_SimpleParted",
+      "cloth": "769064",
+      "hair_color": "614936"
+    }
   },
   "cinematic_clips": {
-    "Idle":"Idle", "Walking_A":"Walk", "Running_A":"Jog_Fwd",
-    "Sit_Chair_Idle":"Sitting_Idle", "Use_Item":"PickUp_Table",
-    "Interact":"Interact", "Kneel":"Crouch_Idle", "Spellcasting":"Spell_Simple_Idle",
-    "Spellcast_Raise":"Spell_Simple_Enter", "Block":"Push", "Hit_A":"Hit_Chest"
+    "Idle": "Idle",
+    "Walking_A": "Walk",
+    "Running_A": "Jog_Fwd",
+    "Sit_Chair_Idle": "Sitting_Idle",
+    "Use_Item": "PickUp_Table",
+    "Interact": "Interact",
+    "Kneel": "Crouch_Idle",
+    "Spellcasting": "Spell_Simple_Idle",
+    "Spellcast_Raise": "Spell_Simple_Enter",
+    "Block": "Push",
+    "Hit_A": "Hit_Chest"
+  },
+  "gameplay_clips": {
+    "Idle": {
+      "source": 1,
+      "clip": "Sword_Idle",
+      "loop": true
+    },
+    "Walking_A": {
+      "source": 1,
+      "clip": "Jog_Fwd",
+      "loop": true,
+      "gait_speed": 2.8078
+    },
+    "Running_A": {
+      "source": 1,
+      "clip": "Sprint",
+      "loop": true,
+      "gait_speed": 3.6999
+    },
+    "Jump_Start": {
+      "source": 1,
+      "clip": "Jump_Start"
+    },
+    "Jump_Idle": {
+      "source": 1,
+      "clip": "Jump",
+      "loop": true
+    },
+    "Jump_Land": {
+      "source": 1,
+      "clip": "Jump_Land"
+    },
+    "Death_A": {
+      "source": 1,
+      "clip": "Death01"
+    },
+    "Hit_A": {
+      "source": 1,
+      "clip": "Hit_Chest"
+    },
+    "Use_Item": {
+      "source": 2,
+      "clip": "Consume"
+    },
+    "1H_Melee_Attack_Slice_Diagonal": {
+      "source": 2,
+      "clip": "Sword_Regular_A",
+      "recovery": "Sword_Regular_A_Rec",
+      "contact": [
+        0.26,
+        0.34
+      ],
+      "weapon_pose": {
+        "wind_grip": [
+          0.3,
+          1.65,
+          0.04
+        ],
+        "start_grip": [
+          0.36,
+          1.28,
+          -0.48
+        ],
+        "end_grip": [
+          -0.08,
+          1.03,
+          -0.47
+        ],
+        "wind_aim": [
+          0.05,
+          0.98,
+          0.1
+        ],
+        "start_aim": [
+          0.45,
+          -0.05,
+          -0.9
+        ],
+        "end_aim": [
+          -0.45,
+          -0.35,
+          -0.82
+        ],
+        "twist": [
+          -0.25,
+          0.35
+        ]
+      }
+    },
+    "1H_Melee_Attack_Slice_Horizontal": {
+      "source": 2,
+      "clip": "Sword_Regular_B",
+      "recovery": "Sword_Regular_B_Rec",
+      "contact": [
+        0.17,
+        0.24
+      ],
+      "weapon_pose": {
+        "wind_grip": [
+          -0.1,
+          1.3,
+          0.03
+        ],
+        "start_grip": [
+          -0.15,
+          1.23,
+          -0.47
+        ],
+        "end_grip": [
+          0.4,
+          1.2,
+          -0.45
+        ],
+        "wind_aim": [
+          -0.85,
+          0.3,
+          0.1
+        ],
+        "start_aim": [
+          -0.55,
+          0,
+          -0.84
+        ],
+        "end_aim": [
+          0.55,
+          -0.05,
+          -0.84
+        ],
+        "twist": [
+          0.3,
+          -0.3
+        ]
+      }
+    },
+    "1H_Melee_Attack_Chop": {
+      "source": 2,
+      "clip": "Sword_Regular_C",
+      "contact": [
+        0.65,
+        0.76
+      ],
+      "weapon_pose": {
+        "wind_grip": [
+          0.24,
+          1.72,
+          -0.03
+        ],
+        "start_grip": [
+          0.2,
+          1.42,
+          -0.4
+        ],
+        "end_grip": [
+          0.18,
+          0.88,
+          -0.4
+        ],
+        "wind_aim": [
+          0,
+          0.98,
+          0.12
+        ],
+        "start_aim": [
+          0,
+          0.25,
+          -0.96
+        ],
+        "end_aim": [
+          0,
+          -0.6,
+          -0.8
+        ],
+        "twist": [
+          -0.12,
+          0.14
+        ]
+      }
+    },
+    "1H_Melee_Attack_Heavy": {
+      "source": 2,
+      "clip": "Sword_Heavy_Combo",
+      "end": 1.4,
+      "contact": [
+        0.46,
+        0.54
+      ],
+      "weapon_pose": {
+        "wind_grip": [
+          0.25,
+          1.72,
+          0.05
+        ],
+        "start_grip": [
+          0.2,
+          1.38,
+          -0.45
+        ],
+        "end_grip": [
+          0.18,
+          0.86,
+          -0.4
+        ],
+        "wind_aim": [
+          0,
+          0.98,
+          0.12
+        ],
+        "start_aim": [
+          0,
+          0.15,
+          -0.98
+        ],
+        "end_aim": [
+          0,
+          -0.6,
+          -0.8
+        ],
+        "twist": [
+          -0.08,
+          0.12
+        ]
+      }
+    }
+  },
+  "gait_speeds": {
+    "Walking_Backwards": 1.5507,
+    "Running_Strafe_Left": 2.8078,
+    "Running_Strafe_Right": 2.8078
+  },
+  "cinematic_gait_speeds": {
+    "Walking_A": 1.0631,
+    "Running_A": 2.8078
   }
 }

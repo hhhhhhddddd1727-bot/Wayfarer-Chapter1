@@ -288,13 +288,16 @@ func _process(delta: float) -> void:
    print("OPENING_TRANSITION: skipped=%s replay=%s timeline=%.2f wall_seconds=%.3f" % [skipped,replay,elapsed,(Time.get_ticks_msec()-wall_start)/1000.0])
    get_tree().change_scene_to_file("res://scenes/main_menu.tscn" if replay else "res://scenes/game.tscn")
   return
- timeline.advance(delta)
+ var step := delta
+ if AudioDirector.audible() and score.playing:
+  # The native mixer is the master clock. A slow viewport draw must catch up
+  # to the heard music instead of rewinding it to a smoothed frame delta.
+  var audible_time := score.get_playback_position()+AudioServer.get_time_since_last_mix()-AudioServer.get_output_latency()
+  step = maxf(0,audible_time-elapsed)
+ timeline.advance(step)
  elapsed = timeline.current_animation_position
  evaluate(elapsed)
- # Correct accumulated audio drift without disturbing normal uninterrupted audio.
- if score.playing and absf(score.get_playback_position()+AudioServer.get_time_since_last_mix()-elapsed)>.18:
-  score.seek(elapsed)
-  effects.seek(elapsed)
+
  var held := mouse_held or Input.is_action_pressed("interact") or Input.is_key_pressed(KEY_ESCAPE)
  hold_elapsed = minf(HOLD_TIME,hold_elapsed+delta) if held and elapsed>.4 else 0.0
  skip_progress.value = hold_elapsed

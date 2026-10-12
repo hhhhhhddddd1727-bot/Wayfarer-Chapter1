@@ -35,6 +35,7 @@ func capture(label: String):
 func until_time(time: float):
  while current_scene.name=="Opening" and current_scene.elapsed<time:
   await process_frame
+  await create_timer(0,true).timeout
   if native:
    var tick := Time.get_ticks_usec()
    if previous_tick>0: samples.append((tick-previous_tick)/1000.0)

@@ -1,5 +1,14 @@
 # Grand opening verification — 2026-10-13
 
+Drama pass: Forward+ natural opening 77/0, 180.682s including exit fade, capped
+median/p95 16.663/16.937ms, maximum audio drift 0.0230s; headless opening 70/0.
+Focused Compatibility drama fixture 9/0 verifies wrist contact (0.136/0.094m),
+cut continuity, deterministic/bounded replays and zero shake. Actual prepared
+renders inspected in both renderers. Updated Windows EXE independent full watch
+returned to starting HUD and responded to Escape. Exact scopes and earlier fixes
+are recorded in evidence/grand-opening/drama-pass/README.md. The unchanged full
+gameplay suite below was not rerun for this cinema-only pass.
+
 Latest architectural art pass: focused opening 70/0 headless, 77/0 Forward+
 native; real full watch 180.684s, audio drift 0.0229s, capped median/p95 frame
 16.665/16.906ms. Compatibility 77/0, 180.690s, drift 0.0231s, capped median/p95

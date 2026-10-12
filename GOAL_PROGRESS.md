@@ -1,3 +1,27 @@
+# Grand opening drama pass — active, 2026-10-13
+
+Replaced oversized energy slabs with branching filaments, expanding hall/capital
+fronts, deterministic sparks and flying masonry. Removed a pillar obstruction
+from the rupture camera and repaired the queen's position across its cut. Added
+two-arm shoulder contact and the pendant gesture to the farewell; existing shake
+settings are respected. Full Forward+ watch 77/0 measures 180.682s; headless
+opening 70/0; focused Compatibility drama/pose/replay/shake checks 9/0 and actual
+renders inspected. Updated Windows candidate independently reached the starting
+HUD after full watch and responded to Escape. Details: evidence/grand-opening/drama-pass/README.md.
+Updated EXE click-skip also reached gameplay. Both renderers now pass all nine
+focused drama checks. Actual saved preferences, bindings, save and backup remain
+unchanged. No newly downloaded character model is included in this checkpoint.
+
+Current runtime changes are confined to the cinematic. No save schema, gameplay
+rewards, controls, player/controller API, audio stems or later chapters changed.
+This is progress toward the full goal, not its acceptance. Normal-proportion
+character assets, facial/emotional refinement and the wider attached Chapter 1
+overhaul remain. The character asset investigation found an official CC0 women
+pack, but its public combined-FBX download is currently quota-limited; no model
+from that investigation was imported or shipped. Seek another legitimate source
+or a different official pack rather than retrying the same blocked file.
+
+---
 # Grand opening art pass — active, 2026-10-13
 
 Added inhabited river wards, gabled/dormer houses, facade details, continuous

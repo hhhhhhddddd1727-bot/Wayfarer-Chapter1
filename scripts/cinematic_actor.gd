@@ -7,6 +7,7 @@ var animator: AnimationPlayer
 var skeleton: Skeleton3D
 var attachments: Dictionary = {}
 var current_clip := ""
+var pendant: Node3D
 
 func _ready() -> void:
  model = preload("res://assets/kaykit/Rogue.glb").instantiate()
@@ -63,6 +64,9 @@ func _ready() -> void:
   Geo.box(hand,Vector3.ZERO,Vector3(0.3,0.06,0.4),Color("352c51"))
   Geo.box(hand,Vector3(0,0.04,0),Vector3(0.26,0.025,0.36),Color("ecdcab"))
  if role=="child": scale = Vector3.ONE*0.6
+ if role in ["queen","child"]:
+  pendant = preload("res://scripts/visuals/heartfire.gd").flame(mount("handslot.l" if role=="queen" else "chest"),Vector3(0,.02,.0) if role=="queen" else Vector3(0,-.03,.39),.058 if role=="queen" else .11)
+  pendant.hide()
  pose("Idle",0)
 
 func mount(bone: String) -> BoneAttachment3D:
@@ -78,6 +82,7 @@ func pose(clip: String,time: float,gesture: float = 0.0) -> void:
   animator.play(clip)
   current_clip = clip
  var animation := animator.get_animation(clip)
+ skeleton.reset_bone_poses()
  animator.seek(fmod(time,animation.length) if animation.loop_mode else minf(time,animation.length-0.001),true)
  animator.advance(0)
  if gesture!=0:
@@ -85,17 +90,49 @@ func pose(clip: String,time: float,gesture: float = 0.0) -> void:
   skeleton.set_bone_pose_rotation(head,skeleton.get_bone_pose_rotation(head)*Quaternion(Vector3.RIGHT,gesture*0.22))
 
 func embrace(other: Node3D,progress: float) -> void:
- # Aim the imported arm chain toward the child's near shoulder, in skeleton
- # space, rather than applying guessed rotations that raised fists to the face.
- var target := skeleton.to_local(other.global_position+Vector3(-.32,.72,.10))
- var shoulder := skeleton.get_bone_global_pose(skeleton.find_bone("upperarm.l")).origin
- var direction := (target-shoulder).normalized()
- var upper := skeleton.find_bone("upperarm.l")
- var parent := skeleton.get_bone_parent(upper)
+ # Anatomical two-bone reach: bend the elbows and place both wrists around
+ # the child's shoulders. Root motion is still owned by scene choreography.
+ # The chest bone lies behind the skinned torso; use its authored front
+ # offset (also used by the pendant), rather than reaching through the body.
+ var chest: Vector3 = other.bone_world("chest",Vector3(0,.06,.39))
+ reach("l",chest+Vector3(0,0,-.16),progress)
+ reach("r",chest+Vector3(0,0,.16),progress)
+
+func bone_world(bone: String,offset: Vector3 = Vector3.ZERO) -> Vector3:
+ skeleton.force_update_all_bone_transforms()
+ return skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone(bone))*offset)
+
+func turn_bone(index: int,from: Vector3,to: Vector3,weight: float) -> void:
+ if from.length_squared()<.000001 or to.length_squared()<.000001: return
+ var delta := Quaternion(from.normalized(),to.normalized())
+ var global_rotation := skeleton.get_bone_global_pose(index).basis.get_rotation_quaternion()
+ var parent := skeleton.get_bone_parent(index)
  var parent_rotation := skeleton.get_bone_global_pose(parent).basis.get_rotation_quaternion()
- var rest := skeleton.get_bone_rest(upper).basis.get_rotation_quaternion()
- var aim := Quaternion(Vector3.RIGHT,direction)
- var pose_rotation := rest.inverse()*parent_rotation.inverse()*aim
- skeleton.set_bone_pose_rotation(upper,skeleton.get_bone_pose_rotation(upper).slerp(pose_rotation,progress))
- var forearm := skeleton.find_bone("lowerarm.l")
- skeleton.set_bone_pose_rotation(forearm,Quaternion.IDENTITY.slerp(Quaternion(Vector3.UP,-.25),progress))
+ # Godot bone poses are local transforms relative to the parent, not deltas
+ # relative to the rest rotation. Removing rest twice turns the arm backward.
+ var local_rotation := parent_rotation.inverse()*delta*global_rotation
+ skeleton.set_bone_pose_rotation(index,skeleton.get_bone_pose_rotation(index).slerp(local_rotation,weight))
+ skeleton.force_update_all_bone_transforms()
+
+func reach(side: String,world_target: Vector3,weight: float) -> void:
+ var upper := skeleton.find_bone("upperarm."+side)
+ var lower := skeleton.find_bone("lowerarm."+side)
+ var wrist := skeleton.find_bone("wrist."+side)
+ skeleton.force_update_all_bone_transforms()
+ var shoulder := skeleton.get_bone_global_pose(upper).origin
+ var elbow := skeleton.get_bone_global_pose(lower).origin
+ var hand := skeleton.get_bone_global_pose(wrist).origin
+ var target := skeleton.to_local(world_target)
+ var a := shoulder.distance_to(elbow)
+ var b := elbow.distance_to(hand)
+ var distance := clampf(shoulder.distance_to(target),absf(a-b)+.002,(a+b)*.995)
+ var direction := (target-shoulder).normalized()
+ var bend := (Vector3.DOWN-direction*Vector3.DOWN.dot(direction)).normalized()
+ var along := (a*a-b*b+distance*distance)/(2*distance)
+ var height := sqrt(maxf(0,a*a-along*along))
+ var desired_elbow := shoulder+direction*along+bend*height
+ var reachable := shoulder+direction*distance
+ turn_bone(upper,elbow-shoulder,desired_elbow-shoulder,weight)
+ elbow = skeleton.get_bone_global_pose(lower).origin
+ hand = skeleton.get_bone_global_pose(wrist).origin
+ turn_bone(lower,hand-elbow,reachable-elbow,weight)

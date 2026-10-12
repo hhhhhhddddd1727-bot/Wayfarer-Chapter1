@@ -1,5 +1,11 @@
 # Grand opening checkpoint — 2026-10-13
 
+Current drama candidate: Wayfarer-GrandOpening-DramaPass.exe, with revised rupture
+and farewell animation. Source 70 opening checks, native Forward+ 77 checks and
+focused Compatibility drama 9 checks pass. The new EXE independently completed
+full watch into the starting HUD. See evidence/grand-opening/drama-pass/README.md.
+This checkpoint still does not certify the full reference art/gameplay overhaul.
+
 Latest architectural source/checkpoint: Wayfarer-GrandOpening-ArtPass.exe and
 the ArtPass Windows/source archives named in CINEMATIC_RELEASE.md. This adds
 inhabited river wards, detailed gables/facades, private materials, mountain ridges

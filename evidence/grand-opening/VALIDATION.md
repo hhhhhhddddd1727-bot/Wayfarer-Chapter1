@@ -1,5 +1,25 @@
 # Cinematic verification record — 2026-10-13
 
+## Latest rupture/farewell pass
+
+Current source: branching energy and hall/capital blast fronts, deterministic
+sparks/masonry, a clearer rupture camera, continuous queen placement, two-arm
+contact and the pendant gesture. Full Forward+ watch 77/0, 180.682s including
+exit fade, capped median/p95 16.663/16.937ms and maximum audio drift 0.0230s.
+Headless opening 70/0 and separate native drama fixture 9/0 per renderer pass.
+The focused fixture checks contact against the rendered torso/pendant, replay
+stability, bounded resources, the cut and the saved zero-shake setting.
+
+Current major Forward+ frames are natural playback. Current drama Compatibility
+frames are prepared native renders; the previous complete Compatibility watch
+belongs to the preceding art revision. The current EXE independently completed
+New Game full watch into the starting HUD and responded to physical Escape.
+Its embedded PCK hash is a9b61db4871adeef17846b2442a100f192f240bc02cff005e510f71d7fd7844a.
+See drama-pass/README.md for scopes, actual frames and remaining art gaps. Audio
+stems and gameplay systems are unchanged; broad suites were not repeated.
+
+---
+
 ## Latest architectural art pass
 
 This section supersedes the older runtime/art/package checkpoint below. Changes

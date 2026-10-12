@@ -1,5 +1,14 @@
 # Grand opening release — 2026-10-13
 
+Latest drama checkpoint: Wayfarer-GrandOpening-DramaPass.exe. It adds branching
+rupture energy, hall/capital blast fronts, deterministic debris/sparks, a clearer
+camera and a two-arm farewell/pendant gesture. The source measures 180.682s;
+headless opening 70/0, native Forward+ opening 77/0 and focused Compatibility
+drama 9/0 pass. Independent updated-EXE full watch reached gameplay and physical
+Escape opened pause. See evidence/grand-opening/drama-pass/README.md. This remains
+a partial art delivery: character proportions/faces and the wider overhaul are
+unfinished. The ArtPass ZIP names below preserve the preceding checkpoint.
+
 Wayfarer's existing Chapter 1 now opens with The Last Light of Aetherfall: an
 approximately three-minute real-time animated 3D introduction. Valedorn's gold
 and ivory skyline, its Waystone network and suspended Heartfire lead into royal

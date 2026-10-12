@@ -1,5 +1,12 @@
 # Grand opening source implemented — 2026-10-13
 
+Latest drama pass improves branching energy/blast/debris, the rupture camera and
+the queen/child gesture. Full Forward+ watch 77/0 (180.682s), headless opening
+70/0 and focused Compatibility drama 9/0 pass. The updated DramaPass EXE completed
+an independent full watch into gameplay. See evidence/grand-opening/drama-pass/README.md.
+Character art and the wider attached overhaul remain unfinished; prior archive
+and full-suite records below refer to their named checkpoints.
+
 Latest cinema-only art pass adds denser river wards, gabled architecture, facade
 details, masonry/slate/trim materials, continuous mountain ridges, a more detailed
 hall and warmer focal lighting. Royal sleeves now match their costumes without

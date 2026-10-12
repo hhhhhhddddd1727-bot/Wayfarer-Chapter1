@@ -42,3 +42,8 @@ The cinematic's ashlar/slate/trim, river, light-shaft and royal-fabric shaders,
 townhouse/gable modeling and mountain meshes are original project code. Fabric
 recoloring samples the existing licensed KayKit atlas without changing it. No
 additional downloaded art pack is redistributed by this architectural pass.
+
+Rupture/farewell pass: branching ribbons, blast-front shaders, deterministic
+spark/debris motion and the private two-bone arm choreography are original
+project code. The shared flame prop retains the same original silhouette.
+The character-source investigation did not add any downloaded model to release.

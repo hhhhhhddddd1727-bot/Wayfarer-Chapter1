@@ -1,5 +1,10 @@
 # Wayfarer — Grand Opening update (2026-10-13)
 
+Current drama candidate: builds/Wayfarer-GrandOpening-DramaPass.exe. Its rupture
+and farewell changes, native test scopes and actual renders are recorded in
+evidence/grand-opening/drama-pass/README.md. The broader visual/Chapter 1 goal
+remains active; older ArtPass packages below are preserved checkpoints.
+
 Chapter 1 now starts with a 180-second animated 3D introduction to Valedorn, the
 Heartfire and the Night of Silence. New Game watches/skips into gameplay;
 Continue bypasses it. Hold your remapped Interact key or Escape, or click Skip

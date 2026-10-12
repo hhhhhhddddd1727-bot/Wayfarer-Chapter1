@@ -26,6 +26,9 @@ var season_material: StandardMaterial3D
 var ruin_stone: MeshInstance3D
 var core_light: OmniLight3D
 var shockwave: MeshInstance3D
+var rupture_effect: Node3D
+var city_front: MeshInstance3D
+var city_front_material: ShaderMaterial
 var fracture: Array[MeshInstance3D] = []
 var debris: Array[MeshInstance3D] = []
 var monsters: Array[Node3D] = []
@@ -429,22 +432,21 @@ func build_hall() -> void:
  king = actor(hall,"king",Vector3(3,0,-1),0.7)
  scholar = actor(hall,"scholar",Vector3(-2,0,-2),PI)
  for i in 4: attendants.append(actor(hall,"citizen",Vector3(-8+i*5,0,-17),PI))
- shockwave = ring(hall,Vector3(0,6,-8),1,Color("e2d7ff"),.08)
- var wave_mat := Geo.mat(Color("c3a9ff"),1.5).duplicate() as StandardMaterial3D
- wave_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
- wave_mat.albedo_color.a = .65
- shockwave.material_override = wave_mat
- shockwave.hide()
- for i in 12:
-  var beam := Geo.beam(hall,Vector3(0,7,-8),Vector3(cos(i)*5,4+sin(i*3)*3,-8+sin(i)*6),0.045,Color("b9a4ff"))
-  beam.material_override = Geo.mat(Color("c5acff"),2.0)
-  beam.hide()
-  fracture.append(beam)
+ rupture_effect = preload("res://scripts/cinematic/rupture_effect.gd").new()
+ hall.add_child(rupture_effect)
+ rupture_effect.position = Vector3(0,7,-8)
+ shockwave = rupture_effect.front
+ fracture = rupture_effect.strands
+ debris = rupture_effect.fragments
+ city_front = MeshInstance3D.new()
+ city_front.mesh = shockwave.mesh
+ city_front_material = ShaderMaterial.new()
+ city_front_material.shader = preload("res://scripts/cinematic/blast_front.gdshader")
+ city_front.material_override = city_front_material
+ city_front.position = Vector3(0,19,-35)
+ city.add_child(city_front)
+ city_front.hide()
  motes = particles(hall,Vector3(0,6,-8),180,Color("ffd98e"),Vector3.UP,Vector3(3,4,3),1.2,4)
- for i in 32:
-  var piece := Geo.faceted(hall,Vector3.ZERO,Vector3.ONE*rng.randf_range(.12,.4),Color("a5a2b9"),i%3)
-  piece.hide()
-  debris.append(piece)
 
 func particles(parent: Node3D,at: Vector3,count: int,color: Color,direction: Vector3,volume: Vector3,speed: float,lifetime: float) -> CPUParticles3D:
  var p := CPUParticles3D.new()
@@ -582,15 +584,19 @@ func update(time: float,id: String) -> void:
  child.visible = id in ["farewell","heartfire","research","ritual"]
  queen.pose("Idle",time,1)
  child.pose("Sit_Chair_Idle",time,1)
+ queen.pendant.visible = id=="farewell" and time<81.5
+ child.pendant.visible = id=="farewell" and time>=81.5
  if id=="farewell":
   var phase := time-77
-  # Lower to the child's eye level; reach, then hold a protective embrace.
-  queen.position.y = -.20*smoothstep(0,3,phase)
+  # Approach within arm reach; the pendant gesture gives way to an embrace.
+  var together := smoothstep(0,5,phase)
+  queen.position.x += together*.32
+  child.position.x -= together*.12
+  child.position.y -= together*.10
   queen.pose("Idle",time,1)
-  queen.embrace(child,smoothstep(0,5,phase))
-  queen.rotation.z = -.12*smoothstep(1,4,phase)
   child.pose("Sit_Chair_Idle",time,1)
   child.rotation.y = PI*.5
+  queen.embrace(child,together)
  elif id=="interruption":
   var phase := time-90
   queen.position = Vector3(4.2,0,3).lerp(Vector3(1.8,0,-3),smoothstep(0,7,phase))
@@ -603,23 +609,17 @@ func update(time: float,id: String) -> void:
   core_light.light_energy = 3+rupture*9
   flame.scale = Vector3.ONE*(2.6+rupture*2)
   flame.rotation.z = sin(time*15)*rupture*.17
+  queen.position = Vector3(1.8,0,-3)+Vector3(0,0,smoothstep(102,104,time)*1.2)
+  queen.rotation.y = .4
   queen.pose("Block",minf(time-98,.7))
+  king.position += Vector3(.5,0,smoothstep(102,104,time)*1.5)
   king.pose("Hit_A",minf(time-98,.3))
   scholar.pose("Spellcast_Raise",minf(time-98,.9))
- shockwave.visible = rupture>.43
- shockwave.scale = Vector3(1+maxf(0,rupture-.43)*65,1,1+maxf(0,rupture-.43)*65)
- for i in fracture.size():
-  var beam := fracture[i]
-  beam.visible = rupture>.12
-  beam.scale.x = .7+sin(time*18+i)*.25
-  beam.rotation.z = sin(time*9+i)*rupture*.13
- for i in debris.size():
-  var piece := debris[i]
-  piece.visible = rupture>.35
-  var flight := maxf(0,time-101-i*.025)
-  var angle := i*2.4
-  piece.position = Vector3(cos(angle)*flight*3,6+flight*2-flight*flight*.5,-8+sin(angle)*flight*3)
-  piece.rotation = Vector3(time+i,time*.3+i,time*.8)
+ rupture_effect.evaluate(time,id=="rupture")
+ city_front.visible = id=="silence" and time<108.4
+ city_front.scale = Vector3.ONE*maxf(1,(time-106.8)*80)
+ city_front_material.set_shader_parameter("story_time",time)
+ city_front_material.set_shader_parameter("strength",1-smoothstep(107.25,108.4,time))
  if id=="silence":
   var loss := smoothstep(107.2,112,time)
   for i in city_buildings.size():

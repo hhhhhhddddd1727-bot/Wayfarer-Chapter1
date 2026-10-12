@@ -1,5 +1,12 @@
 # Grand opening — current design, 2026-10-13
 
+The rupture grows through branching golden/violet energy, deterministic sparks,
+flying masonry and an expanding front that carries across the capital cut. The
+camera pulls back through the open hall; quake strength follows the saved shake
+setting. The farewell uses an anatomical arm solve and a shared flame-pendant
+gesture. The child's subsequent fate remains offscreen. These changes preserve
+the 180-second structure and all existing chapter/save/hero interfaces.
+
 The latest architectural pass widens Valedorn with inhabited river wards, gabled
 roof/dormer variants, arcades and detailed glazing. Its local metre-scaled
 masonry/slate/trim materials and mountain ridges replace flat surfaces and giant

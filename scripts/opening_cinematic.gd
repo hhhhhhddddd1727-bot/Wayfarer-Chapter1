@@ -224,7 +224,10 @@ func evaluate(time: float) -> void:
  camera.position = at
  camera.look_at(target)
  camera.fov = float(spec.fov)
- if spec.id=="rupture": camera.position += Vector3(sin(time*33),cos(time*29),0)*smoothstep(98,107,time)*.12
+ if spec.id=="rupture":
+  var prefs := get_node("/root/Preferences")
+  var shake := clampf(float(prefs.values.get("shake",.35))/.35,0,2)
+  camera.position += Vector3(sin(time*33),cos(time*29),0)*smoothstep(98,107,time)*.12*shake
  var dark: bool = spec.id in ["research","ritual","interruption","rupture","silence","memories","hollow"]
  var interior: bool = spec.id in ["heartfire","research","ritual","farewell","interruption","rupture"]
  sun.light_energy = .12 if dark else 1.25 if arrival or spec.id in ["capital","bridge","network"] else .48

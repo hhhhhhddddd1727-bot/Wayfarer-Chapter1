@@ -1,5 +1,13 @@
 # Grand opening checkpoint — 2026-10-13
 
+Latest architectural source/checkpoint: Wayfarer-GrandOpening-ArtPass.exe and
+the ArtPass Windows/source archives named in CINEMATIC_RELEASE.md. This adds
+inhabited river wards, detailed gables/facades, private materials, mountain ridges
+and more focused hall lighting. Focused 70 source / 77 native checks per renderer
+pass. Current validation and before/after evidence supersede the prior checkpoint
+below. The full reference goal remains active for character/rupture polish and
+the wider Chapter 1 overhaul; this is a stable partial delivery.
+
 A new 180-second real-time animated 3D opening is integrated into the existing
 Chapter 1. Windows export was newly authorized; builds/Wayfarer-GrandOpening.exe
 is the new candidate. The original Repair.exe and earlier handoff are preserved.

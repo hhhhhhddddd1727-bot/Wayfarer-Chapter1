@@ -1,5 +1,12 @@
 # Grand opening — current design, 2026-10-13
 
+The latest architectural pass widens Valedorn with inhabited river wards, gabled
+roof/dormer variants, arcades and detailed glazing. Its local metre-scaled
+masonry/slate/trim materials and mountain ridges replace flat surfaces and giant
+rock backdrops. Hall flutes, niches, stained glass and warm keys frame the central
+flame. Royal costumes preserve atlas skin/leather and recolor fabric in a private
+shader. Existing protagonist/rig/controller interfaces remain unchanged.
+
 Aetherfall's lost kingdom is introduced through a 180-second animated 3D opening.
 Data in data/opening.json owns shots, subtitle/voice cues and silence timing.
 Valedorn uses ivory masonry, blue roofs and gold architectural ribs; a suspended

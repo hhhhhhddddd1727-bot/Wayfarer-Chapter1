@@ -1,5 +1,58 @@
 # Cinematic verification record — 2026-10-13
 
+## Latest architectural art pass
+
+This section supersedes the older runtime/art/package checkpoint below. Changes
+are confined to cinematic architecture, surfaces, lighting and royal clothing.
+Source atlas files, player/controller API, gameplay data, saves and audio stems
+are unchanged. Before/after links are in art-pass/README.md; current individual
+scene frames supersede the older montage sheets.
+
+- Import/parser PASS, no error diagnostics; focused headless opening 70/0.
+- Full unaccelerated Forward+ opening 77/0: 180.684s including exit fade,
+  maximum mixer/timeline drift 0.0229s; capped median/p95 16.665/16.906ms.
+- Full unaccelerated Compatibility opening 77/0: 180.690s including exit fade,
+  maximum drift 0.0231s; capped median/p95 16.665/16.950ms.
+- Both full watches capture every major shot, exercise EN/zh text, score/voice,
+  exact native silence, held/click skip, replay return, Continue bypass and
+  playable fresh-game state. They use --max-fps 60 and --quit-after 30000.
+- Prepared camera sweeps cover 48 start/middle/end renders per renderer; 600
+  animated evaluations have zero VillageGeo cached-material growth. These
+  final sweeps cover the apse/shaft adjustment and garden crystal placement.
+  The final garden radius moved from eight to seven metres to keep all crystals
+  below the raised processional steps. Full natural watches preceded only this
+  static placement correction; final sweeps directly inspect the changed shot.
+  Current network.png/network-compatibility.png are final prepared midpoint
+  renders after that correction; other major-shot images are natural playback.
+- Development inspection caught an overbright Compatibility additive shaft.
+  It was replaced with a bounded alpha blend; final renders show the corrected
+  hall. Royal fabric keeps skin/leather detail rather than changing the atlas.
+
+Hardware: Windows, i9-14900HX, RTX 4070 Laptop GPU; Vulkan 1.4.341 Forward+ and
+OpenGL 3.3 NVIDIA 610.74 Compatibility. These capped QA frame measurements are
+observations on this machine, not a cross-hardware performance certification.
+The Compatibility run briefly overlapped export and independent EXE inspection.
+The broad 1272 assertions and two gameplay routes below were not repeated for
+unchanged gameplay. The eight earlier mixer checks remain evidence for unchanged
+stems/bus configuration; current native watches recheck output and exact silence.
+
+Updated Windows candidate: Wayfarer-GrandOpening-ArtPass.exe, embedded PCK,
+Final SHA-256 25c35f100f4d6436c3d7bdfcfcad63e4f2e135995f6ede1ad9d9916840cf06c1.
+It runs from a fresh temporary directory without the source or .godot cache.
+The preceding ecd67a0 build's GUI New Game full watch reached the starting quest/HUD;
+physical Escape opened pause. Its gallery click-skip returned to the actual menu.
+Final candidate 25c35f1 differs only in the garden's static radius and is checked
+separately. Current exported screenshots are in art-pass/exe-*.png. The blue
+floating desktop pet/cursor overlay belongs to Codex and is not shipped game UI.
+The exported watch was observed through UI; exact duration above is measured
+by native source instrumentation, not inferred from screenshot polling.
+
+Reference comparison still shows chibi figures, repeated silhouettes and a
+rupture effect needing further polish. No facial lip sync or human emotional
+acceptance is claimed. The full active reference/overhaul goal remains unfinished.
+
+---
+
 Runtime code checkpoint: f20b7ea (backgrounds/private material repair).
 Earlier source recovery: 25192af; opening implementation: 707037e;
 mixer clock: d1c3dfa; camera/capital repair: a2ab83a.

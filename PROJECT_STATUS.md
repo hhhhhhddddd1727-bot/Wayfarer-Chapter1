@@ -1,5 +1,14 @@
 # Grand opening source implemented — 2026-10-13
 
+Latest cinema-only art pass adds denser river wards, gabled architecture, facade
+details, masonry/slate/trim materials, continuous mountain ridges, a more detailed
+hall and warmer focal lighting. Royal sleeves now match their costumes without
+editing the source atlas. Current frames and before/after comparisons are in
+evidence/grand-opening/art-pass/README.md. Updated focused source/native/Windows
+results are recorded in the validation report; earlier full-suite/archive results
+below belong to the previous checkpoint. Character proportions, rupture art and
+the wider reference overhaul remain incomplete.
+
 The opening is now a 180-second animated 3D introduction to Aetherfall/Valedorn,
 the Heartfire and the Night of Silence. It includes 16 camera shots, royal
 characters, a farewell, magical rupture, complete silence, passing seasons,

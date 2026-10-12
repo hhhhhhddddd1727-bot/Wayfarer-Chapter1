@@ -1,3 +1,27 @@
+# Grand opening art pass — active, 2026-10-13
+
+Added inhabited river wards, gabled/dormer houses, facade details, continuous
+mountain ridges, private masonry/slate/trim shaders, animated river shading,
+fluted hall columns, wall niches, glass, warm keys and bounded light shafts.
+The main Heartfire camera no longer looks through the aisle arch. Royal fabric
+uses matching sleeves while retaining licensed atlas details. Extra buildings
+restore their actual authored heights after the capital-collapse shot. Cinema
+batching discards hidden source meshes; gameplay batching is unchanged.
+
+Focused source opening checks pass 70/0. Forward+ natural playback passes 77/0
+and measures 180.684 seconds, including exit fade. Compatibility also passes
+77/0 and measures 180.690 seconds. Independent updated-EXE checks are recorded
+in evidence/grand-opening/VALIDATION.md.
+The previous broad 1272-assertion/two-route suite remains historical evidence;
+unchanged gameplay systems are not repeatedly retested for this cinema-only pass.
+
+The goal remains active. This is a visual checkpoint, not acceptance of the full
+reference brief: normal-proportion character art, stronger emotional choreography,
+spectacular rupture polish, broader Chapter 1 world/combat/powers/boss/UI changes,
+and human response/pacing still need work. The reference board's pixels are not
+used in the game. See evidence/grand-opening/art-pass/README.md for comparisons.
+
+---
 # Chapter 1 repair — source handoff
 Updated 2026-10-12. Brief: 6d94c583-50dc-4329-b8e9-70845b2363be.
 Latest user instruction explicitly skips Windows executable export work and asks

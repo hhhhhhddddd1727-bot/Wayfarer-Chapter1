@@ -31,7 +31,13 @@ func _ready() -> void:
   for i in mesh.mesh.get_surface_count():
    var mat := mesh.get_active_material(i).duplicate() as StandardMaterial3D
    mat.roughness = 0.75
-   if mesh.name=="Rogue_Body" and role in ["queen","king","scholar"]: mat.albedo_texture = null
+   if mesh.name in ["Rogue_Body","Rogue_ArmLeft","Rogue_ArmRight","Rogue_Cape"] and role in ["queen","king","scholar"]:
+    var costume := ShaderMaterial.new()
+    costume.shader = preload("res://scripts/cinematic/royal_cloth.gdshader")
+    costume.set_shader_parameter("costume_texture",mat.albedo_texture)
+    costume.set_shader_parameter("cloth_color",Color("e5dfcb") if role=="queen" else Color("526686") if role=="scholar" else Color("3f526b"))
+    mesh.set_surface_override_material(i,costume)
+    continue
    mat.albedo_color = Color("fff0d2") if role=="queen" else Color("94a3cd") if role=="scholar" else Color("dcc9b1") if role=="king" else Color.WHITE
    mesh.set_surface_override_material(i,mat)
  if role in ["queen","king"]:

@@ -11,6 +11,8 @@ var hall: Node3D
 var ruins: Node3D
 var wild: Node3D
 var city_buildings: Array[Node3D] = []
+var city_rest_heights: Array[float] = []
+var dressed_surfaces := 0
 var citizens: Array[Node3D] = []
 var echoes: Array[Node3D] = []
 var queen: Node3D
@@ -50,6 +52,65 @@ func _ready() -> void:
  build_hall()
  build_ruins()
  build_wilderness()
+ dressed_surfaces = preload("res://scripts/cinematic/surfaces.gd").dress(self)
+
+func register_building(building: Node3D) -> void:
+ city_buildings.append(building)
+ city_rest_heights.append(building.position.y)
+
+func bake(root: Node3D) -> void:
+ StaticVisualBatch.build(root)
+ # Cinematic set dressing has no gameplay identities/colliders to retain.
+ # Discard hidden source meshes after merging; keep only the batched surfaces.
+ for node in root.find_children("*","MeshInstance3D",true,false):
+  if not node.visible:
+   node.get_parent().remove_child(node)
+   node.free()
+
+func gable(parent: Node3D,width: float,depth: float,bottom: float,peak: float) -> void:
+ var tool := SurfaceTool.new()
+ tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+ var a := Vector3(-width*.5,bottom,depth*.5)
+ var b := Vector3(width*.5,bottom,depth*.5)
+ var c := Vector3(0,peak,depth*.5)
+ var d := Vector3(-width*.5,bottom,-depth*.5)
+ var e := Vector3(width*.5,bottom,-depth*.5)
+ var f := Vector3(0,peak,-depth*.5)
+ for tri in [[a,c,b],[e,f,d],[a,d,c],[c,d,f],[c,f,b],[b,f,e]]:
+  Geo.triangle(tool,tri[0],tri[1],tri[2])
+ Geo.mesh(parent,tool.commit(),Vector3.ZERO,BLUE)
+ for ends in [[a,c],[c,b],[d,f],[f,e],[c,f]]:
+  Geo.beam(parent,ends[0],ends[1],.075,GOLD)
+
+func townhouse(parent: Node3D,variant: int) -> void:
+ var height := 5.8+float(variant%3)*.7
+ Geo.box(parent,Vector3(0,height*.5,0),Vector3(5,height,6),IVORY if variant%2 else Color("c9b69a"))
+ gable(parent,5.9,7.0,height,height+2.8)
+ # Facades have recessed glazing, lintels, sill ledges and projecting bays.
+ for side in [-1,1]:
+  for x in [-1.4,1.4]:
+   for y in [1.8,height-1.7]:
+    Geo.box(parent,Vector3(x,y,side*3.025),Vector3(.9,1.35,.12),Color("806957"))
+    Geo.box(parent,Vector3(x,y,side*3.10),Vector3(.61,1.09,.035),Color("f5d19a"))
+    Geo.box(parent,Vector3(x,y-.74,side*3.15),Vector3(1.18,.16,.35),IVORY)
+    Geo.box(parent,Vector3(x,y,side*3.13),Vector3(.055,1.12,.055),GOLD)
+    arch(parent,Vector3(x,y-.85,side*3.14),1.12,2.0,.15,IVORY)
+  for y in [.25,height*.5,height+.12]:
+   Geo.box(parent,Vector3(0,y,side*3.15),Vector3(5.45,.18,.35),GOLD)
+  Geo.box(parent,Vector3(0,1.18,side*3.09),Vector3(.85,2.36,.14),Color("423e3d"))
+  arch(parent,Vector3(0,0,side*3.22),1.1,2.8,.24,IVORY)
+ for x in [-2.48,2.48]:
+  Geo.box(parent,Vector3(x,height*.5,0),Vector3(.3,height+.4,6.3),IVORY)
+ Geo.box(parent,Vector3(1.2,height+1.5,-1.8),Vector3(.6,2.9,.7),IVORY)
+ Geo.box(parent,Vector3(1.2,height+3,-1.8),Vector3(.85,.2,.92),GOLD)
+ if variant%3==0:
+  Geo.box(parent,Vector3(0,height-.6,3.65),Vector3(2.3,2.25,1.25),IVORY)
+  Geo.box(parent,Vector3(0,height-.6,4.3),Vector3(1.5,1.5,.06),Color("f5d19a"))
+  for x in [-.7,0,.7]: Geo.box(parent,Vector3(x,height-.6,4.36),Vector3(.075,1.7,.08),GOLD)
+  var dormer := Node3D.new()
+  parent.add_child(dormer)
+  dormer.position = Vector3(0,0,3.6)
+  gable(dormer,2.7,1.7,height+.65,height+1.7)
 
 func actor(parent: Node3D,role: String,at: Vector3,turn: float = 0.0) -> Node3D:
  var result := Node3D.new()
@@ -90,6 +151,13 @@ func tower(parent: Node3D,at: Vector3,height: float,radius: float,ruined: bool =
    var angle := TAU*i/6
    var pane := Geo.box(parent,at+Vector3(sin(angle)*radius,y,cos(angle)*radius),Vector3(0.5,1.5,0.08),Color("f5d19a") if not ruined else Color("334450"))
    pane.rotation.y = angle
+ for i in 8:
+  var angle := TAU*i/8
+  var foot := at+Vector3(sin(angle)*radius*.97,0,cos(angle)*radius*.97)
+  var buttress := Geo.box(parent,foot+Vector3.UP*height*.42,Vector3(.28,height*.84,.45),IVORY)
+  buttress.rotation.y = angle
+  if not ruined:
+   Geo.cylinder(parent,foot+Vector3.UP*(height*.86),.23,1.8,GOLD,0,6)
 
 func palace(parent: Node3D,ruined: bool = false) -> void:
  var base := Vector3(0,0 if ruined else 7,-35)
@@ -145,10 +213,9 @@ func build_city() -> void:
    Geo.box(landscape,Vector3(x,2.8,z),Vector3(0.7,0.7,0.7),GOLD)
    Geo.faceted(landscape,Vector3(x,3.45,z),Vector3(0.18,0.32,0.18),Color("96e8db")).material_override = Geo.mat(Color("96e8db"),1.0)
  var water := Geo.box(landscape,Vector3(0,-3.2,29),Vector3(340,0.12,27),Color("42858f"))
- var water_mat := Geo.mat(Color("42858f")).duplicate() as StandardMaterial3D
- water_mat.metallic = 0.35
- water_mat.roughness = 0.24
- water.material_override = water_mat
+ var river_surface := ShaderMaterial.new()
+ river_surface.shader = preload("res://scripts/cinematic/river.gdshader")
+ water.material_override = river_surface
  for i in 36:
   var x := (i%2*2-1)*(13+(i/2%6)*2.8)
   var z := 3-(i/12)*16-(i/2%6)*2.0
@@ -156,22 +223,40 @@ func build_city() -> void:
   city.add_child(building)
   building.position = Vector3(x,float(i/12)*2.4,z)
   building.scale = Vector3.ONE*(.70+float(i%4)*.085)
-  Geo.box(building,Vector3(0,3.5,0),Vector3(5,7,6),IVORY if i%2 else Color("c9b69a"))
-  # Roof cones and gables, golden cornices, window surrounds, buttresses.
-  Geo.cylinder(building,Vector3(0,8.5,0),4,4,BLUE,0,4).rotation.y = PI/4
-  for y in [0.3,3.5,7]: Geo.box(building,Vector3(0,y,3.1),Vector3(5.4,0.2,0.25),GOLD)
-  for bx in [-2.55,2.55]: Geo.box(building,Vector3(bx,3.5,0),Vector3(0.25,7.2,6.4),GOLD)
-  for wx in [-1.5,0,1.5]:
-   for wy in [2,5]:
-    Geo.box(building,Vector3(wx,wy,3.07),Vector3(0.8,1.4,0.09),Color("f4c785"))
-    arch(building,Vector3(wx,wy-0.9,3.2),1,2,0.16,GOLD)
-  StaticVisualBatch.build(building)
-  city_buildings.append(building)
+  townhouse(building,i)
+  bake(building)
+  register_building(building)
+ # Lower wards follow the river banks and climb toward the royal district.
+ # Deliberate lanes between blocks preserve a readable avenue in close shots.
+ for ward in 2:
+  for row in 5:
+   for column in 7:
+    var building := Node3D.new()
+    city.add_child(building)
+    var x := (1 if ward==0 else -1)*(38+column*7.2)
+    var z := 6-row*10.0
+    building.position = Vector3(x,-.5+float(row)*.65,z)
+    building.rotation.y = (-.12 if ward==0 else .12)+sin(row*3+column)*.10
+    building.scale = Vector3.ONE*(.76+float((row+column)%4)*.08)
+    townhouse(building,row*7+column)
+    bake(building)
+    register_building(building)
+ # Retaining walls and river arcades visually bind the wards to the capital.
+ for side in [-1,1]:
+  Geo.box(landscape,Vector3(side*59,-.3,10),Vector3(48,3,1.4),IVORY)
+  Geo.box(landscape,Vector3(side*59,1.25,10),Vector3(49,.22,1.8),GOLD)
+  for i in 10:
+   var x: float = side*(37+i*4.8)
+   arch(landscape,Vector3(x,-2,10.9),3.4,3.4,.24,IVORY)
+   Geo.box(landscape,Vector3(x,-.4,10.71),Vector3(2.9,2.7,.03),Color("465269"))
+  for z in range(-44,9,10):
+   Geo.box(landscape,Vector3(side*61,.18,z),Vector3(47,.2,2.0),Color("847f77"))
  var palace_node := Node3D.new()
  city.add_child(palace_node)
  palace(palace_node)
- StaticVisualBatch.build(palace_node)
- city_buildings.append(palace_node)
+ bake(palace_node)
+ palace_node.set_meta("royal_landmark",true)
+ register_building(palace_node)
  # Ordered avenue, garden terraces, planters and small trees soften masonry.
  for i in range(0,24):
   var z := 8-i*2
@@ -188,10 +273,8 @@ func build_city() -> void:
   var y := 6+sin(x*.06)*5+cos(z*.052)*4
   Geo.cylinder(landscape,Vector3(x,y+2,z),.22,4,Color("4b4542"),.65,7)
   Geo.faceted(landscape,Vector3(x,y+4,z),Vector3(2.8,3.2,2.8),Color("466f62"),i%3)
- for i in 9:
-  var x := -52+i*13.0
-  Geo.faceted(landscape,Vector3(x,6,-100-abs(x)*0.2),Vector3(20,23+float(i%3)*11,16),Color("607789"),i%3)
- StaticVisualBatch.build(landscape)
+ highlands(landscape)
+ bake(landscape)
  for i in 7:
   citizens.append(actor(city,"citizen",Vector3(-1.8+(i%3)*1.8,1.35,12+i*3),PI if i%2 else 0.0))
  var garden := Node3D.new()
@@ -199,7 +282,9 @@ func build_city() -> void:
  city.add_child(garden)
  for i in 5:
   var angle := TAU*i/5
-  var p := Vector3(cos(angle)*8,0,sin(angle)*8)
+  # Keep the garden wholly on the first terrace. The old radius crossed the
+  # elevated processional steps and cut through one crystal near the camera.
+  var p := Vector3(cos(angle)*7,0,sin(angle)*7)
   var crystal := Heart.waystone(garden,p,1.8)
   crystal.material_override = Geo.mat(Color("92e3ce"),1)
   Geo.beam(garden,p+Vector3.UP*0.08,Vector3(0,0.08,0),0.045,Color("68c8c1"))
@@ -210,11 +295,22 @@ func build_hall() -> void:
  var architecture := Node3D.new()
  hall.add_child(architecture)
  Geo.box(architecture,Vector3(0,-0.35,-5),Vector3(36,0.7,46),Color("334859"))
- for x in [-11,-5,5,11]: Geo.box(architecture,Vector3(x,0.01,-5),Vector3(0.06,0.03,44),GOLD)
- for z in range(-24,18,4): Geo.box(architecture,Vector3(0,0.02,z),Vector3(26,0.03,0.05),GOLD)
+ # A processional aisle and carved medallions replace the previous grid floor.
+ for x in [-5.8,5.8]: Geo.box(architecture,Vector3(x,0.012,-5),Vector3(.12,.018,44),GOLD)
+ for z in [-20,1,10]:
+  ring(architecture,Vector3(0,.035,z),1.4,GOLD,.035)
+  ring(architecture,Vector3(0,.035,z),1.15,GOLD,.018)
+  for i in 8:
+   var angle := TAU*i/8
+   Geo.beam(architecture,Vector3(0,.04,z),Vector3(cos(angle)*1.10,.04,z+sin(angle)*1.10),.018,GOLD)
  for x in [-13,13]:
   for z in range(-23,18,7):
    Geo.cylinder(architecture,Vector3(x,4.5,z),0.75,9,IVORY,0.82,16)
+   for ring_y in [.2,.55,8.45,8.8]:
+    Geo.cylinder(architecture,Vector3(x,ring_y,z),1.05,.2,IVORY,1,16)
+   for flute in 12:
+    var angle := TAU*flute/12
+    Geo.cylinder(architecture,Vector3(x+cos(angle)*.70,4.5,z+sin(angle)*.70),.075,7.6,IVORY,1,8)
    for y in [0.4,3,8.8]: Geo.cylinder(architecture,Vector3(x,y,z),0.95,0.3,GOLD,1,16)
    if x<0: arch(architecture,Vector3(0,0,z),26,22,0.6,GOLD)
    var banner := Geo.box(architecture,Vector3(x*1.005,10,z+1),Vector3(0.08,4,1.3),BLUE)
@@ -235,11 +331,31 @@ func build_hall() -> void:
  ceiling.material_override = ceiling_mat
  for x in [-16,16]:
   Geo.box(architecture,Vector3(x,7,-5),Vector3(1,14,46),Color("465269"))
+  for z in range(-23,18,7):
+   var niche := Node3D.new()
+   architecture.add_child(niche)
+   niche.position = Vector3(x*.97,0,z)
+   niche.rotation.y = PI*.5
+   arch(niche,Vector3.ZERO,4,9,.24,IVORY)
+   Geo.box(niche,Vector3(0,4.7,-.07),Vector3(3.3,6.8,.08),BLUE)
+   for level in [2,5.5,7.5]:
+    Geo.box(niche,Vector3(0,level,.07),Vector3(3.4,.09,.1),GOLD)
+ Geo.box(architecture,Vector3(0,11,-27),Vector3(36,22,1),Color("283143"))
  for x in [-8,0,8]:
   arch(architecture,Vector3(x,0,-25),7,17,1,IVORY)
   Geo.box(architecture,Vector3(x,9,-25.3),Vector3(5,13,0.08),Color("405f75"))
   for y in [4,8,12,15]: Geo.box(architecture,Vector3(x,y,-25.15),Vector3(5.5,0.08,0.15),GOLD)
   Geo.box(architecture,Vector3(x,9,-25.1),Vector3(0.1,14,0.15),GOLD)
+  for row in 7:
+   for col in 4:
+    var tint: Color = [Color("7b91ab"),Color("b89063"),Color("7a718e")][(row+col)%3]
+    var glass := Geo.box(architecture,Vector3(x-1.875+col*1.25,3.75+row*1.75,-25.08),Vector3(1.16,1.65,.055),tint)
+    glass.material_override = Geo.mat(tint,.35)
+  var rose := ring(architecture,Vector3(x,16,-25.00),1.15,GOLD,.075)
+  rose.rotation.x = PI*.5
+  for i in 8:
+   var angle := TAU*i/8
+   Geo.beam(architecture,Vector3(x,16,-24.9),Vector3(x+cos(angle),16+sin(angle),-24.9),.032,GOLD)
  for i in 5:
   Geo.cylinder(architecture,Vector3(0,0.11+i*0.14,-8),5.6-i*.4,0.28,IVORY if i%2 else Color("496274"),1,48)
  for radius in [3.5,5.1,6.5]: ring(architecture,Vector3(0,0.06,-8),radius,GOLD,0.035)
@@ -258,11 +374,40 @@ func build_hall() -> void:
  for i in 4: Geo.box(architecture,Vector3(-3+i*.6,1,-1),Vector3(.45,.02,.65),Color("d4c49f"))
  ring(architecture,Vector3(-1.8,1.04,-1),0.5,Color("68ccc4"),.02)
  # Queen's side aisle: carved window, hanging blue drape, bench and candles.
- arch(architecture,Vector3(5,0,0),5,7,.3,GOLD)
+ var aisle := Node3D.new()
+ architecture.add_child(aisle)
+ aisle.position = Vector3(14,0,3)
+ aisle.rotation.y = PI*.5
+ arch(aisle,Vector3.ZERO,5,7,.3,GOLD)
  Geo.box(architecture,Vector3(7.9,2.2,3),Vector3(.12,4.5,5),BLUE)
  Geo.box(architecture,Vector3(4.4,.55,3),Vector3(2,.15,.8),IVORY)
  for x in [3.7,5.1]: Geo.box(architecture,Vector3(x,.25,3),Vector3(.12,.5,.65),GOLD)
- StaticVisualBatch.build(architecture)
+ bake(architecture)
+ # Bounded translucent geometry supplies light shafts in both renderers.
+ var shaft_material := ShaderMaterial.new()
+ shaft_material.shader = preload("res://scripts/cinematic/light_shaft.gdshader")
+ for i in 3:
+  var shaft := MeshInstance3D.new()
+  var cone := CylinderMesh.new()
+  cone.top_radius = .5
+  cone.bottom_radius = 3.5
+  cone.height = 23
+  cone.radial_segments = 32
+  shaft.mesh = cone
+  shaft.material_override = shaft_material
+  hall.add_child(shaft)
+  shaft.position = Vector3(-8+i*8,8,-14)
+  shaft.rotation.x = -.85
+  var rim := SpotLight3D.new()
+  hall.add_child(rim)
+  rim.position = Vector3(-8+i*8,16,-24)
+  rim.rotation_degrees = Vector3(-50,0,0)
+  rim.light_color = Color("ffe2b8")
+  rim.light_energy = 2.0
+  rim.spot_range = 32
+  rim.spot_angle = 24
+  rim.spot_attenuation = .7
+  rim.shadow_enabled = true
  flame = Heart.flame(hall,Vector3(0,7,-8),2.6)
  for i in 3:
   var halo := ring(flame,Vector3(0,.2,0),.8+i*.23,GOLD,.025)
@@ -273,6 +418,12 @@ func build_hall() -> void:
  core_light.light_color = Color("ffc17c")
  core_light.omni_range = 26
  core_light.light_energy = 3
+ var farewell_key := OmniLight3D.new()
+ hall.add_child(farewell_key)
+ farewell_key.position = Vector3(6.4,3.5,5.2)
+ farewell_key.light_color = Color("ffdfb7")
+ farewell_key.light_energy = 1.35
+ farewell_key.omni_range = 6
  queen = actor(hall,"queen",Vector3(4.2,0,3),-PI*.5)
  child = actor(hall,"child",Vector3(5.3,.62,3),PI*.5)
  king = actor(hall,"king",Vector3(3,0,-1),0.7)
@@ -340,7 +491,7 @@ func build_ruins() -> void:
   Geo.beam(static_root,p+Vector3.UP*3,p+Vector3(1.7,5,0),.12,Color("443d43"))
  for i in 12:
   Geo.beam(static_root,Vector3(-13+i*.5,0,-28),Vector3(-13+i*.5,8,-29+sin(i)),.09,Color("54685c"))
- StaticVisualBatch.build(static_root)
+ bake(static_root)
  ruin_stone = Heart.waystone(ruins,Vector3.ZERO,1.8)
  ruin_material = Geo.mat(Color("7795ab"),.1).duplicate() as StandardMaterial3D
  ruin_stone.material_override = ruin_material
@@ -368,7 +519,7 @@ func build_wilderness() -> void:
   Geo.beam(scenery,Vector3(x,5,z),Vector3(x-signf(x)*1.8,7,z+.3),.2,Color("3d3e46"))
  for i in 14: Geo.faceted(scenery,Vector3(rng.randf_range(-7,7),.4,rng.randf_range(-5,10)),Vector3(1.2,.7,1),Color("435e61"),i%3)
  arch(scenery,Vector3(0,0,-6),7,6,1,IVORY.darkened(.3))
- StaticVisualBatch.build(scenery)
+ bake(scenery)
  for i in 3:
   var wrapper := Node3D.new()
   wild.add_child(wrapper)
@@ -472,12 +623,12 @@ func update(time: float,id: String) -> void:
  if id=="silence":
   var loss := smoothstep(107.2,112,time)
   for i in city_buildings.size():
-   city_buildings[i].position.y = (float(i/12)*2.4 if i<36 else 0)-loss*(70 if i==city_buildings.size()-1 else 15+i*.25)
+   city_buildings[i].position.y = city_rest_heights[i]-loss*(70 if city_buildings[i].has_meta("royal_landmark") else 15+i*.25)
    city_buildings[i].rotation.z = loss*sin(i*3)*.25
   for citizen in citizens: citizen.hide()
  else:
   for i in city_buildings.size():
-   city_buildings[i].position.y = float(i/12)*2.4 if i<36 else 0
+   city_buildings[i].position.y = city_rest_heights[i]
    city_buildings[i].rotation.z = 0
   for citizen in citizens: citizen.show()
  if id=="years":
@@ -505,6 +656,33 @@ func rupture_phase(time: float) -> float:
 
 func landscape_height(x: float,z: float) -> float:
  return smoothstep(42,100,Vector2(x,z).length())*(4+sin(x*.039)*4+cos(z*.046)*3)
+
+func highland_height(x: float,z: float) -> float:
+ var ridge := -168+sin(x*.017)*22+sin(x*.041)*8
+ var crest := 44+sin(x*.024)*19+cos(x*.051)*13
+ var envelope := exp(-pow((z-ridge)/47,2))
+ var foothill := sin(x*.061+z*.032)*4+cos(z*.071)*3
+ return 3+envelope*(crest+foothill)
+
+func highlands(parent: Node3D) -> void:
+ var tool := SurfaceTool.new()
+ tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for z in range(-280,-79,8):
+  for x in range(-260,261,8):
+   var a := Vector3(x,highland_height(x,z),z)
+   var b := Vector3(x+8,highland_height(x+8,z),z)
+   var c := Vector3(x,highland_height(x,z+8),z+8)
+   var d := Vector3(x+8,highland_height(x+8,z+8),z+8)
+   var snow := smoothstep(43,61,(a.y+b.y+c.y+d.y)*.25)
+   var color := Color("607789").lerp(Color("c3c7c3"),snow*.65)
+   Geo.triangle(tool,a,b,c,color)
+   Geo.triangle(tool,b,d,c,color)
+ var mountain := Geo.mesh(parent,tool.commit(),Vector3.ZERO,Color.WHITE)
+ var material := StandardMaterial3D.new()
+ material.vertex_color_use_as_albedo = true
+ material.albedo_color = Color("607789")
+ material.roughness = .96
+ mountain.material_override = material
 
 func backdrop(parent: Node3D,color: Color) -> void:
  # Extend well beyond every cinematic frustum; no miniature platform edges.

@@ -1,5 +1,13 @@
 # Grand opening verification — 2026-10-13
 
+Latest architectural art pass: focused opening 70/0 headless, 77/0 Forward+
+native; real full watch 180.684s, audio drift 0.0229s, capped median/p95 frame
+16.665/16.906ms. Compatibility 77/0, 180.690s, drift 0.0231s, capped median/p95
+16.665/16.950ms. Updated-EXE results are recorded separately
+in evidence/grand-opening/VALIDATION.md. These are cinema-only changes; the full
+1272-assertion/two-route result below was not repeated. Current major-shot images
+replace the original checkpoint frames; older montage sheets remain historical.
+
 Full tools/verify.ps1 PASS: 1,272 assertions and both retained main/all-content
 input routes, import/parser/menu/Game/Exit. Focused opening: 70 headless checks;
 full native watch: 77 checks per renderer; native mixer: eight checks. Measured

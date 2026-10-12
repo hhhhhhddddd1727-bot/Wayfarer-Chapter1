@@ -16,7 +16,7 @@ and forge remain; no new save schema or later chapter is introduced.
 ## Run
 
 Extract the Windows ZIP into a writable folder and run
-Wayfarer-GrandOpening.exe. The PCK is embedded; Godot and a source checkout are
+Wayfarer-GrandOpening-ArtPass.exe. The PCK is embedded; Godot and a source checkout are
 not required. Run-Compatibility.cmd selects the OpenGL fallback. Start a new
 adventure to watch the opening. Continue bypasses it. Hold your remapped
 Interact key or Escape, or click Skip cinematic. Replay opening cinematic on
@@ -28,9 +28,11 @@ authoring tools, design notes and actual render evidence. Import it in Godot
 4.7.2 standard/GDScript, wait for import, then press F5. A licensed Windows
 installation and NumPy are needed only to regenerate the optional audio, not to
 play. Source and Windows ZIPs include hash manifests and adjacent checksums.
-Current files: builds/Wayfarer-GrandOpening-Windows.zip and
-builds/Wayfarer-GrandOpening-Source-Verified.zip. Both were extracted and hashed;
-the fresh source import/all-content route passed.
+Current art-pass packages: builds/Wayfarer-GrandOpening-ArtPass-Windows.zip and
+builds/Wayfarer-GrandOpening-ArtPass-Source.zip. Their validation is recorded in
+evidence/grand-opening/VALIDATION.md. The earlier Windows/source archives remain
+preserved as historical checkpoints; the earlier clean-source all-content route
+does not constitute a new full route test of this cinema-only revision.
 
 ## Verification
 
@@ -48,7 +50,10 @@ renderers, camera-path inspection, independent EXE evidence and package records.
 This is deliberately stylized 3D using the existing CC0 KayKit traveler rig,
 original architectural sets and royal costume attachments. It follows the
 reference board's scene composition, gold/cyan light motifs, royal farewell and
-ruin-to-traveler progression. Its low-poly models and flat materials do not
+ruin-to-traveler progression. The current art pass adds inhabited river wards,
+gabled/dormer houses, facade details, ashlar/slate/trim materials, mountain ridges,
+fluted columns, niches, colored glass and warm focal lights. Its low-poly models
+and chibi proportions still do not
 match the painted board's detailed, realistically proportioned character art.
 Speech is offline synthesis rather than human voice acting; there is no facial
 lip sync. Human emotional response and subjective score quality are unverified.

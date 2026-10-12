@@ -37,3 +37,8 @@ work. Characters use the existing CC0 KayKit Rogue rig, private libraries and
 materials; creatures reuse the licensed chapter models. No reference-board
 pixels or copyrighted game models were copied. See audio/cinematic/PROVENANCE.md
 for original score, sound design and offline-generated narration provenance.
+
+The cinematic's ashlar/slate/trim, river, light-shaft and royal-fabric shaders,
+townhouse/gable modeling and mountain meshes are original project code. Fabric
+recoloring samples the existing licensed KayKit atlas without changing it. No
+additional downloaded art pack is redistributed by this architectural pass.

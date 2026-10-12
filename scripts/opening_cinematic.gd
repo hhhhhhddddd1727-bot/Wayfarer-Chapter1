@@ -226,6 +226,7 @@ func evaluate(time: float) -> void:
  camera.fov = float(spec.fov)
  if spec.id=="rupture": camera.position += Vector3(sin(time*33),cos(time*29),0)*smoothstep(98,107,time)*.12
  var dark: bool = spec.id in ["research","ritual","interruption","rupture","silence","memories","hollow"]
+ var interior: bool = spec.id in ["heartfire","research","ritual","farewell","interruption","rupture"]
  sun.light_energy = .12 if dark else 1.25 if arrival or spec.id in ["capital","bridge","network"] else .48
  environment.ambient_light_energy = .23 if dark else .4
  sun.light_color = Color("aabbe4") if dark else Color("ffe1b5")
@@ -237,10 +238,25 @@ func evaluate(time: float) -> void:
  sky.sky_horizon_color = Color("6b5668") if dark else Color("dfbca1")
  sky.ground_horizon_color = sky.sky_horizon_color
  sky.ground_bottom_color = Color("172b38") if dark else Color("788c81")
+ if interior:
+  environment.background_mode = Environment.BG_COLOR
+  environment.background_color = Color("101825")
+  environment.ambient_light_energy = .13
+  environment.ambient_light_color = Color("7f94ab")
+  environment.fog_light_color = Color("27313e")
+  environment.fog_density = .004
+  sun.light_energy = .10
+ else:
+  environment.background_mode = Environment.BG_SKY
+  if spec.id in ["capital","bridge","network"]:
+   environment.ambient_light_energy = .26
+   environment.fog_density = .0004
  if spec.id=="years":
   var seasons := .5+.5*sin((time-113)*PI*.52)
   sun.light_energy = lerpf(.35,1.1,seasons)
   environment.fog_light_color = Color("89959d").lerp(Color("bc957f"),seasons)
+ if RenderingServer.get_current_rendering_method()=="gl_compatibility":
+  sun.light_energy *= .72
  var local := time-float(spec.start)
  var duration := float(spec.end)-float(spec.start)
  fade.color.a = maxf(1-clampf(local/.65,0,1),clampf((local-duration+.65)/.65,0,1))

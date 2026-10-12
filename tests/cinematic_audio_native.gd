@@ -56,8 +56,23 @@ func run():
  capture.clear_buffer()
  await create_timer(.3).timeout
  check(AudioServer.is_bus_mute(0),"Master zero sets engine output bus mute (capture is upstream of Master attenuation)")
+ prefs.values.master=.85
+ prefs.values.music=0.0
+ prefs.values.sfx=.9
+ for language in ["en","zh_CN"]:
+  prefs.values.language=language
+  prefs.apply()
+  root.get_node("Localisation").apply_preferences()
+  current_scene.seek(166)
+  current_scene.effects.stop()
+  await create_timer(.3).timeout
+  capture.clear_buffer()
+  await create_timer(.3).timeout
+  level=rms()
+  check(current_scene.narration.playing and level>.0001,"isolated %s remembered voice reaches mixer RMS %.9f" % [language,level])
  prefs.values=original
  prefs.apply()
+ root.get_node("Localisation").apply_preferences()
  AudioServer.remove_bus_effect(0,AudioServer.get_bus_effect_count(0)-1)
  print("GRAND_AUDIO_RESULT: %d checks, %d failures" % [checks,failures])
  quit(1 if failures else 0)

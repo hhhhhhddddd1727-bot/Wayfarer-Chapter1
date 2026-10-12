@@ -29,3 +29,29 @@ Do not mark the entire original acceptance brief satisfied or add padding to
 manufacture its duration. Next useful acceptance step is an unfamiliar player's
 timed source playtest, followed by changes justified by that evidence. No next
 milestone is authorized. Windows export was skipped, not completed.
+
+## 2026-10-13 Grand opening request — active
+
+New user scope authorizes a substantially improved approximately three-minute
+3D opening and actual Windows build integration. Read the supplied brief and
+both images; inspected prior native source captures and existing opening code.
+Desktop source has a new recovery commit 25192af and recovery tag. See
+CINEMATIC_DIRECTION.md. Implementation, native evidence and release verification
+are pending; the previous source handoff remains historical evidence.
+
+
+## Grand opening checkpoint — 2026-10-13
+
+Implemented 180-second animated 3D sequence; original score/effects, EN/zh speech,
+actual rigs, shared symbols, held/click skip and menu replay. Full source 1272
+checks and both routes pass. Native 77 checks/renderer, eight mixer checks and
+48 scene/camera samples per renderer pass. Bounded material stress: 600 updates,
+zero cached-resource growth. Final Windows watch and ZIP validation pending.
+See CINEMATIC_RELEASE.md and evidence/grand-opening/VALIDATION.md.
+
+The full active objective remains subject to acceptance: this delivery uses the
+existing chibi rigs/flat materials and does not equal the board's art detail or
+implement the larger attached gameplay/world overhaul. Do not mark the entire
+referenced overhaul achieved from these cinematic assertions. Preserve first-time
+human pacing, combat feel and cross-hardware limits. Continue with evidence-led
+visual/character/world improvements after this cinematic checkpoint is packaged.

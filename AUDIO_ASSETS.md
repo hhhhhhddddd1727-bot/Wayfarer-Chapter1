@@ -1,3 +1,17 @@
+# Grand opening audio addition — 2026-10-13
+
+Two original 180-second stereo WAVs (score and synchronized sound design) and
+24 offline-rendered narration WAVs (12 original lines in EN/zh) supplement the
+prior 46 assets. tools/generate_cinematic_audio.py provides deterministic
+composition/synthesis; tools/generate_cinematic_voice.ps1 renders original text
+using installed Windows speech voices. No external recordings or music samples
+are used. Narration is synthesized, not a claim of human voice acting.
+The stems contain exact PCM silence at 107.4–110.4 seconds after reverb. Native
+mixer verification, rather than file existence, is required to establish playback.
+Music routes to Music; sound design and speech route to SFX. The JSON cue manifest
+explicitly identifies every voice; no resource directory enumeration is used.
+
+---
 # Audio assets — Milestone 5
 ## Sources, authorship and rights
 All 46 WAV files were synthesized specifically for Wayfarer by Codex during this

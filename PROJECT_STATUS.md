@@ -1,3 +1,23 @@
+# Grand opening source implemented — 2026-10-13
+
+The opening is now a 180-second animated 3D introduction to Aetherfall/Valedorn,
+the Heartfire and the Night of Silence. It includes 16 camera shots, royal
+characters, a farewell, magical rupture, complete silence, passing seasons,
+fading memories, familiar creatures, actual Fernhollow arrival and the flame
+pendant. Original score/SFX and EN/zh voices/subtitles respect the existing buses.
+Held Interact/Escape, click skip, menu replay and Continue bypass are implemented.
+The flame also appears at the gameplay altar; optional Esme/Bram/Nell lore ties
+it and the Waystones to the opening. Existing saves/controllers/quests remain.
+
+Full source regression passed 1,272 assertions and both gameplay input routes.
+Native full-watch and mixer checks passed; current camera paths and bounded
+materials were inspected in both renderers. Independent Windows full-watch/return checks passed; release/source archives
+are being finalized. See CINEMATIC_RELEASE.md and
+evidence/grand-opening/VALIDATION.md. This is stylized real-time 3D; painted
+reference detail, human emotional response and the broader overhaul remain
+separate acceptance work. The following sections preserve the previous handoff.
+
+---
 # Chapter 1 source handoff — 2026-10-12
 Windows export/executable testing/Windows ZIP are skipped by explicit user request.
 The implemented source includes the opening, nine main/four optional quests, ten

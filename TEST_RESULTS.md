@@ -1,3 +1,16 @@
+# Grand opening verification — 2026-10-13
+
+Full tools/verify.ps1 PASS: 1,272 assertions and both retained main/all-content
+input routes, import/parser/menu/Game/Exit. Focused opening: 70 headless checks;
+full native watch: 77 checks per renderer; native mixer: eight checks. Measured
+movie duration is 180.686s Forward+ / 180.684s Compatibility, including exit fade.
+A final camera sweep captures 48 states per renderer; 600 material updates grow
+the cache by zero. New optional lore passed 20 localization/eight text checks.
+Later cinema-only repairs received focused checks rather than repeating unchanged
+complete gameplay suites. Exact evidence, scopes and failures corrected during
+development are in evidence/grand-opening/VALIDATION.md. Independent EXE full-watch/return passed; archive records are being finalized. Prior results below describe older builds.
+
+---
 # Current source verification — 2026-10-12
 This summary supersedes the historical phase reports below. Latest gameplay
 commit: 4cbaecf. No gameplay scripts changed during source handoff.

@@ -1,3 +1,14 @@
+# Grand opening evidence — 2026-10-13
+
+Current cinematic captures and before/after comparison are in grand-opening/.
+Read grand-opening/VALIDATION.md for native duration/mixer/camera-path evidence,
+independent Windows checks and limits. overview.png and overview-compatibility.png
+show the 16 actual 3D scenes; camera-sweep-0/1 images show their path endpoints.
+Some current composition images are prepared sweeps, not natural-watch timings.
+Windows screenshots are GUI-driven EXE evidence and can include an external
+Codex pet overlay. No reference-board pixels are shipped as game textures.
+
+---
 # Chapter 1 visual evidence
 
 These are actual Godot source renders, captured and inspected during development.

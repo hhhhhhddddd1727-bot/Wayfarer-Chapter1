@@ -1,3 +1,18 @@
+# Wayfarer — Grand Opening update (2026-10-13)
+
+Chapter 1 now starts with a 180-second animated 3D introduction to Valedorn, the
+Heartfire and the Night of Silence. New Game watches/skips into gameplay;
+Continue bypasses it. Hold your remapped Interact key or Escape, or click Skip
+cinematic. Replay opening cinematic returns to the main menu. EN/zh narration
+and subtitles follow the saved language; Music/SFX/Master settings apply.
+
+Windows candidate: builds/Wayfarer-GrandOpening.exe. Source: import project.godot
+with Godot 4.7.2 standard/GDScript and press F5. Archives and final evidence are
+listed in CINEMATIC_RELEASE.md and evidence/grand-opening/VALIDATION.md.
+The wider overhaul and later chapters are not claimed as part of this opening
+update. The following sections preserve the prior source-only handoff.
+
+---
 # Wayfarer — Chapter 1 source delivery
 
 The Silence of the Windward Bells is a playable fantasy adventure chapter in the

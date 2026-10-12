@@ -1,3 +1,19 @@
+# Grand opening — current design, 2026-10-13
+
+Aetherfall's lost kingdom is introduced through a 180-second animated 3D opening.
+Data in data/opening.json owns shots, subtitle/voice cues and silence timing.
+Valedorn uses ivory masonry, blue roofs and gold architectural ribs; a suspended
+asymmetric gold flame unifies Heartfire, shrine ember and the traveler pendant.
+Cyan stones match the existing checkpoint design. Ruins lose their light and
+memories before the three existing creatures emerge. The queen reaches toward
+her child, then runs toward the ritual; the cut conceals the child's fate.
+Neither the traveler's identity nor the Watcher's identity is revealed.
+New Game watches or skips into normal gameplay, Continue bypasses it, and menu
+replay returns to the menu. Cinematic audio uses Music/SFX buses and EN/zh cues.
+Windows cinematic integration is newly authorized. Only this opening is being
+delivered in this update; subsequent sections preserve the prior chapter design.
+
+---
 # Current delivery scope — 2026-10-12
 Source delivery of Chapter 1; Windows export/release validation is skipped by
 user request. The implemented systems and evidence are summarized in

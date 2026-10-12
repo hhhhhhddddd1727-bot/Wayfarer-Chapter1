@@ -1,3 +1,15 @@
+# Grand opening checkpoint — 2026-10-13
+
+A new 180-second real-time animated 3D opening is integrated into the existing
+Chapter 1. Windows export was newly authorized; builds/Wayfarer-GrandOpening.exe
+is the new candidate. The original Repair.exe and earlier handoff are preserved.
+Source regression, native playback/skip/replay/return and mixer checks passed.
+Independent executable full-watch/return passed; archive verification is being completed. Current
+scope, art limitations and evidence are in CINEMATIC_RELEASE.md and
+evidence/grand-opening/VALIDATION.md. This checkpoint does not certify the larger
+reference brief's full gameplay/world overhaul or first-time human pacing.
+
+---
 # Wayfarer Chapter 1 — source delivery
 2026-10-12. Windows export, executable QA and Windows ZIP were skipped at the
 user's explicit request. This report covers the playable Godot source.

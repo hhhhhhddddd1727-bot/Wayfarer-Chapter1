@@ -53,3 +53,13 @@ Do not modify files in the parent project's `sources/` or its synced AGENTS.md.
 - verify.ps1 also runs chapter_playthrough.gd --all-content: real optional acceptance, pickups, all chests/NPCs/waystones, earned upgrades and disk restore. Navigation must check full capsule clearance at nodes and between them. Native paused-scene snapshots explicitly force an actual viewport draw; do not wait indefinitely for frame_post_draw. Preserve source keys when normalizing displayed English punctuation. Optimized route timing is not first-time human duration.
 
 - 2026-10-12 user scope update supersedes earlier final-EXE requirements: skip Windows export, executable QA and Windows ZIP. Deliver committed source, accurate current documents, evidence and a verified source ZIP. Do not add an export QA bootstrap. Current full regression is 1232 checks plus both main/all-content routes; both native full-content routes passed. Preserve human pacing/performance limits; do not re-run unchanged complete suites merely to increase counts.
+
+- 2026-10-13 user explicitly authorizes the grand 180-second opening and Windows
+  integration, superseding the source-only export restriction for this delivery.
+  Keep camera/cue content in data/opening.json; preserve held/remapped skip,
+  Continue bypass, menu replay return and preference-controlled audio. Do not
+  reveal the sacrificed child's identity or Vaelen's later identity. The opening
+  regression now has 70 headless checks (1272 full assertions expected). Measure
+  native duration without --fixed-fps; PCM silence is 107.4–110.4. Restore actual
+  preferences/bindings after isolated QA. Record actual 3D renders and exported
+  playback separately; no source-script QA bootstrap belongs in release content.

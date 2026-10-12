@@ -83,7 +83,7 @@ def head_mesh(source, destination, name, face_only=False):
         path = source.parent/entry['uri']
         if not path.exists():path=source.parent/entry['uri'].replace('_png.png','.png')
         shutil.copyfile(path,destination/entry['uri'])
-    (destination/(name+'.gltf')).write_text(json.dumps(out,separators=(',',':')))
+    (destination/(name+'.gltf')).write_text(json.dumps(out,separators=(',',':'))+'\n',encoding='utf-8')
     print(name, sum(out['accessors'][p['indices']]['count']//3 for p in primitives),'triangles')
 
 def main():

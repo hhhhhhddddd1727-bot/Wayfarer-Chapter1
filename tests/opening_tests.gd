@@ -134,8 +134,9 @@ func run():
    check(current_scene.sets.scholar.current_clip=="Spellcasting","ritual uses skeletal casting animation")
   elif i==6:
    check(current_scene.sets.queen.attachments.has("head") and current_scene.sets.child.visible,"royal farewell has crowned queen and visible child")
-   var arm: int = current_scene.sets.queen.skeleton.find_bone("upperarm.l")
-   check(absf(current_scene.sets.queen.skeleton.get_bone_pose_rotation(arm).w)<.999,"farewell has authored reach pose")
+   var queen: Node3D = current_scene.sets.queen
+   var arm: int = queen.bone_index("upperarm.l")
+   check(arm>=0 and queen.skeleton.get_bone_pose_rotation(arm).angle_to(queen.skeleton.get_bone_rest(arm).basis.get_rotation_quaternion())>.15,"farewell has authored reach pose")
   elif i==7:
    check(current_scene.sets.queen.current_clip=="Running_A" and not current_scene.sets.child.visible,"queen moves toward ritual without showing child's fate")
   elif i==8:

@@ -15,8 +15,9 @@ Visual language: ivory masonry, dark blue roofs, gold ribs and warm window light
 for Valedorn; turquoise Waystones; a suspended gold flame with an asymmetric
 inner ember for the Heartfire and pendant; slate, violet fractures and fading
 turquoise for the aftermath. Use actual animated 3D sets. Architectural rhythms,
-foreground framing and depth matter more than raw prop count. Preserve the
-existing stylized rig proportions so the traveler matches gameplay.
+foreground framing and depth matter more than raw prop count. The royal/citizen cast now uses normal-proportion imported rigs. The traveler
+currently retains the existing matching gameplay rig; its normal-proportion
+benchmark must preserve the visual/controller API and be tested before switching.
 
 180-second structure: capital / citizens / Waystone network (0–37); Heartfire /
 royal research (37–62); ritual (62–77); queen and child (77–90); interruption

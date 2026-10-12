@@ -1,3 +1,7 @@
+Current cast checkpoint: [character pass](grand-opening/character-pass/README.md)
+contains real farewell/rupture renders and precise current source QA scopes.
+Older EXE/archive evidence retains the previous cast.
+
 # Grand opening evidence — 2026-10-13
 
 Current cinematic captures and before/after comparison are in grand-opening/.

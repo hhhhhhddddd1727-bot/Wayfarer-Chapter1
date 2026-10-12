@@ -1,3 +1,21 @@
+# Human cinematic cast — current checkpoint, 2026-10-13
+
+Licensed normal-proportion queen/child/king/scholar/citizen meshes replace the
+same-Rogue stand-ins. Private animation/material adapters, head/hair attachments,
+royal skirt/crown, upright hand/head choreography and closer farewell framing
+are implemented. Opening passes 70/0 headless and 77/0 native Forward+; real
+wall duration 180.670s, capped median/p95 16.665/16.933ms, maximum drift 0.0247s.
+Focused drama passes 9/0 per renderer; human rig tests 23/0. Fresh asset-only
+import is clean. Full verification scopes, real images and limits are in
+[evidence/grand-opening/character-pass/README.md](character-pass/README.md).
+
+These changes are cinematic-only. Gameplay protagonist/NPC art, facial refinement,
+wider Chapter 1 overhaul and human acceptance remain. Current EXE/ZIP packages
+still contain the preceding DramaPass cast; this new revision has no refreshed
+Windows or archive verification. Full gameplay suites were not repeated, and
+standalone checks do not silently change verify.ps1's total. The goal remains active.
+
+---
 # Cinematic verification record — 2026-10-13
 
 ## Latest rupture/farewell pass

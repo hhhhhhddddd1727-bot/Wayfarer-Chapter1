@@ -383,8 +383,8 @@ func build_hall() -> void:
  aisle.rotation.y = PI*.5
  arch(aisle,Vector3.ZERO,5,7,.3,GOLD)
  Geo.box(architecture,Vector3(7.9,2.2,3),Vector3(.12,4.5,5),BLUE)
- Geo.box(architecture,Vector3(4.4,.55,3),Vector3(2,.15,.8),IVORY)
- for x in [3.7,5.1]: Geo.box(architecture,Vector3(x,.25,3),Vector3(.12,.5,.65),GOLD)
+ Geo.box(architecture,Vector3(5.4,.55,3),Vector3(.9,.15,.8),IVORY)
+ for x in [5.1,5.7]: Geo.box(architecture,Vector3(x,.25,3),Vector3(.12,.5,.65),GOLD)
  bake(architecture)
  # Bounded translucent geometry supplies light shafts in both renderers.
  var shaft_material := ShaderMaterial.new()
@@ -590,13 +590,14 @@ func update(time: float,id: String) -> void:
   var phase := time-77
   # Approach within arm reach; the pendant gesture gives way to an embrace.
   var together := smoothstep(0,5,phase)
-  queen.position.x += together*.32
+  queen.position.x += together*.52
   child.position.x -= together*.12
   child.position.y -= together*.10
-  queen.pose("Idle",time,1)
+  queen.pose("Kneel",1.1,1)
   child.pose("Sit_Chair_Idle",time,1)
   child.rotation.y = PI*.5
   queen.embrace(child,together)
+  child.face(queen,together*.65)
  elif id=="interruption":
   var phase := time-90
   queen.position = Vector3(4.2,0,3).lerp(Vector3(1.8,0,-3),smoothstep(0,7,phase))

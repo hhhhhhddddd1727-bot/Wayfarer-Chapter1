@@ -47,3 +47,11 @@ Rupture/farewell pass: branching ribbons, blast-front shaders, deterministic
 spark/debris motion and the private two-bone arm choreography are original
 project code. The shared flame prop retains the same original silhouette.
 The character-source investigation did not add any downloaded model to release.
+
+
+Normal-proportion cinematic cast checkpoint: CC0 Quaternius Base Characters,
+Modular Character Outfits — Fantasy and Universal Animation Library Standard
+files now replace the royal/citizen Rogue stand-ins. Source URLs, original
+archive hashes, exact free-edition contents and derivations are recorded in
+humans/PROVENANCE.md; the three original notices are preserved. The traveler
+and gameplay protagonist still use the existing KayKit rig at this checkpoint.

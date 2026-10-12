@@ -28,6 +28,9 @@ authoring tools, design notes and actual render evidence. Import it in Godot
 4.7.2 standard/GDScript, wait for import, then press F5. A licensed Windows
 installation and NumPy are needed only to regenerate the optional audio, not to
 play. Source and Windows ZIPs include hash manifests and adjacent checksums.
+Current files: builds/Wayfarer-GrandOpening-Windows.zip and
+builds/Wayfarer-GrandOpening-Source-Verified.zip. Both were extracted and hashed;
+the fresh source import/all-content route passed.
 
 ## Verification
 

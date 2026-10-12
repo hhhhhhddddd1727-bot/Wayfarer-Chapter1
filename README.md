@@ -6,7 +6,7 @@ Continue bypasses it. Hold your remapped Interact key or Escape, or click Skip
 cinematic. Replay opening cinematic returns to the main menu. EN/zh narration
 and subtitles follow the saved language; Music/SFX/Master settings apply.
 
-Windows candidate: builds/Wayfarer-GrandOpening.exe. Source: import project.godot
+Windows cinematic checkpoint: builds/Wayfarer-GrandOpening.exe. Source: import project.godot
 with Godot 4.7.2 standard/GDScript and press F5. Archives and final evidence are
 listed in CINEMATIC_RELEASE.md and evidence/grand-opening/VALIDATION.md.
 The wider overhaul and later chapters are not claimed as part of this opening

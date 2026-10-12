@@ -55,3 +55,13 @@ implement the larger attached gameplay/world overhaul. Do not mark the entire
 referenced overhaul achieved from these cinematic assertions. Preserve first-time
 human pacing, combat feel and cross-hardware limits. Continue with evidence-led
 visual/character/world improvements after this cinematic checkpoint is packaged.
+
+
+Cinematic checkpoint packaging verified: final EXE full watch returned to playable
+HUD and Escape pause; GUI skip and Chinese gallery return passed. Archives CRC
+and hashes pass. Clean extracted-source import/all-content route passes with
+zero failures, 548.5 simulated active seconds and actual damage 30→41. Original
+user saves/preferences/bindings remain byte-identical. Final source wording is a
+documentation-only update over that clean-tested runtime snapshot. The active
+full goal remains unfinished for the broader reference brief and visual fidelity;
+this is a committed, playable cinematic checkpoint, not full overhaul acceptance.

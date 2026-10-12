@@ -1,6 +1,6 @@
 # Grand opening — The Last Light of Aetherfall
 
-Authorized 2026-10-13; current delivery is in progress. Windows integration is
+Authorized 2026-10-13; the functioning cinematic checkpoint is implemented and packaged. Windows integration is
 authorized again for this cinematic. The larger overhaul brief supplies the
 story and visual context; this delivery concentrates on the grand opening.
 

@@ -79,5 +79,20 @@ not an asset or UI element in the game.
 
 ## Archive verification
 
-Final source/Windows ZIP extraction, file-hash comparison and clean source import
-are pending; their results will be recorded before the handoff.
+Both ZIPs extracted successfully, passed CRC and every listed file SHA-256.
+The initial source archive has 621 hashed files; the Windows archive has eleven
+hashed files plus its release manifest. Fresh source extraction contained no
+.godot or .git directory. Godot import passed with no parser/error diagnostics.
+Its actual all-content input route passed: failures=0, 62.5 wall seconds / 548.5
+simulated active seconds, damage 30→41, all quests/pickups/chests/NPCs/checkpoints,
+forge and disk restore. This is efficient automation, not human playtime.
+
+The final verified source archive adds this validation record and current report
+wording; runtime scripts, scenes, assets, data and tests are compared against the
+clean-tested archive. Windows binary SHA-256:
+7a5ddefe434cdad0e8e90302562475fda30f97d1f10b41f145bbdca7af6633e8.
+Windows ZIP SHA-256:
+dedf9408e49a7696005277a4bab12691961578b10d606202523a966c6ada1e37.
+Original preferences, bindings, save and backup save hashes all remained unchanged
+following GUI QA. All acceptance windows/processes closed. No personal saves or
+preferences are included in either archive.

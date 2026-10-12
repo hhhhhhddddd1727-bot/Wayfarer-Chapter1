@@ -4,7 +4,7 @@ A new 180-second real-time animated 3D opening is integrated into the existing
 Chapter 1. Windows export was newly authorized; builds/Wayfarer-GrandOpening.exe
 is the new candidate. The original Repair.exe and earlier handoff are preserved.
 Source regression, native playback/skip/replay/return and mixer checks passed.
-Independent executable full-watch/return passed; archive verification is being completed. Current
+Independent executable full-watch/return passed; archive extraction/hashes and clean-source all-content validation passed. Current
 scope, art limitations and evidence are in CINEMATIC_RELEASE.md and
 evidence/grand-opening/VALIDATION.md. This checkpoint does not certify the larger
 reference brief's full gameplay/world overhaul or first-time human pacing.

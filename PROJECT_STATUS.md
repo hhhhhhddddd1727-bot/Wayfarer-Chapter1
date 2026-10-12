@@ -12,7 +12,7 @@ it and the Waystones to the opening. Existing saves/controllers/quests remain.
 Full source regression passed 1,272 assertions and both gameplay input routes.
 Native full-watch and mixer checks passed; current camera paths and bounded
 materials were inspected in both renderers. Independent Windows full-watch/return checks passed; release/source archives
-are being finalized. See CINEMATIC_RELEASE.md and
+passed extraction, CRC and file-hash verification. See CINEMATIC_RELEASE.md and
 evidence/grand-opening/VALIDATION.md. This is stylized real-time 3D; painted
 reference detail, human emotional response and the broader overhaul remain
 separate acceptance work. The following sections preserve the previous handoff.

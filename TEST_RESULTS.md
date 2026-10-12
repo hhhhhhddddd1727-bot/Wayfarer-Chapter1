@@ -8,7 +8,7 @@ A final camera sweep captures 48 states per renderer; 600 material updates grow
 the cache by zero. New optional lore passed 20 localization/eight text checks.
 Later cinema-only repairs received focused checks rather than repeating unchanged
 complete gameplay suites. Exact evidence, scopes and failures corrected during
-development are in evidence/grand-opening/VALIDATION.md. Independent EXE full-watch/return passed; archive records are being finalized. Prior results below describe older builds.
+development are in evidence/grand-opening/VALIDATION.md. Independent EXE full-watch/return passed; the extracted source imported cleanly and passed the all-content route. Prior results below describe older builds.
 
 ---
 # Current source verification — 2026-10-12

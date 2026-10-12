@@ -10,6 +10,12 @@ func run():
  for i in 8:await process_frame
  if not current_scene.get("timeline"):quit(1);return
  paused=true
+ var geo=preload("res://scripts/visuals/geo.gd")
+ var cache_before:int=geo.materials.size()
+ for i in 600:current_scene.sets.update(113+i*.023,"years")
+ var growth:int=geo.materials.size()-cache_before
+ print("GRAND_MATERIAL_STRESS: 600 animated evaluations cache_growth=",growth)
+ if growth>4:push_error("Cinematic animation creates unbounded cached materials");quit(1);return
  var suffix:="-compatibility" if RenderingServer.get_current_rendering_method()=="gl_compatibility" else ""
  for shot in current_scene.definition.shots:
   for label in ["start","middle","end"]:

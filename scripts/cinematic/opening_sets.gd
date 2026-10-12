@@ -19,6 +19,8 @@ var king: Node3D
 var scholar: Node3D
 var flame: Node3D
 var garden_stone: MeshInstance3D
+var ruin_material: StandardMaterial3D
+var season_material: StandardMaterial3D
 var ruin_stone: MeshInstance3D
 var core_light: OmniLight3D
 var shockwave: MeshInstance3D
@@ -317,6 +319,7 @@ func particles(parent: Node3D,at: Vector3,count: int,color: Color,direction: Vec
  return p
 
 func build_ruins() -> void:
+ season_material = Geo.mat(Color("596e68")).duplicate() as StandardMaterial3D
  var static_root := Node3D.new()
  ruins.add_child(static_root)
  backdrop(static_root,Color("4b5b59"))
@@ -332,13 +335,15 @@ func build_ruins() -> void:
   var p := Vector3(-30+i*4,0,-17-abs(sin(i))*15)
   Geo.cylinder(static_root,p+Vector3.UP*3,.3,6,Color("443d43"),.55,7)
   var leaves := Geo.faceted(ruins,p+Vector3.UP*6,Vector3(2.5,3,2.5),Color("596e68"),i%3)
+  leaves.material_override = season_material
   season_trees.append(leaves)
   Geo.beam(static_root,p+Vector3.UP*3,p+Vector3(1.7,5,0),.12,Color("443d43"))
  for i in 12:
   Geo.beam(static_root,Vector3(-13+i*.5,0,-28),Vector3(-13+i*.5,8,-29+sin(i)),.09,Color("54685c"))
  StaticVisualBatch.build(static_root)
  ruin_stone = Heart.waystone(ruins,Vector3.ZERO,1.8)
- ruin_stone.material_override = Geo.mat(Color("7795ab"),.1)
+ ruin_material = Geo.mat(Color("7795ab"),.1).duplicate() as StandardMaterial3D
+ ruin_stone.material_override = ruin_material
  for i in 3:
   var echo := actor(ruins,"citizen",Vector3(-3+i*3,0,-2),float(i))
   for mesh in echo.model.find_children("*","MeshInstance3D",true,false):
@@ -477,8 +482,7 @@ func update(time: float,id: String) -> void:
   for citizen in citizens: citizen.show()
  if id=="years":
   var season := (time-113)/14
-  for tree in season_trees:
-   tree.material_override = Geo.mat(Color("7b875a").lerp(Color("8c6959"),sin(season*PI*4)*.5+.5))
+  season_material.albedo_color = Color("7b875a").lerp(Color("8c6959"),sin(season*PI*4)*.5+.5)
  for i in echoes.size():
   echoes[i].pose("Idle",time,.5)
   echoes[i].visible = id=="memories" and time<135+i*.8
@@ -488,7 +492,7 @@ func update(time: float,id: String) -> void:
     var mat := mesh.get_active_material(surface) as StandardMaterial3D
     mat.albedo_color.a = alpha
  ruin_stone.rotation.y = time*.1
- ruin_stone.material_override = Geo.mat(Color("7795ab"),maxf(0,.15+sin(time*7)*.12))
+ ruin_material.emission_energy_multiplier = maxf(0,.15+sin(time*7)*.12)
  for i in monsters.size():
   monsters[i].position = Vector3(-2.4+i*2.5,0,-5+clampf(time-139,0,12)*(.45-i*.06))
   monsters[i].rotation.y = PI+.10*sin(time*.3+i)

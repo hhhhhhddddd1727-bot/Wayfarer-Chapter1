@@ -319,7 +319,7 @@ func particles(parent: Node3D,at: Vector3,count: int,color: Color,direction: Vec
 func build_ruins() -> void:
  var static_root := Node3D.new()
  ruins.add_child(static_root)
- Geo.box(static_root,Vector3(0,-.5,-12),Vector3(110,1,110),Color("4b5b59"))
+ backdrop(static_root,Color("4b5b59"))
  palace(static_root,true)
  for i in 10:
   var x := -25+i*5.5
@@ -354,7 +354,7 @@ func build_ruins() -> void:
 func build_wilderness() -> void:
  var scenery := Node3D.new()
  wild.add_child(scenery)
- Geo.box(scenery,Vector3(0,-.2,0),Vector3(60,.4,60),Color("253c3c"))
+ backdrop(scenery,Color("253c3c"))
  for i in 24:
   var x := (i%2*2-1)*rng.randf_range(4,18)
   var z := rng.randf_range(-24,16)
@@ -498,3 +498,31 @@ func update(time: float,id: String) -> void:
 
 func rupture_phase(time: float) -> float:
  return clampf((time-98)/9,0,1) if time>=98 and time<107 else 0.0
+
+func landscape_height(x: float,z: float) -> float:
+ return smoothstep(42,100,Vector2(x,z).length())*(4+sin(x*.039)*4+cos(z*.046)*3)
+
+func backdrop(parent: Node3D,color: Color) -> void:
+ # Extend well beyond every cinematic frustum; no miniature platform edges.
+ var terrain := SurfaceTool.new()
+ terrain.begin(Mesh.PRIMITIVE_TRIANGLES)
+ for z in range(-360,361,20):
+  for x in range(-360,361,20):
+   var a := Vector3(x,landscape_height(x,z)-.05,z)
+   var b := Vector3(x+20,landscape_height(x+20,z)-.05,z)
+   var c := Vector3(x,landscape_height(x,z+20)-.05,z+20)
+   var d := Vector3(x+20,landscape_height(x+20,z+20)-.05,z+20)
+   Geo.triangle(terrain,a,b,c)
+   Geo.triangle(terrain,b,d,c)
+ Geo.mesh(parent,terrain.commit(),Vector3.ZERO,color)
+ for i in 60:
+  var angle := TAU*i/60
+  var radius := 55+float(i%7)*12
+  var x := cos(angle)*radius
+  var z := sin(angle)*radius-20
+  var y := landscape_height(x,z)
+  Geo.cylinder(parent,Vector3(x,y+3,z),.25,6,Color("394546"),.6,7)
+  for level in 3:
+   Geo.cylinder(parent,Vector3(x,y+4.5+level*1.3,z),2.4-level*.45,4.8-level*.6,color.lightened(.06+level*.02),0,9)
+ for i in 8:
+  Geo.faceted(parent,Vector3(-140+i*40,12,-190+sin(i)*15),Vector3(28,25+float(i%3)*12,30),Color("415b6b"),i%3)

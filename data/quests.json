@@ -1,0 +1,268 @@
+[
+  {
+    "id": "welcome",
+    "title": "An Unwelcome Arrival",
+    "description": "Meet the people who keep the village bright.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "target": "esme",
+        "count": 1,
+        "text": "Speak with Esme at the inn"
+      },
+      {
+        "kind": "talk",
+        "target": "bram",
+        "count": 1,
+        "text": "Meet Bram at the eastern forge"
+      },
+      {
+        "kind": "talk",
+        "target": "mira",
+        "count": 1,
+        "text": "Meet Mira beyond the well"
+      },
+      {
+        "kind": "talk",
+        "target": "esme",
+        "count": 1,
+        "text": "Return to Esme"
+      }
+    ],
+    "rewards": {
+      "coin": 10
+    }
+  },
+  {
+    "id": "remedy",
+    "title": "Preparations",
+    "description": "Gather three blue moonleaf sprigs along the northern forest path for Mira.",
+    "objectives": [
+      {
+        "kind": "collect",
+        "target": "moonleaf",
+        "count": 3,
+        "text": "Gather moonleaf along the northern path"
+      },
+      {
+        "kind": "talk",
+        "target": "mira",
+        "count": 1,
+        "text": "Bring the moonleaf to Mira"
+      }
+    ],
+    "consume": {
+      "moonleaf": 3
+    },
+    "rewards": {
+      "coin": 15,
+      "tonic": 2
+    }
+  },
+  {
+    "id": "road",
+    "title": "The Broken Road",
+    "description": "Clear the bramblelings, visit the old shrine, and report to Bram.",
+    "objectives": [
+      {
+        "kind": "defeat",
+        "target": "brambleling",
+        "count": 2,
+        "text": "Clear bramblelings from the north path"
+      },
+      {
+        "kind": "visit",
+        "target": "shrine",
+        "count": 1,
+        "text": "Visit the Windward Shrine"
+      },
+      {
+        "kind": "talk",
+        "target": "bram",
+        "count": 1,
+        "text": "Report to Bram"
+      }
+    ],
+    "rewards": {
+      "coin": 30,
+      "windward_seal": 1
+    }
+  },
+  {
+    "id": "echoes",
+    "title": "Echoes in the Forest",
+    "description": "Discover what happened to the bellkeepers in the western woods.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "target": "bram",
+        "count": 1,
+        "text": "Ask Bram about the Windward seal"
+      },
+      {
+        "kind": "visit",
+        "target": "camp",
+        "count": 1,
+        "text": "Read the western camp journal"
+      },
+      {
+        "kind": "visit",
+        "target": "memorial",
+        "count": 1,
+        "text": "Find the memorial north of camp"
+      },
+      {
+        "kind": "talk",
+        "target": "mira",
+        "count": 1,
+        "text": "Ask Mira about the expedition"
+      }
+    ],
+    "rewards": {
+      "tonic": 2
+    }
+  },
+  {
+    "id": "watchtower",
+    "title": "The Watchtower",
+    "description": "Follow the expedition into the northern valley. Restore its signal to locate the lost seal.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "target": "rowan",
+        "text": "Ask Rowan at the northern lantern",
+        "count": 1
+      },
+      {
+        "kind": "visit",
+        "target": "tower_log",
+        "text": "Read the valley watchtower log",
+        "count": 1
+      },
+      {
+        "kind": "visit",
+        "target": "beacons",
+        "text": "Match the lenses to their carved arrows",
+        "count": 1
+      },
+      {
+        "kind": "visit",
+        "target": "tower_signal",
+        "text": "Climb the tower and read its signal",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "coin": 20,
+      "tonic": 1
+    }
+  },
+  {
+    "id": "forgotten_seal",
+    "title": "The Forgotten Seal",
+    "description": "The tower points to a cave beneath the western ridge. Recover the bellkeepers’ last command.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "target": "nell",
+        "text": "Speak with Nell beside the tower",
+        "count": 1
+      },
+      {
+        "kind": "visit",
+        "target": "seal_clue",
+        "text": "Read the western cave murals",
+        "count": 1
+      },
+      {
+        "kind": "visit",
+        "target": "seal_open",
+        "text": "Restore the cave’s seasonal ward",
+        "count": 1
+      },
+      {
+        "kind": "collect",
+        "target": "oath_fragment",
+        "text": "Recover Ilen’s oath inside the cave",
+        "count": 1
+      },
+      {
+        "kind": "talk",
+        "target": "mira",
+        "text": "Bring the oath back to Mira",
+        "count": 1
+      }
+    ],
+    "rewards": {
+      "coin": 25,
+      "tonic": 2
+    }
+  },
+  {
+    "id": "bells",
+    "title": "The Shrine’s Gate",
+    "description": "Use the recovered promise to wake the shrine gate.",
+    "objectives": [
+      {
+        "kind": "visit",
+        "target": "inscription",
+        "count": 1,
+        "text": "Read the vows beside the shrine gate"
+      },
+      {
+        "kind": "visit",
+        "target": "puzzle",
+        "count": 1,
+        "text": "Answer the three vow-stones"
+      }
+    ],
+    "rewards": {
+      "coin": 20
+    }
+  },
+  {
+    "id": "guardian",
+    "title": "Guardian of the Windward Bell",
+    "description": "The Last Bellkeeper still obeys a broken command. Release the trapped wind.",
+    "objectives": [
+      {
+        "kind": "defeat",
+        "target": "warden",
+        "count": 1,
+        "text": "Rest at the shrine, then face the Bellkeeper"
+      },
+      {
+        "kind": "collect",
+        "target": "windheart",
+        "count": 1,
+        "text": "Recover the Windheart from the altar"
+      }
+    ],
+    "rewards": {
+      "coin": 35
+    }
+  },
+  {
+    "id": "homecoming",
+    "title": "Return to Fernhollow",
+    "description": "Return the Windheart. The lost bellkeepers can finally be remembered, and the road beyond Fernhollow can open again.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "target": "bram",
+        "count": 1,
+        "text": "Bring the Windheart to Bram"
+      },
+      {
+        "kind": "talk",
+        "target": "esme",
+        "count": 1,
+        "text": "Return to Esme at the inn"
+      }
+    ],
+    "rewards": {
+      "wayfarer_badge": 1,
+      "tonic": 3
+    }
+  }
+]

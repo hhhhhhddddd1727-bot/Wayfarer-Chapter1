@@ -1,0 +1,82 @@
+{
+  "coin": {
+    "name": "Village coins",
+    "description": "Rewards for lending a hand in Fernhollow.",
+    "kind": "currency"
+  },
+  "moonleaf": {
+    "name": "Moonleaf sprig",
+    "description": "A blue forest herb for Mira's healing remedies.",
+    "kind": "quest"
+  },
+  "tonic": {
+    "name": "Healing tonic",
+    "description": "Restores 40 health after a brief drinking commitment. Interrupted drinking keeps the tonic.",
+    "kind": "consumable",
+    "heal": 40
+  },
+  "windward_seal": {
+    "name": "Windward seal",
+    "description": "Bram's token of thanks for making the forest road safe.",
+    "kind": "key"
+  },
+  "windheart": {
+    "name": "The Windheart",
+    "description": "The freed bellkeepers’ light. Bring it to Bram.",
+    "kind": "quest"
+  },
+  "windward_blade": {
+    "name": "Windward edge",
+    "description": "While equipped: +20% melee damage and +10 poise damage.",
+    "kind": "equipment",
+    "damage_multiplier": 1.2,
+    "poise_bonus": 10
+  },
+  "wayfarer_badge": {
+    "name": "Wayfarer of Fernhollow",
+    "description": "While equipped: +20 maximum stamina. A token of Fernhollow’s gratitude.",
+    "kind": "equipment"
+  },
+  "river_bloom": {
+    "name": "Silverrun blossom",
+    "kind": "quest",
+    "description": "A golden bloom from the riverbank. Mira needs three."
+  },
+  "ambercap": {
+    "name": "Ambercap",
+    "kind": "quest",
+    "description": "A warm-colored mushroom found in shaded woodland."
+  },
+  "iron_ore": {
+    "name": "Iron ore",
+    "kind": "material",
+    "description": "A forge material from exposed deposits and expedition supplies."
+  },
+  "forge_core": {
+    "name": "Bellows core",
+    "kind": "quest",
+    "description": "The missing mechanism from Bram’s forge."
+  },
+  "forge_permit": {
+    "name": "Emberforge tempering",
+    "kind": "key",
+    "description": "Bram’s forge is repaired. Weapon tempering is available."
+  },
+  "oath_fragment": {
+    "name": "Ilen’s oath",
+    "kind": "quest",
+    "description": "The bellkeepers’ command: shelter, guidance, return."
+  },
+  "lost_relic": {
+    "name": "Moon-marked silver bell",
+    "kind": "quest",
+    "description": "A forgotten bellkeeper relic. Nell can identify it."
+  },
+  "traveller_sword": {
+    "name": "Traveller’s sword",
+    "kind": "equipment",
+    "description": "A reliable starting blade. Kept ready when another weapon is unequipped.",
+    "damage_multiplier": 1.0,
+    "poise_bonus": 0
+  }
+}

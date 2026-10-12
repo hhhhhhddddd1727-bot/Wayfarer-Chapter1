@@ -1,0 +1,102 @@
+[
+  {
+    "id": "camp",
+    "title": "The abandoned camp",
+    "at": [
+      -12,
+      -32
+    ],
+    "kind": "note",
+    "body": "A torn journal: “The storm follows the bell. We must close the gate from within. Tell Bram I chose this. — Ilen”\nThe memorial north of camp records the three vows."
+  },
+  {
+    "id": "memorial",
+    "title": "Bellkeeper memorial",
+    "at": [
+      -13,
+      -43
+    ],
+    "kind": "note",
+    "body": "Three names are carved beneath a leaf, a star and a sun. Fresh roots cradle an old silver bell.\nIlen’s final line: “We stayed so that others could return.”"
+  },
+  {
+    "id": "inscription",
+    "title": "The three vows",
+    "at": [
+      7,
+      -51
+    ],
+    "kind": "note",
+    "body": "First protect the lost. Then lead them through the night. Finally, bring them home. Answer the three vow-stones in the gate’s forecourt."
+  },
+  {
+    "id": "leaf",
+    "title": "Leaf seal",
+    "at": [
+      8,
+      -47
+    ],
+    "kind": "rune",
+    "body": "leaf"
+  },
+  {
+    "id": "star",
+    "title": "Star seal",
+    "at": [
+      5,
+      -57
+    ],
+    "kind": "rune",
+    "body": "star"
+  },
+  {
+    "id": "sun",
+    "title": "Sun seal",
+    "at": [
+      10,
+      -60
+    ],
+    "kind": "rune",
+    "body": "sun"
+  },
+  {
+    "id": "smith_cache",
+    "title": "Ilen’s hidden cache",
+    "at": [
+      -16,
+      -51
+    ],
+    "kind": "treasure",
+    "body": "A Windward edge and two tonics. Ilen left them for whoever followed."
+  },
+  {
+    "id": "supply_cache",
+    "title": "Overgrown supply chest",
+    "at": [
+      -18,
+      -35
+    ],
+    "kind": "treasure",
+    "body": "Three sealed healing tonics, still fresh."
+  },
+  {
+    "id": "heart",
+    "title": "Windheart altar",
+    "at": [
+      27,
+      -58
+    ],
+    "kind": "heart",
+    "body": "The storm quiets. A small warm light lifts from the roots."
+  },
+  {
+    "id": "shortcut",
+    "title": "Courtyard gate lever",
+    "at": [
+      30,
+      -47
+    ],
+    "kind": "shortcut",
+    "body": "The eastern escape gate opens. You can always return through the western entrance."
+  }
+]

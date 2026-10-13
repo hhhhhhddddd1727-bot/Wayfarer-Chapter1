@@ -1,3 +1,20 @@
+# Title presentation — current checkpoint, 2026-10-13
+
+The title now reuses the opening's live Valedorn architecture, moving citizens,
+sunset atmosphere, camera drift and matching green-cloaked traveler. A smaller
+menu exposes New Game, Continue, Replay, Settings, Exit and EN/zh selection.
+Settings reuses existing controls/rebinding and preserves Escape navigation.
+Focused title checks pass 21/0 headless and per renderer; localization 20/0,
+opening 70/0 and Exit smoke pass. Native combat/pause controls pass 19/0 per renderer.
+Current menus/actual render scope: evidence/grand-opening/title-pass/README.md.
+
+This revision changes presentation, not save schema, action timing, movement or
+chapter progression. Prior broad/natural-playback results below retain their
+named runtime scope. Windows integration for this title revision is pending;
+traveler packages remain the last verified artifacts. The goal remains active:
+architecture/royal acting and the broader attached overhaul still need work.
+
+---
 # Shared traveler integration — current checkpoint, 2026-10-13
 
 The cinematic and gameplay protagonist now share the licensed normal-proportion

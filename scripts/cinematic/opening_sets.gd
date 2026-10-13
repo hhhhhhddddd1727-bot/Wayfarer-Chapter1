@@ -38,6 +38,7 @@ var ash: CPUParticles3D
 var season_trees: Array[MeshInstance3D] = []
 var attendants: Array[Node3D] = []
 var rng := RandomNumberGenerator.new()
+var city_only := false
 
 func stage(label: String) -> Node3D:
  var result := Node3D.new()
@@ -48,6 +49,10 @@ func stage(label: String) -> Node3D:
 func _ready() -> void:
  rng.seed = 120180
  city = stage("Valedorn")
+ if city_only:
+  build_city()
+  dressed_surfaces = preload("res://scripts/cinematic/surfaces.gd").dress(self)
+  return
  hall = stage("RoyalHeartfireHall")
  ruins = stage("ForgottenCapital")
  wild = stage("TheHollow")

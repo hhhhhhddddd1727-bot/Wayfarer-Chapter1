@@ -1,5 +1,6 @@
 extends Control
 class_name AdventurePauseMenu
+signal close_requested
 const Style = preload("res://scripts/ui_style.gd")
 var game: Node
 var panel: PanelContainer
@@ -13,6 +14,7 @@ var settings_body: VBoxContainer
 var controls_origin := "main"
 var rebind_action := ""
 var rebind_event: InputEvent
+var menu_mode := false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -44,7 +46,8 @@ func _ready() -> void:
 	column = VBoxContainer.new()
 	column.add_theme_constant_override("separation",8)
 	panel.add_child(column)
-	show_main()
+	if menu_mode: show_settings()
+	else: show_main()
 	Localisation.language_changed.connect(func(): call_deferred("refresh_language"))
 	ControlBindings.captured.connect(on_binding_captured)
 	ControlBindings.capture_cancelled.connect(show_keybindings)
@@ -80,6 +83,9 @@ func add_feedback(message: String = "") -> void:
 	column.add_child(feedback)
 
 func show_main() -> void:
+	if menu_mode:
+		close_requested.emit()
+		return
 	page = "main"
 	clear("WAYFARER — PAUSED","Take a breath. The forest can wait.")
 	resume_button = action("Resume Game",func(): game.set_paused(false))

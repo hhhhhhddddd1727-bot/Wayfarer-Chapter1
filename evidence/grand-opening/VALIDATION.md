@@ -18,9 +18,13 @@ not first-time playtime, human combat feel or performance on other hardware.
 Actual renders and detailed scope: evidence/grand-opening/traveler-pass/README.md.
 The updated Windows build independently passes full watch into gameplay, Escape,
 isolated save/Continue bypass, Chinese replay/menu return and new-game click-skip.
-See traveler-pass/windows-validation.txt for scope and the exact executable hash.
-Current source/Windows archives are being verified; older packages below retain
-their named runtime checkpoints.
+See evidence/grand-opening/traveler-pass/windows-validation.txt for scope and the exact executable hash.
+Current source/Windows archives passed extraction, CRC and all 806 source / 16
+Windows manifest hashes. Fresh extracted source passes import, opening 70/0,
+traveler 22/0 and the complete all-content route (zero failures). Archives snapshot
+037eb1b with runtime 2f1c3b0; subsequent records change documentation only.
+See evidence/grand-opening/traveler-pass/package-validation.txt. Older packages
+below retain their named runtime checkpoints.
 The broader world/NPC/combat/powers/boss overhaul and human acceptance remain.
 Compatibility full opening also passes 77/0: 180.674s including fade, maximum
 audio/timeline drift 0.0236s; capped median/p95 frame waits 16.668/17.154ms.

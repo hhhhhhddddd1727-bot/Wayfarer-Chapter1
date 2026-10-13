@@ -8,7 +8,11 @@ The source passes 1,272 assertions, both main/all-content routes, native travele
 180.686s including fade. Independent updated EXE full watch reaches the actual
 starting HUD; Escape opens pause and an isolated QA save is written successfully.
 Windows replay/skip/language checks pass; Compatibility source full opening passes
-77/0 at 180.674s. Archive checks are in progress. Previous
+77/0 at 180.674s. Both archives pass CRC/all hashes; fresh source import, opening
+70/0, traveler 22/0 and the all-content route also pass. Archives snapshot 037eb1b
+(runtime 2f1c3b0); later validation commits change documentation only. Current
+packages: builds/Wayfarer-GrandOpening-Traveler-Source.zip and
+builds/Wayfarer-GrandOpening-Traveler-Windows.zip. Previous
 packages below belong to their named checkpoints. The broader overhaul remains
 active, and human emotional response/pacing are not inferred from QA results.
 See evidence/grand-opening/traveler-pass/README.md for actual images and scope.

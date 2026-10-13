@@ -35,3 +35,13 @@ Actual keybindings.json, preferences.cfg, wayfarer-save.json and backup retain
 their baseline SHA-256 hashes after the Windows tests. The copied EXE hash matches
 the build exactly. This is bounded integration QA, not full EXE chapter completion,
 human emotional response, first-time chapter timing or cross-hardware performance.
+
+Extracted Windows ZIP Compatibility smoke check:
+- The exact packaged EXE launches from the extracted archive directory.
+- A test-only external engine override selects gl_compatibility and a separate
+  user://test_runs profile; no runtime scene/script changes are made.
+- Menu -> New Game -> animated Heartfire hall -> click-skip -> starting HUD.
+- Physical Escape opens the pause menu.
+- windows-extracted-*-compatibility.png captures this actual run.
+- Gameplay lighting is visibly brighter/flatter than Forward+; this verifies the
+  fallback works, not equal renderer appearance or completion of world-art polish.

@@ -64,3 +64,11 @@ replay click-skip returns to the menu and new-game click-skip enters the Chinese
 HUD. See windows-validation.txt for actions, exact EXE hash and duration limits.
 The available release log is empty; source mixer/diagnostic evidence is explicitly
 separate. Actual player settings, bindings, save and backup hashes are unchanged.
+
+## Verified archives
+
+Source and Windows ZIPs snapshot 037eb1b with runtime 2f1c3b0. Both pass
+extraction, CRC and every manifest hash. The clean extracted source passes import,
+70 opening checks, 22 traveler checks and the full all-content route with zero
+failures. See package-validation.txt. Later records update documentation only;
+no QA override, private profile, caches or test bootstrap is shipped.

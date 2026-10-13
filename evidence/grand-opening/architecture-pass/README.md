@@ -29,6 +29,7 @@ title/wards. Focused opening regression passes 70/0. No timings, story cues,
 audio stems, save schema, controls or gameplay colliders changed. Earlier full
 regression/natural-watch/Windows evidence retains its named runtime scope.
 
-Windows integration of this geometry is pending; the verified TitlePass EXE and
-traveler archives remain earlier checkpoints. The goal is active: royal acting,
+The ArchitecturePass EXE independently renders the extended palace and new roof
+shader in its live title. See windows-validation.txt and windows-title.png.
+Full-watch/route/archive evidence still refers to its earlier named checkpoints. The goal is active: royal acting,
 broader world-art/Chapter 1 overhaul and human acceptance remain unfinished.

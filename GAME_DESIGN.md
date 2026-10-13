@@ -9,8 +9,9 @@ Actual shots/scope: evidence/grand-opening/architecture-pass/README.md.
 
 No controller, timing, story/audio, save or gameplay-collision changes were made.
 Earlier complete suites and natural-watch durations retain their named checkpoint
-scope. Current geometry's Windows integration is pending; TitlePass remains the
-last independently inspected EXE. The goal remains active for royal acting,
+scope. ArchitecturePass EXE independently renders the extended palace and its
+new private roof shader on the title. This is a resource/visual smoke check;
+earlier full-watch/route evidence keeps its named runtime scope. The goal remains active for royal acting,
 landscape/world-art refinement and the broader attached Chapter 1 overhaul.
 
 ---

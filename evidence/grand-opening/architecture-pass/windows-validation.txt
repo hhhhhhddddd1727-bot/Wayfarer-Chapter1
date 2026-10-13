@@ -1,0 +1,21 @@
+ArchitecturePass Windows resource/visual smoke — 2026-10-13
+Runtime commit: 446ac0c
+Executable: builds/Wayfarer-GrandOpening-ArchitecturePass.exe
+SHA-256: 2ddfd386e71d1414541578e33032cef3c67245f8a6cc48971a8f350458588c68
+
+The exact exported EXE was copied to a fresh temporary folder and launched
+independently. A test-only external engine override isolates user:// under
+test_runs and changes the window name; no scene/script QA bootstrap is used.
+Forward+, 1280x720 viewport, available RTX 4070 Laptop GPU.
+
+The live title displays the expanded nave, frontispiece, rear/side towers and
+opaque new roof sheets. This verifies the runtime-created private shader and
+architecture JSON load in the exported resource pack. windows-title.png is the
+actual captured window. The test game was closed. Original player's saves,
+backup, preferences and bindings retain baseline hashes.
+
+This is an exported-title resource/visual smoke check, not a new full EXE watch,
+exact-duration/audio measurement or full chapter test. Current source native
+fixtures pass 6/0 per renderer and focused opening regression passes 70/0.
+Natural duration, full-watch, replay and chapter-route evidence retain their
+earlier named checkpoint scope. The active goal remains incomplete.

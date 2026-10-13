@@ -1,5 +1,13 @@
 # Grand opening release — 2026-10-13
 
+Latest architecture runtime: 446ac0c, builds/Wayfarer-GrandOpening-ArchitecturePass.exe.
+Valedorn's palace now has a long nave, side wings, tracery/buttresses and rear
+towers; the ruins retain its rose window in a broken, roofless shell. Focused
+native architecture checks pass 6/0 per renderer and opening regression 70/0.
+The EXE independently renders the expanded palace and private roof shader on
+the live title. This resource/visual smoke does not replace earlier full-watch,
+audio, route or archive validation. See evidence/grand-opening/architecture-pass.
+
 Latest menu runtime: ada2f02, builds/Wayfarer-GrandOpening-TitlePass.exe. It replaces
 the prototype menu with live Valedorn / traveler composition and exposes settings
 before gameplay. Source title checks pass 21/0 per renderer, localization 20/0,

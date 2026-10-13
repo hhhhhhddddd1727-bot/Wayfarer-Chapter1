@@ -1,5 +1,11 @@
 # Grand opening — The Last Light of Aetherfall
 
+Valedorn's main landmark now combines the recognizable rose facade/spires with
+a long roofed nave, side wings, lancet/tracery windows and flying buttresses.
+The aftermath retains that footprint and rose window while breaking its walls
+and removing roofs. Dimensions live in data/valedorn_architecture.json; the
+private two-sided roof sheets preserve shared material resources.
+
 The current title composition reuses the live Valedorn capital, warm atmosphere,
 moving citizens and the matching traveler on an overlook. Camera/light/placement
 content is in data/title_screen.json. A compact left menu leaves the skyline

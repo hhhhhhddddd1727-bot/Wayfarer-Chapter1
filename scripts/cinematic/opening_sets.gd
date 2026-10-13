@@ -169,13 +169,27 @@ func tower(parent: Node3D,at: Vector3,height: float,radius: float,ruined: bool =
 
 func palace(parent: Node3D,ruined: bool = false) -> void:
  var base := Vector3(0,0 if ruined else 7,-35)
- Geo.box(parent,base+Vector3(0,7,0),Vector3(22,14,14),IVORY.darkened(0.18) if ruined else IVORY)
- Geo.box(parent,base+Vector3(0,14,0),Vector3(25,0.7,16),GOLD if not ruined else IVORY)
+ if ruined:
+  var stone := IVORY.darkened(.18)
+  # Roofless shell: staggered wall ends, open bays and surviving rose-window
+  # masonry replace the formerly complete rectangular palace box.
+  Geo.box(parent,base+Vector3(0,3,-6.5),Vector3(22,6,1.0),stone)
+  for side in [-1,1]:
+   for section in 6:
+    var height := 6.0+float((section*3+(1 if side<0 else 0))%5)
+    Geo.box(parent,base+Vector3(side*10.5,height*.5,-5.5+section*2.2),Vector3(1,height,2.25),stone)
+   Geo.box(parent,base+Vector3(side*7,5,7),Vector3(3,10,1.1),stone)
+  Geo.box(parent,base+Vector3(0,10.5,6.5),Vector3(7,5.8,1.0),stone)
+  for x in [-2.8,-1.1,1.3,2.6]:
+   Geo.box(parent,base+Vector3(x,13.5+absf(x)*.12,7),Vector3(.65,1.0+absf(x)*.3,1.0),stone)
+ else:
+  Geo.box(parent,base+Vector3(0,7,0),Vector3(22,14,14),IVORY)
+  Geo.box(parent,base+Vector3(0,14,0),Vector3(25,0.7,16),GOLD)
  for x in [-12,-7,7,12]: tower(parent,base+Vector3(x,0,0),(12 if abs(x)==7 else 8) if ruined else (28 if abs(x)==7 else 21),1.6,ruined)
  tower(parent,base+Vector3(0,0,-4),41 if not ruined else 9,2.2,ruined)
  for x in [-10,-5,5,10]:
   Geo.box(parent,base+Vector3(x,7,7.8),Vector3(.5,14,1.2),IVORY)
-  Geo.cylinder(parent,base+Vector3(x,15,7.8),.5,3,GOLD,0,6)
+  if not ruined: Geo.cylinder(parent,base+Vector3(x,15,7.8),.5,3,GOLD,0,6)
  var rose := ring(parent,base+Vector3(0,11,7.3),2.1,GOLD,.13)
  rose.rotation.x = PI*.5
  for i in 8:
@@ -183,9 +197,12 @@ func palace(parent: Node3D,ruined: bool = false) -> void:
   Geo.beam(parent,base+Vector3(0,11,7.4),base+Vector3(cos(angle)*2,11+sin(angle)*2,7.4),.045,GOLD)
  Geo.faceted(parent,base+Vector3(0,11,7.25),Vector3(1.9,1.9,.04),Color("75aab7") if not ruined else Color("233c46"))
  for x in range(-9,10,3):
+  if ruined and x in [-3,6]: continue
   arch(parent,base+Vector3(x,0,7.2),2.2,8,0.6,GOLD if not ruined else IVORY)
   Geo.box(parent,base+Vector3(x,9,7.05),Vector3(1.1,2.5,0.1),Color("ffd79f") if not ruined else Color("233641"))
- for y in [4,11]: Geo.box(parent,base+Vector3(0,y,7.15),Vector3(22,0.18,0.4),GOLD)
+ for y in [4,11]:
+  if not ruined: Geo.box(parent,base+Vector3(0,y,7.15),Vector3(22,0.18,0.4),GOLD)
+ preload("res://scripts/cinematic/valedorn_architecture.gd").build(parent,base,ruined,self)
 
 func build_city() -> void:
  var landscape := Node3D.new()

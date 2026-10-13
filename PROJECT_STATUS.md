@@ -1,3 +1,19 @@
+# Valedorn architecture — current checkpoint, 2026-10-13
+
+The cinematic/title palace now has a long nave, side wings, lancet/tracery windows,
+flying buttresses and rear towers. The aftermath keeps its recognizable footprint
+and rose window in a roofless, broken shell. Palace rendering uses eleven material
+draws, including private two-sided roof sheets; gameplay geometry is unchanged.
+Native architecture fixtures pass 6/0 per renderer and opening regression 70/0.
+Actual shots/scope: evidence/grand-opening/architecture-pass/README.md.
+
+No controller, timing, story/audio, save or gameplay-collision changes were made.
+Earlier complete suites and natural-watch durations retain their named checkpoint
+scope. Current geometry's Windows integration is pending; TitlePass remains the
+last independently inspected EXE. The goal remains active for royal acting,
+landscape/world-art refinement and the broader attached Chapter 1 overhaul.
+
+---
 # Title presentation — current checkpoint, 2026-10-13
 
 The title now reuses the opening's live Valedorn architecture, moving citizens,

@@ -10,7 +10,8 @@ Current menus/actual render scope: evidence/grand-opening/title-pass/README.md.
 
 This revision changes presentation, not save schema, action timing, movement or
 chapter progression. Prior broad/natural-playback results below retain their
-named runtime scope. Windows integration for this title revision is pending;
+named runtime scope. TitlePass Windows title/Settings/Escape, full watch into
+gameplay and Chinese replay/return are independently verified;
 traveler packages remain the last verified artifacts. The goal remains active:
 architecture/royal acting and the broader attached overhaul still need work.
 

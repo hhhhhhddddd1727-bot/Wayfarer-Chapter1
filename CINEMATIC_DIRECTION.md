@@ -1,5 +1,12 @@
 # Grand opening — The Last Light of Aetherfall
 
+The current title composition reuses the live Valedorn capital, warm atmosphere,
+moving citizens and the matching traveler on an overlook. Camera/light/placement
+content is in data/title_screen.json. A compact left menu leaves the skyline
+visible and provides New Game, Continue, Replay, Settings, Exit and language.
+It builds only the city; the full movie still uses every existing set. Title
+settings share the existing controls/rebinding UI and permanent Escape fallback.
+
 Authorized 2026-10-13; the functioning cinematic checkpoint is implemented and packaged. Windows integration is
 authorized again for this cinematic. The larger overhaul brief supplies the
 story and visual context; this delivery concentrates on the grand opening.

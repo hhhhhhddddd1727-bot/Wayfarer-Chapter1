@@ -1,5 +1,15 @@
 # Grand opening release — 2026-10-13
 
+Latest menu runtime: ada2f02, builds/Wayfarer-GrandOpening-TitlePass.exe. It replaces
+the prototype menu with live Valedorn / traveler composition and exposes settings
+before gameplay. Source title checks pass 21/0 per renderer, localization 20/0,
+opening 70/0, Exit smoke and native combat/pause 19/0 per renderer. Independent
+Windows title/Settings/Escape and full watch into the starting quest pass.
+The prior traveler ZIPs below remain the verified archive checkpoints. No new
+archive claim is made for this menu revision. See evidence/grand-opening/title-pass.
+The grand-opening goal remains active; richer architecture and expressive royal
+acting still need work.
+
 Current traveler checkpoint: Wayfarer-GrandOpening-Traveler.exe. Gameplay and
 cinema share the normal-proportion Ranger, green skinned cloak and flame pendant.
 The licensed royal cast, 180-second story, branching rupture and audio remain.

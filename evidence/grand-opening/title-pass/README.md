@@ -20,13 +20,16 @@ improves composition/hierarchy but does not claim equivalent production quality.
 
 Focused source results: title checks 21/0 headless and 21/0 per renderer;
 localization 20/0; opening 70/0; actual Exit-button smoke passes. Native ordinary
-combat/pause/settings/rebinding capture passes 19/0 in Forward+. Compatibility
-capture is recorded after its final result. Prior 1,272/two-route and natural
+combat/pause/settings/rebinding capture passes 19/0 per renderer. Prior 1,272/two-route and natural
 180.686/180.674s opening results belong to the traveler runtime checkpoint;
 unchanged complete gameplay/movie suites were not repeated for this menu change.
 
 Settings/binding writes use isolated user://test_runs profiles. Actual player's
-four save/settings/bindings hashes remain unchanged. Current EXE/archives still
-have the prior traveler title until this menu revision is exported and checked.
+four save/settings/bindings hashes remain unchanged. The TitlePass EXE has been
+exported and independently checked: title/Settings/Escape, full watch into the
+starting HUD, Chinese title and replay returning to the redesigned menu.
+See windows-validation.txt. Archives preserve the verified traveler checkpoint.
 The goal remains active: architectural variety, expressive royal acting, the
 wider Chapter 1 overhaul and human emotional/pacing acceptance remain.
+
+Before/after: [previous title](../traveler-pass/windows-menu-zh.png) and [current title](windows-title-zh.png).

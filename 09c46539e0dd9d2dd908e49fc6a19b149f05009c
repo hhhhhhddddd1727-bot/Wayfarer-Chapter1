@@ -1,8 +1,0 @@
-architecture-final-forward:
-ARCHITECTURE_BOUNDS: [P: (-24.8, 4.2, -73.0), S: (49.6, 51.4, 46.4)] batched_meshes=11
-ARCHITECTURE_RESULT: 6 checks, 0 failures
-architecture-final-compatibility:
-ARCHITECTURE_BOUNDS: [P: (-24.8, 4.2, -73.0), S: (49.6, 51.4, 46.4)] batched_meshes=11
-ARCHITECTURE_RESULT: 6 checks, 0 failures
-architecture-final-opening:
-OPENING_RESULT: 70 checks, 0 failures

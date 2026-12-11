@@ -1,6 +1,0 @@
-headless opening: OPENING_RESULT: 70 checks, 0 failures
-native Forward+ opening: GRAND_NATIVE_DURATION: seconds=180.670 median_frame_ms=16.665 p95_frame_ms=16.933 max_audio_drift=0.0247 renderer=forward_plus gpu=NVIDIA GeForce RTX 4070 Laptop GPU; OPENING_RESULT: 77 checks, 0 failures
-Forward+ drama: DRAMA_RESULT: 9 checks, 0 failures renderer=forward_plus
-Compatibility drama: DRAMA_RESULT: 9 checks, 0 failures renderer=gl_compatibility
-human cast: HUMAN_RESULT: 23 checks, 0 failures
-fresh asset import: clean import, no errors or warnings

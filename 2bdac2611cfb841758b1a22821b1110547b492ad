@@ -1,6 +1,0 @@
-{
- "camera": [70, 32, 85], "target": [-18, 15, -25], "fov": 54,
- "hero_camera_offset": [3.0, -2.5, -8],
- "sun_rotation": [-12, -55, 0], "sun_color": "ffc184",
- "sky_top": "334e72", "sky_horizon": "f5bb91", "ground_horizon": "b98c85"
-}

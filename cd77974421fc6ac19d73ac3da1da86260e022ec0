@@ -1,8 +1,0 @@
-{
- "nave": {"width":12,"depth":30,"height":18,"roof_peak":26,"z":-14},
- "wings": {"x":17,"z":-20,"width":10,"depth":14,"height":11,"roof_peak":18},
- "buttress_z": [-10,-17,-24],
- "wing_window_z": [-15,-20,-25],
- "transept_towers": [{"x":-22,"z":-26,"height":19},{"x":22,"z":-26,"height":19}],
- "terrace": {"width":47,"depth":26,"z":-25}
-}

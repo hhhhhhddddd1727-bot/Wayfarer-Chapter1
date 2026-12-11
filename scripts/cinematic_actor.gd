@@ -9,6 +9,7 @@ var attachments: Dictionary = {}
 var current_clip := ""
 var pendant: Node3D
 var gown: MeshInstance3D
+var expressive_head: MeshInstance3D
 
 func _ready() -> void:
  model = preload("res://scripts/visuals/human_rig.gd").build(role)
@@ -17,6 +18,11 @@ func _ready() -> void:
  model.rotation.y = PI
  animator = model.find_child("AnimationPlayer",true,false)
  skeleton = model.find_child("Skeleton3D",true,false)
+ if role in ["queen","child"]:
+  for node in model.find_children("*","MeshInstance3D",true,false):
+   if node.name in ["Female_Head","Male_Head"]:
+    expressive_head = node
+    preload("res://scripts/cinematic/facial_expression.gd").build(expressive_head)
  if role in ["queen","king"]:
   var head := mount("head")
   var crown := Node3D.new()
@@ -56,6 +62,7 @@ func mount(bone: String) -> BoneAttachment3D:
  return attachment
 
 func pose(clip: String,time: float,gesture: float = 0.0) -> void:
+ if expressive_head:preload("res://scripts/cinematic/facial_expression.gd").apply(expressive_head,0,0,0)
  if current_clip!=clip:
   animator.play(clip)
   current_clip = clip
@@ -117,11 +124,32 @@ func embrace(other: Node3D,progress: float) -> void:
  face(other,progress*.8)
 
 func face(other: Node3D,weight: float) -> void:
+ face_target(other.bone_world("head",Vector3(0,.1,0)),weight)
+
+func face_target(world_target: Vector3,weight: float) -> void:
  skeleton.force_update_all_bone_transforms()
  var index := bone_index("head")
  var head := skeleton.get_bone_global_pose(index)
- var target := skeleton.to_local(other.bone_world("head",Vector3(0,.1,0)))
+ var target := skeleton.to_local(world_target)
  turn_bone(index,head.basis.z,target-head.origin,weight)
+
+func expression(blink: float,worry: float,soften: float) -> void:
+ if expressive_head:preload("res://scripts/cinematic/facial_expression.gd").apply(expressive_head,blink,worry,soften)
+
+func lean_toward(other: Node3D,amount: float) -> void:
+ var toward := other.global_position-global_position
+ toward.y = 0
+ var index := skeleton.find_bone("spine_02")
+ var desired: Vector3 = skeleton.global_basis.inverse()*(Vector3.UP+toward.normalized()*amount)
+ turn_bone(index,skeleton.get_bone_global_pose(index).basis.y,desired,1)
+
+func soften_hands(weight: float) -> void:
+ for side in ["l","r"]:
+  for finger in ["index","middle","ring","pinky"]:
+   for joint in ["01","02","03"]:
+    var index := skeleton.find_bone(finger+"_"+joint+"_"+side)
+    if index>=0:
+     skeleton.set_bone_pose_rotation(index,skeleton.get_bone_pose_rotation(index)*Quaternion(Vector3.FORWARD,.20*weight))
 
 func bone_world(bone: String,offset: Vector3 = Vector3.ZERO) -> Vector3:
  skeleton.force_update_all_bone_transforms()

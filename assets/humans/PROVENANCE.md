@@ -18,7 +18,7 @@ animation library provides 43 clips, not the complete library's 120+.
 
 `tools/prepare_human_assets.py` reproducibly selects the source outfits and
 bakes source head/neck triangles, eyes, eyebrows and hairstyle meshes into their
-head-bone attachment coordinates. Faces have no facial animation rig. Existing
+head-bone attachment coordinates. Imported faces have no facial animation rig. Existing
 head geometry was adapted, not generated from the supplied concept board.
 The script also resolves the upstream `_png.png` texture-name discrepancy.
 Normal/UV attributes and original texture maps are retained. Runtime library
@@ -60,3 +60,11 @@ orientation match the existing gameplay startup/active/recovery clock. Finger
 curl holds the new hilt. An explicit rest-pose reset prevents unanimated bones
 from retaining a prior locomotion twist. These are authored runtime adaptations;
 they are not claims of untouched mocap, facial animation or human combat feel.
+
+Farewell acting adaptation — 2026-10-13: only the queen and child now receive
+private runtime ArrayMeshes with three original bounded facial channels: blink,
+concern and softening. Source head files, UVs/material identities and the outfit
+skeletons are unchanged. Full target positions/normals/tangents preserve shading;
+targets remain within 3cm of base head geometry. Reciprocal hand contact, gentle
+torso lean, pendant gaze and finger relaxation are authored bone choreography.
+These are limited facial/body adaptations, not a complete facial rig or lip-sync.

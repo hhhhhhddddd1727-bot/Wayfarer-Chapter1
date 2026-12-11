@@ -1,3 +1,23 @@
+# Farewell acting — current checkpoint, 2026-10-13
+
+The child now glances toward the pendant and returns a reassuring hand touch.
+The queen leans gently; hands soften/release before the interruption. Private
+head meshes add three bounded facial channels: blink, concern and softening.
+Imported heads/UVs/materials and skeletons remain unchanged; there is no lip-sync.
+
+Focused acting checks pass 12/0 per renderer; human-rig regression 23/0 and drama
+regression 9/0. Natural opening passes 77/0 each: Forward+ 180.673s/drift 0.0234s;
+Compatibility 180.681s/drift 0.0231s. Final explicit facial-surface data passes
+12/0 per renderer and opening 70/0; final Forward+ playback is in progress.
+Actual captures/scope: evidence/grand-opening/acting-pass/README.md.
+
+Controller, combat, save schema, story cues and score timings are unchanged.
+Earlier full gameplay/route/archive records keep their named runtime scope.
+Windows integration for this acting pass is pending; ArchitecturePass remains
+the latest inspected EXE. The full goal stays active for broader world/Chapter 1
+quality and human acceptance; the reference quality is not inferred from tests.
+
+---
 # Valedorn architecture — current checkpoint, 2026-10-13
 
 The cinematic/title palace now has a long nave, side wings, lancet/tracery windows,

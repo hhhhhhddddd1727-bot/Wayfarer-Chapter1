@@ -39,6 +39,7 @@ var season_trees: Array[MeshInstance3D] = []
 var attendants: Array[Node3D] = []
 var rng := RandomNumberGenerator.new()
 var city_only := false
+var farewell_acting: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/farewell_acting.json"))
 
 func stage(label: String) -> Node3D:
  var result := Node3D.new()
@@ -618,8 +619,19 @@ func update(time: float,id: String) -> void:
   queen.pose("Kneel",1.1,1)
   child.pose("Sit_Chair_Idle",time,1)
   child.rotation.y = PI*.5
+  queen.lean_toward(child,together*.10*(1-smoothstep(88.5,90,time)))
   queen.embrace(child,together)
   child.face(queen,together*.65)
+  var touch: float = smoothstep(farewell_acting.hand_touch[0],farewell_acting.hand_touch[1],time)*(1-smoothstep(88.5,90,time))
+  child.reach("l",queen.bone_world("wrist.r")+Vector3(0,.015,0),touch)
+  child.reach("r",queen.bone_world("wrist.l")+Vector3(0,.015,0),touch)
+  var glance: Array = farewell_acting.pendant_glance
+  var look_down: float = smoothstep(glance[0],glance[1],time)*(1-smoothstep(glance[1],glance[2],time))
+  child.face_target(child.pendant.global_position,look_down*.85)
+  queen.soften_hands(together)
+  child.soften_hands(touch)
+  queen.expression(blink_at(time,farewell_acting.queen_blinks),farewell_acting.worry*(1-touch*.3),touch*farewell_acting.comfort)
+  child.expression(blink_at(time,farewell_acting.child_blinks),farewell_acting.worry*.6*(1-touch*.5),touch*farewell_acting.comfort)
  elif id=="interruption":
   var phase := time-90
   queen.position = Vector3(4.2,0,3).lerp(Vector3(1.8,0,-3),smoothstep(0,7,phase))
@@ -673,6 +685,12 @@ func update(time: float,id: String) -> void:
   var ap := monster_animators[i]
   if ap.current_animation!="": ap.seek(fmod(time,ap.current_animation_length),true)
 
+
+func blink_at(time: float,times: Array) -> float:
+ for start in times:
+  var progress: float = (time-float(start))/float(farewell_acting.blink_duration)
+  if progress>=0 and progress<=1:return sin(progress*PI)
+ return 0.0
 
 func rupture_phase(time: float) -> float:
  return clampf((time-98)/9,0,1) if time>=98 and time<107 else 0.0

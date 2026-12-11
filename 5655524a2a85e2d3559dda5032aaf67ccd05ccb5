@@ -1,0 +1,95 @@
+# Grand opening art pass — active, 2026-10-13
+
+Added inhabited river wards, gabled/dormer houses, facade details, continuous
+mountain ridges, private masonry/slate/trim shaders, animated river shading,
+fluted hall columns, wall niches, glass, warm keys and bounded light shafts.
+The main Heartfire camera no longer looks through the aisle arch. Royal fabric
+uses matching sleeves while retaining licensed atlas details. Extra buildings
+restore their actual authored heights after the capital-collapse shot. Cinema
+batching discards hidden source meshes; gameplay batching is unchanged.
+
+Focused source opening checks pass 70/0. Forward+ natural playback passes 77/0
+and measures 180.684 seconds, including exit fade. Compatibility also passes
+77/0 and measures 180.690 seconds. Independent updated-EXE checks are recorded
+in evidence/grand-opening/VALIDATION.md.
+The corrected Windows 25c35f1 build independently completed New Game full watch
+into the actual HUD and responded to Escape. Source archive 3006d93 extracted
+without caches, passed CRC/all 640 hashes, clean import and 70 opening checks.
+These are actual runtime/package checks; the active art/overhaul gaps below remain.
+The previous broad 1272-assertion/two-route suite remains historical evidence;
+unchanged gameplay systems are not repeatedly retested for this cinema-only pass.
+
+The goal remains active. This is a visual checkpoint, not acceptance of the full
+reference brief: normal-proportion character art, stronger emotional choreography,
+spectacular rupture polish, broader Chapter 1 world/combat/powers/boss/UI changes,
+and human response/pacing still need work. The reference board's pixels are not
+used in the game. See evidence/grand-opening/art-pass/README.md for comparisons.
+
+---
+# Chapter 1 repair — source handoff
+Updated 2026-10-12. Brief: 6d94c583-50dc-4329-b8e9-70845b2363be.
+Latest user instruction explicitly skips Windows executable export work and asks
+to finish the rest efficiently. Export validation and Windows ZIP are therefore
+out of this delivery; they are not passed tests.
+
+| Phase | Delivered source / validation |
+| --- | --- |
+| 0 Audit/checkpoint | Baseline audit and checkpoint 99ba63c; original project retained |
+| 1 Opening | 60-second in-engine cinematic; full watch/held skip, equal start state, Continue bypass, EN/zh; source headless and native both renderers pass |
+| 2 Story/side quests | Nine main/four independently accepted optional quests; ten NPCs; all-content input route reaches/completes every quest and persists rewards |
+| 3 Enemies/boss | Three licensed modeled/rigged regular types and Bellkeeper; 46 focused checks and inspected native animations; live full route passes |
+| 4 Combat VFX | Three blade-following light effects, heavy charge/impact, sparks/audio/local hitstop; 80 focused checks and native free/locked captures |
+| 5 Puzzle | Distinct Leaf/Star/Sun tablets, clue, hint, progress, opening animation and restore; 31 focused checks and actual route solution; first-time 3–5-minute timing unverified |
+| 6 Concise text | Short main dialogue/objectives; optional history all ten NPCs; eight focused checks and native panels inspected |
+| 7 Localization | EN/zh settings/UI/content, bundled OFL font and live persistence; 20 focused checks and native overflow/glyph inspection |
+| 8/9 Map/landmarks | Coordinate-based minimap, discovery/markers, real river/bridge/tower/cave/camp/shrine; 22 checks, native renders and full travel route pass |
+| 10 Inventory | Icons, six filters, Use/Equip/Unequip, current stats; 26 checks and real pickup/consumption/equipment/disk restore route |
+| 11 Forge | Actual Bram +0..+3 interface, costs/effects/sound; 20 headless/21 native focused checks; earned full-route upgrade changes real light damage 30→41 |
+| 12 Consistency | Camera startup, chest hinges, distant labels, map edge, bridge/cache placement and capsule-clearance navigation repaired; 11 focused checks and full traversal pass |
+| 13 Verification | Full 1,232-check source regression, main-only and all-content routes, native Forward+/Compatibility complete; screenshot evidence inspected |
+| 14 Delivery | Updated source/readme/quest validation/evidence index and source ZIP; fresh extraction/import and all-content route PASS; see DELIVERY_REPORT.md for remaining limits |
+
+First-time chapter duration, puzzle clarity for an unfamiliar player, subjective
+combat/audio quality and performance across midrange PCs remain unverified.
+The all-content scripted route takes about 9.1 simulated active minutes; it uses
+known solutions and efficient steering and is not a 30–45-minute human playtest.
+Do not mark the entire original acceptance brief satisfied or add padding to
+manufacture its duration. Next useful acceptance step is an unfamiliar player's
+timed source playtest, followed by changes justified by that evidence. No next
+milestone is authorized. Windows export was skipped, not completed.
+
+## 2026-10-13 Grand opening request — active
+
+New user scope authorizes a substantially improved approximately three-minute
+3D opening and actual Windows build integration. Read the supplied brief and
+both images; inspected prior native source captures and existing opening code.
+Desktop source has a new recovery commit 25192af and recovery tag. See
+CINEMATIC_DIRECTION.md. Implementation, native evidence and release verification
+are pending; the previous source handoff remains historical evidence.
+
+
+## Grand opening checkpoint — 2026-10-13
+
+Implemented 180-second animated 3D sequence; original score/effects, EN/zh speech,
+actual rigs, shared symbols, held/click skip and menu replay. Full source 1272
+checks and both routes pass. Native 77 checks/renderer, eight mixer checks and
+48 scene/camera samples per renderer pass. Bounded material stress: 600 updates,
+zero cached-resource growth. Final Windows watch and ZIP validation pending.
+See CINEMATIC_RELEASE.md and evidence/grand-opening/VALIDATION.md.
+
+The full active objective remains subject to acceptance: this delivery uses the
+existing chibi rigs/flat materials and does not equal the board's art detail or
+implement the larger attached gameplay/world overhaul. Do not mark the entire
+referenced overhaul achieved from these cinematic assertions. Preserve first-time
+human pacing, combat feel and cross-hardware limits. Continue with evidence-led
+visual/character/world improvements after this cinematic checkpoint is packaged.
+
+
+Cinematic checkpoint packaging verified: final EXE full watch returned to playable
+HUD and Escape pause; GUI skip and Chinese gallery return passed. Archives CRC
+and hashes pass. Clean extracted-source import/all-content route passes with
+zero failures, 548.5 simulated active seconds and actual damage 30→41. Original
+user saves/preferences/bindings remain byte-identical. Final source wording is a
+documentation-only update over that clean-tested runtime snapshot. The active
+full goal remains unfinished for the broader reference brief and visual fidelity;
+this is a committed, playable cinematic checkpoint, not full overhaul acceptance.

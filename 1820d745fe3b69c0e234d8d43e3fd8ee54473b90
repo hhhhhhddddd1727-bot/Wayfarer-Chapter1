@@ -1,0 +1,6 @@
+.godot/
+builds/*
+!builds/.gitkeep
+test-artifacts/
+*.tmp
+export_credentials.cfg

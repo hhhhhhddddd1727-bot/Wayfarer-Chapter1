@@ -1,0 +1,523 @@
+{
+  "length": 180.0,
+  "silence": [
+    107.4,
+    110.4
+  ],
+  "shots": [
+    {
+      "id": "capital",
+      "start": 0,
+      "end": 14,
+      "camera_from": [
+        70,
+        43,
+        86
+      ],
+      "camera_to": [
+        39,
+        27,
+        59
+      ],
+      "target_from": [
+        0,
+        17,
+        -25
+      ],
+      "target_to": [
+        0,
+        18,
+        -31
+      ],
+      "fov": 55
+    },
+    {
+      "id": "bridge",
+      "start": 14,
+      "end": 26,
+      "camera_from": [
+        18,
+        6,
+        41
+      ],
+      "camera_to": [
+        7,
+        5,
+        26
+      ],
+      "target_from": [
+        0,
+        4,
+        4
+      ],
+      "target_to": [
+        0,
+        5,
+        -10
+      ],
+      "fov": 49
+    },
+    {
+      "id": "network",
+      "start": 26,
+      "end": 37,
+      "camera_from": [
+        12,
+        7,
+        8
+      ],
+      "camera_to": [
+        5,
+        4,
+        5
+      ],
+      "target_from": [
+        0,
+        3,
+        0
+      ],
+      "target_to": [
+        0,
+        3,
+        0
+      ],
+      "fov": 48
+    },
+    {
+      "id": "heartfire",
+      "start": 37,
+      "end": 49,
+      "camera_from": [
+        15,
+        10,
+        19
+      ],
+      "camera_to": [
+        7,
+        8,
+        10
+      ],
+      "target_from": [
+        0,
+        7,
+        -8
+      ],
+      "target_to": [
+        0,
+        7,
+        -8
+      ],
+      "fov": 48
+    },
+    {
+      "id": "research",
+      "start": 49,
+      "end": 62,
+      "camera_from": [
+        6,
+        3,
+        5
+      ],
+      "camera_to": [
+        2,
+        2.9,
+        2
+      ],
+      "target_from": [
+        0,
+        1.8,
+        -1
+      ],
+      "target_to": [
+        -2,
+        1.7,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "id": "ritual",
+      "start": 62,
+      "end": 77,
+      "camera_from": [
+        12,
+        8,
+        16
+      ],
+      "camera_to": [
+        7,
+        5,
+        10
+      ],
+      "target_from": [
+        0,
+        5,
+        -8
+      ],
+      "target_to": [
+        0,
+        6,
+        -8
+      ],
+      "fov": 49
+    },
+    {
+      "id": "farewell",
+      "start": 77,
+      "end": 90,
+      "camera_from": [
+        8,
+        3.2,
+        8
+      ],
+      "camera_to": [
+        7,
+        2.8,
+        6.7
+      ],
+      "target_from": [
+        4.6,
+        1.45,
+        3
+      ],
+      "target_to": [
+        4.6,
+        1.45,
+        3
+      ],
+      "fov": 43
+    },
+    {
+      "id": "interruption",
+      "start": 90,
+      "end": 98,
+      "camera_from": [
+        6,
+        3.2,
+        5
+      ],
+      "camera_to": [
+        2,
+        3,
+        1
+      ],
+      "target_from": [
+        2,
+        1.7,
+        -2
+      ],
+      "target_to": [
+        0,
+        5,
+        -8
+      ],
+      "fov": 50
+    },
+    {
+      "id": "rupture",
+      "start": 98,
+      "end": 107,
+      "camera_from": [
+        8,
+        5,
+        12
+      ],
+      "camera_to": [
+        13,
+        7,
+        18
+      ],
+      "target_from": [
+        0,
+        6,
+        -8
+      ],
+      "target_to": [
+        0,
+        7,
+        -8
+      ],
+      "fov": 56
+    },
+    {
+      "id": "silence",
+      "start": 107,
+      "end": 113,
+      "camera_from": [
+        70,
+        40,
+        85
+      ],
+      "camera_to": [
+        76,
+        44,
+        92
+      ],
+      "target_from": [
+        0,
+        14,
+        -25
+      ],
+      "target_to": [
+        0,
+        8,
+        -25
+      ],
+      "fov": 56
+    },
+    {
+      "id": "years",
+      "start": 113,
+      "end": 127,
+      "camera_from": [
+        54,
+        26,
+        60
+      ],
+      "camera_to": [
+        34,
+        17,
+        38
+      ],
+      "target_from": [
+        0,
+        7,
+        -15
+      ],
+      "target_to": [
+        0,
+        7,
+        -15
+      ],
+      "fov": 52
+    },
+    {
+      "id": "memories",
+      "start": 127,
+      "end": 139,
+      "camera_from": [
+        7,
+        3.5,
+        9
+      ],
+      "camera_to": [
+        4,
+        2.8,
+        6
+      ],
+      "target_from": [
+        0,
+        2.5,
+        0
+      ],
+      "target_to": [
+        0,
+        2.5,
+        0
+      ],
+      "fov": 46
+    },
+    {
+      "id": "hollow",
+      "start": 139,
+      "end": 151,
+      "camera_from": [
+        7,
+        3,
+        12
+      ],
+      "camera_to": [
+        4,
+        2.4,
+        7
+      ],
+      "target_from": [
+        0,
+        1.8,
+        0
+      ],
+      "target_to": [
+        0,
+        1.8,
+        0
+      ],
+      "fov": 49
+    },
+    {
+      "id": "traveler",
+      "start": 151,
+      "end": 163,
+      "camera_from": [
+        4,
+        4.5,
+        34
+      ],
+      "camera_to": [
+        5,
+        3.5,
+        22
+      ],
+      "target_from": [
+        0,
+        2.4,
+        26
+      ],
+      "target_to": [
+        0,
+        1.9,
+        15
+      ],
+      "fov": 48
+    },
+    {
+      "id": "pendant",
+      "start": 163,
+      "end": 173,
+      "camera_from": [
+        1.9,
+        1.6,
+        11.2
+      ],
+      "camera_to": [
+        1.4,
+        1.5,
+        11.7
+      ],
+      "target_from": [
+        0,
+        1.15,
+        14
+      ],
+      "target_to": [
+        0,
+        1.15,
+        14
+      ],
+      "fov": 42
+    },
+    {
+      "id": "title",
+      "start": 173,
+      "end": 180,
+      "camera_from": [
+        22,
+        13,
+        29
+      ],
+      "camera_to": [
+        25,
+        15,
+        34
+      ],
+      "target_from": [
+        0,
+        2,
+        -7
+      ],
+      "target_to": [
+        0,
+        2,
+        -7
+      ],
+      "fov": 52
+    }
+  ],
+  "cues": [
+    {
+      "id": "kingdom",
+      "start": 3,
+      "end": 10,
+      "key": "grand.kingdom",
+      "voice_en": "res://assets/audio/cinematic/kingdom-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/kingdom-zh_CN.wav"
+    },
+    {
+      "id": "stones",
+      "start": 27,
+      "end": 35,
+      "key": "grand.stones",
+      "voice_en": "res://assets/audio/cinematic/stones-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/stones-zh_CN.wav"
+    },
+    {
+      "id": "fire",
+      "start": 39,
+      "end": 47,
+      "key": "grand.fire",
+      "voice_en": "res://assets/audio/cinematic/fire-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/fire-zh_CN.wav"
+    },
+    {
+      "id": "failing",
+      "start": 51,
+      "end": 59,
+      "key": "grand.failing",
+      "voice_en": "res://assets/audio/cinematic/failing-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/failing-zh_CN.wav"
+    },
+    {
+      "id": "ritual",
+      "start": 65,
+      "end": 74,
+      "key": "grand.ritual",
+      "voice_en": "res://assets/audio/cinematic/ritual-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/ritual-zh_CN.wav"
+    },
+    {
+      "id": "queen",
+      "start": 81,
+      "end": 89,
+      "key": "grand.queen",
+      "voice_en": "res://assets/audio/cinematic/queen-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/queen-zh_CN.wav"
+    },
+    {
+      "id": "night",
+      "start": 110.6,
+      "end": 118.5,
+      "key": "grand.night",
+      "voice_en": "res://assets/audio/cinematic/night-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/night-zh_CN.wav"
+    },
+    {
+      "id": "years",
+      "start": 119,
+      "end": 127,
+      "key": "grand.years",
+      "voice_en": "res://assets/audio/cinematic/years-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/years-zh_CN.wav"
+    },
+    {
+      "id": "echoes",
+      "start": 130,
+      "end": 137,
+      "key": "grand.echoes",
+      "voice_en": "res://assets/audio/cinematic/echoes-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/echoes-zh_CN.wav"
+    },
+    {
+      "id": "creatures",
+      "start": 141,
+      "end": 149,
+      "key": "grand.creatures",
+      "voice_en": "res://assets/audio/cinematic/creatures-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/creatures-zh_CN.wav"
+    },
+    {
+      "id": "arrival",
+      "start": 154,
+      "end": 162,
+      "key": "grand.arrival",
+      "voice_en": "res://assets/audio/cinematic/arrival-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/arrival-zh_CN.wav"
+    },
+    {
+      "id": "whisper",
+      "start": 165,
+      "end": 172,
+      "key": "grand.whisper",
+      "voice_en": "res://assets/audio/cinematic/whisper-en.wav",
+      "voice_zh_CN": "res://assets/audio/cinematic/whisper-zh_CN.wav"
+    }
+  ]
+}

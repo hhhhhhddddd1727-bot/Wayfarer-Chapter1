@@ -1,0 +1,47 @@
+Independent exported Windows check — 2026-10-13
+Executable: builds/Wayfarer-GrandOpening-Traveler.exe
+SHA-256: 2f4ea99c48b81d57fc50b019210fd98fbb184e0ed145ef1f315028583ab3d3b6
+Renderer: default Forward+; 1280x720 viewport, windowed; RTX 4070 Laptop GPU.
+
+The EXE was copied to a new temporary folder and launched through computer use.
+No editor --script, source scene override or release QA bootstrap was used.
+A temporary external Godot override.cfg changed only the window name and
+user-data location to an isolated user://test_runs/traveler_exe_* directory.
+The QA title and new userdata/shader-cache directory confirmed it was applied.
+That override is not included in the release archive.
+
+Observed actions and outcomes:
+- Begin adventure -> actual 3D capital, Heartfire hall, ritual/rupture, aftermath,
+  green-cloaked traveler/pendant with exact final English quote, title -> gameplay.
+- Actual starting HUD: An Unwelcome Arrival, health 100/100, new traveler model.
+- Physical Escape -> pause; Save Game -> Journey saved; V5 file exists only in QA.
+- Return to Main Menu -> Continue saved journey -> Game/Pause, Saved journey loaded;
+  opening bypassed.
+- Language selector -> Simplified Chinese menu -> Replay opening -> readable
+  Chinese cinematic subtitle and held-skip/click-skip prompts.
+- Click skip in replay -> Chinese main menu.
+- Begin adventure -> opening; click skip -> Chinese starting quest/HUD/gameplay.
+- Alt+F4 issued to the test game; no unsaved real-player data was involved.
+
+windows-*.png files are actual captured exported-window images, without editing.
+Source natural playback measures 180.686s including fade (separate instrumentation).
+EXE full watch was observed from the start click at 2026-10-12T23:18:29.788Z;
+the first HUD capture was 207.5s after that click, including scene loading and
+observation delay. This is not an exact EXE movie duration. The release log is
+empty, so no assertion of error-free EXE logs or EXE mixer analysis is made.
+Native source mixer/synchronization tests are separately recorded.
+
+Actual keybindings.json, preferences.cfg, wayfarer-save.json and backup retain
+their baseline SHA-256 hashes after the Windows tests. The copied EXE hash matches
+the build exactly. This is bounded integration QA, not full EXE chapter completion,
+human emotional response, first-time chapter timing or cross-hardware performance.
+
+Extracted Windows ZIP Compatibility smoke check:
+- The exact packaged EXE launches from the extracted archive directory.
+- A test-only external engine override selects gl_compatibility and a separate
+  user://test_runs profile; no runtime scene/script changes are made.
+- Menu -> New Game -> animated Heartfire hall -> click-skip -> starting HUD.
+- Physical Escape opens the pause menu.
+- windows-extracted-*-compatibility.png captures this actual run.
+- Gameplay lighting is visibly brighter/flatter than Forward+; this verifies the
+  fallback works, not equal renderer appearance or completion of world-art polish.

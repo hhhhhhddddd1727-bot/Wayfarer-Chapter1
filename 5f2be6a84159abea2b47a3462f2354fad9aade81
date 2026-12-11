@@ -1,0 +1,10 @@
+{
+  "maximum_level": 3,
+  "damage_scales": [1.0, 1.12, 1.24, 1.36],
+  "permit_item": "forge_permit",
+  "costs": [
+    {"coin": 30, "iron_ore": 2},
+    {"coin": 45, "iron_ore": 4},
+    {"coin": 60, "iron_ore": 6}
+  ]
+}

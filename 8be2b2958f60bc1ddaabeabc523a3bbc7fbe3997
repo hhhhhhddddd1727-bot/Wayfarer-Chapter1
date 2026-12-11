@@ -1,0 +1,10 @@
+.godot/
+builds/*
+!builds/.gitkeep
+test-artifacts/
+*.tmp
+/*.exe
+export_credentials.cfg
+
+# Generated source-package manifest
+/SOURCE_SNAPSHOT.json

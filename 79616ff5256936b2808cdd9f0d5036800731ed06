@@ -1,0 +1,34 @@
+Architectural art pass package verification — 2026-10-13
+
+Runtime/art commit: 3006d93c7de2a948b2b998d4899e54f0f9e6fa4a
+Windows package metadata commit: abc97963fcf97e4add7b4b3f4f6e15162ca00d26
+Later commits add validation documentation and screenshots, not runtime changes.
+
+Source: builds/Wayfarer-GrandOpening-ArtPass-Source.zip
+SHA256 fa57ec09b8f04d493912c06741cdca25070bce79a63f6a25e2f8021d1eb67a8f
+CRC PASS; unique entries PASS; all 640 manifest file hashes PASS.
+Fresh extraction had no .godot/.git/test-artifacts.
+Godot 4.7.2 fresh import: no parser/error diagnostics.
+Extracted-source opening fixture: OPENING_RESULT: 70 checks, 0 failures.
+
+Windows: builds/Wayfarer-GrandOpening-ArtPass-Windows.zip
+SHA256 47531ac19b02bd13ea0bea58e0011dd7613301204b4425f8127731a69eb389cd
+CRC PASS; unique entries PASS; all 11 manifest file hashes PASS.
+Fresh extraction PASS. Embedded-PCK EXE is byte-identical to the independent
+temporary-directory build verified through its actual GUI.
+EXE SHA256 25c35f100f4d6436c3d7bdfcfcad63e4f2e135995f6ede1ad9d9916840cf06c1
+Final GUI full watch -> starting HUD -> Escape pause PASS.
+Final GUI click skip -> starting HUD PASS.
+Preceding candidate gallery click skip -> actual menu PASS.
+No source QA script or release QA bootstrap was used in either executable.
+
+Native source full watch: 77/0 per renderer; 180.684s Forward+ / 180.690s
+Compatibility, including exit fade. Exact source instrumentation is separate
+from GUI polling. The final static garden-radius correction received final
+48-frame camera sweeps per renderer and the final Windows full watch above.
+
+Actual preferences, keybindings, save and backup save remain byte-identical to
+the protected starting hashes. QA processes/windows closed.
+
+This is a stable visual checkpoint. Character proportions, emotional staging,
+rupture art, the larger Chapter 1 overhaul and human acceptance remain open.

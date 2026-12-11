@@ -1,0 +1,60 @@
+# Grand opening release — 2026-10-13
+
+Wayfarer's existing Chapter 1 now opens with The Last Light of Aetherfall: an
+approximately three-minute real-time animated 3D introduction. Valedorn's gold
+and ivory skyline, its Waystone network and suspended Heartfire lead into royal
+research, a dangerous ritual, a queen's farewell, magical rupture and complete
+silence. Passing seasons lead to forgotten ruins, fading memories, creatures
+and the existing traveler arriving at Fernhollow. Their pendant answers the
+remembered line: "When the last light fades, follow the road home."
+
+The opening keeps the central identities secret. Esme, Bram and Nell now have
+short optional lore connecting the pendant, Windheart ember and Waystones to
+what was seen. Existing chapter progression, saves, combat, controls, inventory
+and forge remain; no new save schema or later chapter is introduced.
+
+## Run
+
+Extract the Windows ZIP into a writable folder and run
+Wayfarer-GrandOpening.exe. The PCK is embedded; Godot and a source checkout are
+not required. Run-Compatibility.cmd selects the OpenGL fallback. Start a new
+adventure to watch the opening. Continue bypasses it. Hold your remapped
+Interact key or Escape, or click Skip cinematic. Replay opening cinematic on
+the main menu returns to that menu. Choose English or Simplified Chinese before
+starting; narration and subtitles follow it. Pause → Settings controls volume.
+
+The source ZIP contains project.godot, runtime assets, licenses, scripts, tests,
+authoring tools, design notes and actual render evidence. Import it in Godot
+4.7.2 standard/GDScript, wait for import, then press F5. A licensed Windows
+installation and NumPy are needed only to regenerate the optional audio, not to
+play. Source and Windows ZIPs include hash manifests and adjacent checksums.
+
+## Verification
+
+The source regression passed 1,272 assertions and both retained gameplay input
+routes. Final cinematic checks exercise all 16 shots, full watch, held skip,
+click skip, replay, Continue bypass, EN/zh cues, and matching fresh-game state.
+Native mixer tests verify before/after sound, exact silence and Music/SFX mute;
+Master mute is checked at the engine bus because the capture effect is upstream
+of Master attenuation. Native full-watch runs use --max-fps 60, not --fixed-fps.
+See evidence/grand-opening/VALIDATION.md for real duration, audio drift,
+renderers, camera-path inspection, independent EXE evidence and package records.
+
+## Art and production limits
+
+This is deliberately stylized 3D using the existing CC0 KayKit traveler rig,
+original architectural sets and royal costume attachments. It follows the
+reference board's scene composition, gold/cyan light motifs, royal farewell and
+ruin-to-traveler progression. Its low-poly models and flat materials do not
+match the painted board's detailed, realistically proportioned character art.
+Speech is offline synthesis rather than human voice acting; there is no facial
+lip sync. Human emotional response and subjective score quality are unverified.
+The wider gameplay/world overhaul in the background brief and the full planned
+adventure are not delivered by this opening update. Chapter and puzzle first-time
+human duration and performance on other PCs remain unverified. Windows checks
+for this delivery establish the opening and its transitions, not a complete
+Windows adventure playthrough. Startup can pause while procedural sets build.
+
+Music/SFX and set/effect geometry are original project work. Character/creature
+and font licenses are in licenses/; voice-output provenance accompanies them.
+The external concept board's images are not shipped as game assets.

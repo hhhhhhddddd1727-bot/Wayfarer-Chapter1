@@ -1,0 +1,31 @@
+name: Restore verified Wayfarer source
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: restore-verified-wayfarer-source
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Verify source bundle and publish the original commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_SHA256: dc389a68e044a19beea768a661d49d7eb2a3da8b4ac0f4cde662534b07165e95
+          EXPECTED_COMMIT: a1fc2a953e281c4880bd84b0e35ca33e9a06c896
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          gh release download source-history-bundle --pattern 'Wayfarer-Chapter1-source.bundle.part-*' --dir "$work"
+          LC_ALL=C cat "$work"/Wayfarer-Chapter1-source.bundle.part-* > "$work/project.bundle"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$work/project.bundle" | sha256sum -c -
+          git init "$work/repo"
+          git -C "$work/repo" bundle verify "$work/project.bundle"
+          git -C "$work/repo" fetch "$work/project.bundle" refs/heads/main
+          test "$(git -C "$work/repo" rev-parse FETCH_HEAD)" = "$EXPECTED_COMMIT"
+          gh auth setup-git
+          git -C "$work/repo" remote add origin "https://github.com/$GH_REPO.git"
+          git -C "$work/repo" push origin FETCH_HEAD:refs/heads/main

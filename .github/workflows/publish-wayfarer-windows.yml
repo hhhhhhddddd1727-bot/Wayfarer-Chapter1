@@ -1,0 +1,44 @@
+name: Publish verified Wayfarer Windows build
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publish-wayfarer-windows
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Reassemble, verify, and publish complete downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          gh release download local-windows-builds --repo "$GH_REPO" --pattern 'ORIGINAL-SHA256.txt' --pattern 'Wayfarer-Chapter1-Repair.exe.part-*' --pattern 'Wayfarer-Desktop-Builds.zip.part-*' --dir "$work"
+          assemble() {
+            local output="$1" prefix="$2" last="$3" base n
+            : > "$work/$output"
+            for ((i=1;i<=last;i++)); do
+              n="$(printf '%03d' "$i")"
+              base="$work/$prefix.part-$n"
+              if [[ -f "$base" ]]; then
+                cat "$base" >> "$work/$output"
+              else
+                compgen -G "$base.slice-*" >/dev/null || { echo "Missing chunks for $base" >&2; exit 1; }
+                for slice in "$base".slice-*; do cat "$slice" >> "$work/$output"; done
+              fi
+            done
+          }
+          assemble Wayfarer-Chapter1-Repair.exe Wayfarer-Chapter1-Repair.exe 32
+          assemble Wayfarer-Desktop-Builds.zip Wayfarer-Desktop-Builds.zip 21
+          (cd "$work" && sha256sum -c ORIGINAL-SHA256.txt)
+          unzip -t "$work/Wayfarer-Desktop-Builds.zip"
+          mkdir -p "$work/exe-check"
+          cp "$work/Wayfarer-Chapter1-Repair.exe" "$work/exe-check/"
+          chmod +x "$work/exe-check/Wayfarer-Chapter1-Repair.exe"
+          file "$work/exe-check/Wayfarer-Chapter1-Repair.exe"
+          printf '%s\n' 'Download the Windows ZIP, extract it, and run Wayfarer.exe. The ZIP includes game data and licenses. The standalone Chapter 1 repair executable is also available. See the repository README for controls, system requirements, and project scope.' > "$work/notes.md"
+          gh release create playable-windows --repo "$GH_REPO" --title 'Wayfarer — Playable Windows Build' --notes-file "$work/notes.md" "$work/Wayfarer-Desktop-Builds.zip" "$work/Wayfarer-Chapter1-Repair.exe"
